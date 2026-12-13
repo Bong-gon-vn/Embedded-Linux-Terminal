@@ -1,0 +1,11 @@
+# Kế hoạch USB boot, deployment và recovery
+
+**LOCKED** USB boot trước trên Pi 4 với Raspberry Pi OS Lite ARM64 Stable chính thức, giữ cơ chế initramfs mặc định. Network Boot/NFS là DEFERRED. Trạng thái thực tế của các bước dưới đây là **NOT RUN**. M2 chủ trì và nhận bundle kernel từ M3. [Thiết kế boot/deploy](../docs/phase0/03_BOOT_DEPLOYMENT.md)
+
+1. **T03a/T04a, chuẩn bị.** M2 xác nhận quyền sử dụng Pi và USB dự án riêng, nhận diện USB theo model/serial, khảo sát nguồn/firmware và ghi dữ liệu cần backup. M2/M3 chọn image stock để thử và ghi release/hash. Dùng Raspberry Pi Imager và chuẩn bị SSH qua LAN hoặc Wi-Fi. Giữ nguyên EEPROM nếu USB boot đang hoạt động. Nếu cần sửa EEPROM, xác nhận riêng trước thao tác.
+2. **T03b, stock boot trước G1/G2.** Khi đã đủ điều kiện T03a, thử Raspberry Pi OS nguyên bản trên USB riêng. Dùng SSH với khóa riêng lưu ngoài repo. Ghi `uname -m`, `uname -r`, bản OS, boot mount, root mount, initramfs nếu có, SSH và cold boot. Luồng stock sử dụng các file đi kèm OS. Custom driver, overlay dự án và app thuộc các lượt sau.
+3. **T04b/G1 và G3.** Dùng khảo sát và log stock boot để khóa phiên bản/môi trường tại G1. Sau G1, kiểm manifest/hash của baseline custom Image, DTB, module tree và build context trước T07. Bundle chứa DT overlay/driver/app của dự án dùng contract đã duyệt khi liên quan. [Manifest và build context](../kernel/kernel-version.md)
+4. Giữ bộ known-good gồm cấu hình boot, Image, DTB/DTBO và module tree cùng release. Nếu boot lỗi, lưu log có thể lấy được, khôi phục bộ đồng nhất từ host có quyền truy cập USB rồi kiểm lại boot/root mount và SSH. Phương tiện recovery/SD còn TBD. Giữ riêng media và dữ liệu của dự án dùng chung Pi.
+5. Chạy app thủ công trước. systemd là mục tiêu LOCKED. Chạy app non-root qua group `elt`, udev `0660`, sudo chỉ dùng cho quản trị. Dùng device dependency + bounded retry, `Restart=on-failure`, delay/rate limit và kiểm readiness trực tiếp. Tên user/unit và giá trị timeout/retry/rate limit vẫn TBD. Chỉ một tiến trình giữ device nodes. Dừng service trước kiểm thử thủ công và kiểm chứng auto-start sau cold boot.
+
+Xem [sơ đồ boot](../docs/diagrams/02_boot.mmd), [kế hoạch test BT và service](../docs/phase0/11_TEST_PLAN.md) và [Network Boot/NFS tham khảo (DEFERRED)](../docs/diagrams/12_network_optional.mmd).

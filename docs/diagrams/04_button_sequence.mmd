@@ -1,0 +1,41 @@
+sequenceDiagram
+  participant U as User / physical UP
+  participant H as GPIO + IRQ hardware
+  participant D as Button IRQ/debounce driver
+  participant W as Wait queue + VFS
+  participant A as App event loop
+  A->>W: open + initial read (1 byte)
+  W-->>A: 0x00, initial generation seen
+  A->>W: poll(fd, timeout)
+  Note over A,W: App sleeps when no pending generation
+  U->>H: Press (falling edge, possible bounce)
+  H->>D: IRQ on each edge
+  D->>D: Restart deferred work, return ISR immediately
+  Note over D: Stable for debounce interval (20 ms initial default)
+  D->>D: Sample logical GPIO#59; state=0x01#59; gen++
+  D->>W: Publish then wake wait queue
+  W-->>A: poll readable
+  A->>W: read(fd,1)
+  W->>D: Snapshot state + generation
+  D-->>A: 0x01#59; acknowledge only copied generation
+  A->>A: UP initial action, start monotonic hold deadline
+  Note over U,D: Holding button produces no additional stable transition
+  A->>W: poll with timeout until next deadline
+  W-->>A: timeout
+  A->>A: Repeat if allowed and still held#59; no catch-up burst
+  U->>H: Release (rising edge)
+  H->>D: IRQ + deferred debounce
+  D->>W: state=0x00#59; gen++#59; wake
+  W-->>A: poll ready
+  A->>W: read latest state
+  W-->>A: 0x00
+  A->>A: Cancel repeat
+  rect rgb(40,40,40)
+    Note over A,D: If App is blocked during SPI frame write:
+    U->>H: Press then release several times
+    H->>D: Stable changes update state/gen
+    D->>W: Notifications coalesce#59; no FIFO
+    A->>W: Resume, read latest snapshot
+    W-->>A: 0x00 (possible unseen changes)
+    A->>A: No replay#59; if held, apply release gating
+  end

@@ -1,0 +1,108 @@
+Embedded-Linux-Terminal
+├── .gitattributes
+├── .gitignore
+├── AGENTS.md
+├── README.md
+├── application
+│   ├── apps
+│   │   └── .gitkeep
+│   ├── core
+│   │   └── .gitkeep
+│   ├── graphics
+│   │   └── .gitkeep
+│   └── platform
+│       ├── desktop
+│       │   └── .gitkeep
+│       └── pi
+│           └── .gitkeep
+├── boot
+│   ├── boot-guide.md
+│   ├── config
+│   │   └── .gitkeep
+│   ├── deploy
+│   │   └── .gitkeep
+│   └── network
+│       └── .gitkeep
+├── docs
+│   ├── AI_HANDOFF.md
+│   ├── MASTER_HANDOFF.md
+│   ├── architecture.md
+│   ├── diagrams
+│   │   ├── 01_system.mmd
+│   │   ├── 02_boot.mmd
+│   │   ├── 03_button_irq.mmd
+│   │   ├── 04_button_sequence.mmd
+│   │   ├── 05_lcd.mmd
+│   │   ├── 06_application.mmd
+│   │   ├── 07_backend_metrics.mmd
+│   │   ├── 08_build_module.mmd
+│   │   ├── 09_handoffs.mmd
+│   │   ├── 10_gates.mmd
+│   │   ├── 11_register_learning.mmd
+│   │   └── 12_network_optional.mmd
+│   ├── hardware-survey.md
+│   ├── phase0
+│   │   ├── 00_BASELINE.md
+│   │   ├── 01_ARCHITECTURE.md
+│   │   ├── 02_HARDWARE.md
+│   │   ├── 03_BOOT_DEPLOYMENT.md
+│   │   ├── 04_KERNEL_BUILD.md
+│   │   ├── 05_BUTTON_DRIVER.md
+│   │   ├── 06_LCD_DRIVER.md
+│   │   ├── 07_APPLICATION.md
+│   │   ├── 08_INTERFACE_CONTRACTS.md
+│   │   ├── 09_TEAM_REPO_TOOLS.md
+│   │   ├── 10_TASKS_GATES.md
+│   │   ├── 11_TEST_PLAN.md
+│   │   ├── 12_VIVA_REPORT.md
+│   │   ├── 13_TBD_RISKS.md
+│   │   ├── 14_REFERENCES.md
+│   │   ├── 15_DIAGRAMS.md
+│   │   ├── README.md
+│   │   └── VALIDATION.md
+│   ├── progress.md
+│   ├── references
+│   │   ├── 2.1.md
+│   │   ├── 2.2.md
+│   │   ├── 2.3.md
+│   │   ├── 2.4.md
+│   │   ├── 2.5.md
+│   │   ├── FIGMA_GUIDELINES.md
+│   │   └── Final Project Description HK1-26-27.pdf
+│   └── report
+│       └── .gitkeep
+├── drivers
+│   ├── Kconfig
+│   ├── Makefile
+│   ├── buttons
+│   │   └── .gitkeep
+│   └── st7789
+│       └── .gitkeep
+├── hardware
+│   ├── bom.md
+│   ├── datasheets.md
+│   ├── pinout.md
+│   └── schematic
+│       └── .gitkeep
+├── interfaces
+│   ├── buttons.md
+│   ├── display.md
+│   └── hardware.md
+├── kernel
+│   ├── build
+│   │   └── .gitkeep
+│   ├── configs
+│   │   └── .gitkeep
+│   ├── kernel-version.md
+│   ├── overlays
+│   │   └── README.md
+│   └── patches
+│       └── .gitkeep
+└── tests
+    ├── benchmark-plan.md
+    ├── drivers
+    │   └── .gitkeep
+    ├── hardware
+    │   └── .gitkeep
+    └── integration
+        └── .gitkeep

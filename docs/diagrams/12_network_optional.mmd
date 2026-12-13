@@ -1,0 +1,21 @@
+flowchart LR
+  subgraph H["Q15 DEFERRED — sơ đồ tham khảo"]
+    DHCP["DHCP / dnsmasq<br/>IP + boot info"]
+    TFTP["TFTP server<br/>Pi boot files, not laptop boot"]
+    NFS["NFS export<br/>separate Pi arm64 rootfs"]
+  end
+  subgraph P["Raspberry Pi 4"]
+    E["EEPROM bootloader"]
+    K["Linux kernel in RAM"]
+    APP["systemd + application"]
+    USB["USB boot files / rootfs"]
+    E -->|USB boot P0| USB --> K
+    K -->|mount USB root P0| USB
+    K --> APP
+  end
+  E <-->|DHCP boot stage| DHCP
+  E <-->|TFTP boot stage| TFTP
+  TFTP -->|kernel + DT| K
+  K <-->|NFS root runtime if configured| NFS
+  NOTE["Q15 DEFERRED, ngoài G0–G7 và P0/P1.<br/>Network Boot và Network FS độc lập.<br/>NFS root requires live server; USB root can be independent.<br/>Do not start DHCP on shared school LAN."]
+  NOTE -.-> NFS

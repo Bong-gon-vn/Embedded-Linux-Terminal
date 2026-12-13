@@ -1,0 +1,27 @@
+flowchart TB
+  subgraph C["Common application core — C"]
+    UI["Menu / module state"]
+    EV["Input policy + event loop"]
+    GR["RGB565 graphics"]
+    API["Platform API: init / wait / state / present<br/>metrics / time / shutdown"]
+    UI --> GR --> API
+    API --> EV --> UI
+  end
+  API -->|build target PI| PI["Pi backend (ARM64 Linux)"]
+  API -->|build target DESKTOP| DE["Desktop backend (x86-64)"]
+  PI <-->|read/poll 1B| B["/dev/project_buttons"]
+  PI -->|write 153600 B| L["/dev/project_lcd"]
+  PI <-->|metrics / time| OS["Linux kernel user-facing APIs"]
+  OS --> STAT["/proc/stat → CPU deltas"]
+  OS --> MEM["/proc/meminfo → MemAvailable"]
+  OS --> TEMP["/sys/class/thermal → temp"]
+  OS --> FS["statvfs → root storage"]
+  OS --> UP["/proc/uptime + uname"]
+  OS --> TM["REALTIME wall clock<br/>MONOTONIC durations"]
+  DE <-->|keydown/up; focus; quit| KEYS["SDL2 keyboard → logical 6 bits"]
+  DE -->|texture/render| WIN["SDL2 virtual TFT window"]
+  DE <-->|validity flags / time| MOCK["Host adapter or labeled simulated metrics"]
+  classDef own fill:#302b19,stroke:#FACC15,color:#fff
+  classDef stock fill:#25272c,stroke:#858991,color:#fff
+  class UI,EV,GR,API,PI,DE own
+  class B,L,OS,STAT,MEM,TEMP,FS,UP,TM,KEYS,WIN,MOCK stock

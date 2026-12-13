@@ -1,0 +1,43 @@
+flowchart TD
+  subgraph APP["T5 — App"]
+    MOD["UI module state"] --> DRAW["Graphics primitives + bitmap font"]
+    DRAW --> BUF["Canonical u16 RGB565 RAM buffer<br/>clip, 320 x 240 proposed"]
+    BUF --> SER["Pi backend serialize high byte first<br/>row-major, 153600 bytes if 320 x 240"]
+    BUF --> SDL["Desktop backend SDL2 texture<br/>host endian conversion"]
+    SER --> SYSC["write(fd, frame, exact size)"]
+  end
+  subgraph K["T3/T4 — Kernel"]
+    SYSC --> VFS["VFS → LCD write handler"]
+    VFS --> ZERO{"count = 0?"}
+    ZERO -->|yes| NOOP["Return 0, no SPI command or pixel data"]
+    ZERO -->|no| VALID{"Online + exact count?"}
+    VALID -->|no| ERR["Return negative errno"]
+    VALID -->|yes| COPY["Copy complete frame from user<br/>kernel buffer; no SPI on copy failure"]
+    COPY --> LOCK["Serialize transfer / mutex"]
+    LOCK --> WIN["Set CASET/RASET window<br/>logical orientation and offsets"]
+    WIN --> RAMWR["RAMWR command; DC=DATA"]
+    RAMWR --> CH["Chunk within max transfer/message<br/>panel CS and continuation rules"]
+    CH --> CORE["spi_message / spi_transfer<br/>spi_sync / controller dispatch"]
+    CORE --> CTRL["Controller driver<br/>CLK/CS/FIFO; IRQ or DMA if used"]
+    CTRL --> CHECK{"All transfers successful?"}
+    CHECK -->|yes| DONE["Return exact full frame count"]
+    CHECK -->|no| ERR
+    DT["elt,st7789 overlay → spi_device match<br/>reg, mode/speed, DC/RST/BL"] --> PROBE["Probe, resource acquire, reset/init<br/>register char dev only after ready"]
+    PROBE --> VALID
+    WIN --> GP["GPIO descriptors<br/>DC / RST (BL optional)"]
+  end
+  subgraph HW["T1 — Hardware"]
+    CTRL -->|MMIO| REG["SPI peripheral registers + FIFO"]
+    REG -->|MOSI/SCLK/CS| LCD["ST7789 command decoder / GRAM"]
+    GP -->|electrical DC/RST| LCD
+    LCD --> PIX["LCD panel scanning / pixels"]
+  end
+  DONE -->|return bytes| APP
+  NOOP -->|return 0| APP
+  ERR -->|log, resync, whole-frame retry if safe| APP
+  classDef own fill:#302b19,stroke:#FACC15,color:#fff
+  classDef cfg fill:#172f30,stroke:#22D3C5,color:#fff
+  classDef stock fill:#25272c,stroke:#858991,color:#fff
+  class MOD,DRAW,BUF,SER,SYSC,ZERO,NOOP,VALID,COPY,LOCK,WIN,RAMWR,CH,CHECK,DONE,ERR,PROBE own
+  class DT cfg
+  class SDL,VFS,CORE,CTRL,GP,REG,LCD,PIX stock

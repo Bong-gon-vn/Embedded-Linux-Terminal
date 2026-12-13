@@ -1,0 +1,23 @@
+flowchart LR
+  subgraph G["GPIO — trace from source/API to bit (learning only)"]
+    DT["DT phandle + flags"] --> DESC["gpiod_get / gpiod_get_value"]
+    DESC --> GL["gpiolib / gpiochip callbacks"] --> PC["BCM pinctrl/GPIO controller driver"]
+    PC --> MM["MMIO mapping / readl / writel"]
+    MM --> FSEL["GPFSEL: 3 bits per GPIO<br/>BCM17: GPFSEL1 shift 21"]
+    MM --> LEV["GPLEV0: bit17 physical level"]
+    MM --> EDGE["GPREN / GPFEN / GPEDS<br/>edge detect / status"]
+    LEV --> INV["Active-low logical conversion"] --> STATE["u8 stable mask bit0=UP"]
+    EDGE --> IRQ["irqchip → generic IRQ → ISR"] --> WORK["Delayed work debounce"] --> DESC
+    STATE --> WAKE["generation / wait queue / poll / read"]
+  end
+  subgraph S["SPI — trace from app to serial bits"]
+    PIX["RGB565 red F800 → F8 00"] --> WR["write + ST7789 command/data"]
+    WR --> MSG["spi_message / spi_transfer"] --> SDRV["Controller driver chosen by DT"]
+    SDRV --> REG["MMIO: control/status, CLK, FIFO"]
+    REG --> SHIFT["Clock divider + shift register<br/>IRQ/DMA as actual source uses"]
+    SHIFT --> WIRE["MOSI bits / SCLK / CS"] --> GRAM["ST7789 GRAM → scan pixels"]
+    WR --> DC["gpiod for DC/RST"] --> GRAM
+  end
+  NOTE["Do not write existing controller registers directly.<br/>Verify exact BCM2711 register map and pinned source.<br/>ARM64 does not change peripheral register width."]
+  NOTE -.-> MM
+  NOTE -.-> REG

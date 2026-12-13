@@ -1,0 +1,32 @@
+flowchart TD
+  START["Initialize selected backend / graphics / app"] --> INIT["Read initial state<br/>suppress held keys until release if needed"]
+  INIT --> NEXT["Compute next monotonic deadline<br/>refresh, timer, hold/repeat, metrics"]
+  NEXT --> WAIT["wait_input(timeout)<br/>Pi poll / SDL wait"]
+  WAIT --> EVENT{"Result"}
+  EVENT -->|ready| READ["Read current stable snapshot"]
+  EVENT -->|timeout| TICK["No new input"]
+  EVENT -->|quit/stop| END["Graceful shutdown / close resources"]
+  EVENT -->|error| ERR["Log + bounded retry or stop"]
+  ERR -->|retry| INIT
+  ERR -->|stop| END
+  READ --> RESYNC{"Stall / screen transition?"}
+  RESYNC -->|yes| DROP["Resync state<br/>discard stale action; block held keys"]
+  RESYNC -->|no| DELTA["Compare old/new<br/>update press/release timestamps"]
+  DROP --> TIMER["Check monotonic deadlines every loop"]
+  DELTA --> TIMER
+  TICK --> TIMER
+  TIMER --> POLICY["Chỉ hướng repeat<br/>hold 500 ms, interval 33 ms ban đầu"]
+  POLICY --> MENU["Menu / navigation"]
+  POLICY --> MON["System Monitor"]
+  POLICY --> CLK["Clock / Stopwatch / Countdown"]
+  POLICY --> TEST["Hardware Test<br/>nhấn RETURN để kiểm, giữ 2 s để thoát"]
+  MENU --> DIRTY{"UI dirty?"}
+  MON --> DIRTY
+  CLK --> DIRTY
+  TEST --> DIRTY
+  DIRTY -->|no| NEXT
+  DIRTY -->|yes| DRAW["Draw latest framebuffer from UI state"] --> PRESENT["present(frame)<br/>Pi synchronous / SDL window"]
+  PRESENT -->|success| NEXT
+  PRESENT -->|error| ERR
+  classDef own fill:#302b19,stroke:#FACC15,color:#fff
+  class START,INIT,NEXT,WAIT,EVENT,READ,TICK,END,ERR,RESYNC,DROP,DELTA,TIMER,POLICY,MENU,MON,CLK,TEST,DIRTY,DRAW,PRESENT own

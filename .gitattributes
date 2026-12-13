@@ -1,0 +1,17 @@
+# LF cho text khi cộng tác giữa Linux và Windows
+* text=auto eol=lf
+*.sh text eol=lf
+*.bash text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.cc text eol=lf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.dts text eol=lf
+*.dtsi text eol=lf
+Makefile text eol=lf
+Kbuild text eol=lf
+Kconfig text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.pdf binary
