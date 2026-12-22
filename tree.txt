@@ -24,42 +24,29 @@ Embedded-Linux-Terminal
 │   └── network
 │       └── .gitkeep
 ├── docs
-│   ├── AI_HANDOFF.md
-│   ├── MASTER_HANDOFF.md
 │   ├── architecture.md
+│   ├── hardware_info.md
+│   ├── software.md
 │   ├── diagrams
-│   │   ├── 01_system.mmd
-│   │   ├── 02_boot.mmd
-│   │   ├── 03_button_irq.mmd
-│   │   ├── 04_button_sequence.mmd
-│   │   ├── 05_lcd.mmd
-│   │   ├── 06_application.mmd
-│   │   ├── 07_backend_metrics.mmd
-│   │   ├── 08_build_module.mmd
-│   │   ├── 09_handoffs.mmd
-│   │   ├── 10_gates.mmd
-│   │   ├── 11_register_learning.mmd
-│   │   └── 12_network_optional.mmd
-│   ├── hardware-survey.md
+│   │   ├── 01_system.md
+│   │   ├── 02_boot.md
+│   │   ├── 03_button_irq.md
+│   │   ├── 04_button_sequence.md
+│   │   ├── 05_lcd.md
+│   │   ├── 06_application.md
+│   │   ├── 07_backend_metrics.md
+│   │   ├── 08_build_module.md
+│   │   ├── 09_handoffs.md
+│   │   ├── 10_gates.md
+│   │   ├── 11_register_learning.md
+│   │   └── 12_network_optional.md
+│   ├── evidence
+│   │   ├── host-build-context.md
+│   │   └── stock-usb-boot.md
 │   ├── phase0
 │   │   ├── 00_BASELINE.md
-│   │   ├── 01_ARCHITECTURE.md
-│   │   ├── 02_HARDWARE.md
-│   │   ├── 03_BOOT_DEPLOYMENT.md
-│   │   ├── 04_KERNEL_BUILD.md
-│   │   ├── 05_BUTTON_DRIVER.md
-│   │   ├── 06_LCD_DRIVER.md
-│   │   ├── 07_APPLICATION.md
 │   │   ├── 08_INTERFACE_CONTRACTS.md
-│   │   ├── 09_TEAM_REPO_TOOLS.md
-│   │   ├── 10_TASKS_GATES.md
-│   │   ├── 11_TEST_PLAN.md
-│   │   ├── 12_VIVA_REPORT.md
-│   │   ├── 13_TBD_RISKS.md
-│   │   ├── 14_REFERENCES.md
-│   │   ├── 15_DIAGRAMS.md
-│   │   ├── README.md
-│   │   └── VALIDATION.md
+│   │   └── 11_TEST_PLAN.md
 │   ├── progress.md
 │   ├── references
 │   │   ├── 2.1.md

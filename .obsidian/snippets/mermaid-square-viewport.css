@@ -1,0 +1,7 @@
+/* Give Obsidian's Mermaid viewport room to zoom and pan. */
+.markdown-rendered .mermaid,
+.markdown-source-view.mod-cm6 .mermaid {
+    inline-size: 100%;
+    min-block-size: min-content;
+    aspect-ratio: 1 / 1;
+}

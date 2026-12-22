@@ -115,6 +115,8 @@ Embedded-Linux-Terminal/
 │   └── integration/
 ├── docs/
 │   ├── architecture.md
+│   ├── hardware_info.md
+│   ├── software.md
 │   ├── progress.md
 │   └── report/
 ├── README.md

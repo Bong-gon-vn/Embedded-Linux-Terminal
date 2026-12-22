@@ -1,6 +1,8 @@
 # Kế hoạch benchmark Q07 — NOT RUN
 
-Đo chi phí tài nguyên, chất lượng hiển thị và độ trễ của luồng nút → app → LCD. Dùng kết quả để đánh giá cấu hình SPI hợp lệ và ảnh hưởng của các thành phần. Mọi ô kết quả để trống đến khi đo. [Q07 và owner](../docs/phase0/13_TBD_RISKS.md) · [Test plan](../docs/phase0/11_TEST_PLAN.md)
+Đo chi phí tài nguyên, chất lượng hiển thị và độ trễ của luồng nút → app → LCD. Dùng kết quả để đánh giá cấu hình SPI hợp lệ và ảnh hưởng của các thành phần. Mọi ô kết quả để trống đến khi đo. [Q07 và owner](../docs/phase0/00_BASELINE.md#hạng-mục-còn-mở) · [Test plan](../docs/phase0/11_TEST_PLAN.md)
+
+Snapshot RAM, nhiệt độ, clock và mạng ngày 2026-12-18 là thông tin môi trường. Benchmark Q07 và stress/đo công suất vẫn **NOT RUN**. [Bằng chứng khảo sát](../docs/hardware_info.md#snapshot-hệ-thống)
 
 ## Môi trường cần ghi
 

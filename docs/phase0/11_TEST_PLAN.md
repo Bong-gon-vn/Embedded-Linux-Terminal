@@ -1,6 +1,6 @@
-# 11 — Test and acceptance plan (all NOT RUN)
+# 11 — Test and acceptance plan (BT01 đạt, các bài còn lại NOT RUN)
 
-Luồng target: sau khảo sát và xác nhận Pi/USB riêng, chạy stock USB boot T03b trước G1/G2. Dùng kết quả để khóa G1, rồi kiểm self-built kernel, module, tích hợp Pi, built-in và service theo phụ thuộc. Kiểm tra host/desktop và phần cứng ngoại vi có thể đi song song khi đủ điều kiện tương ứng. Hardware photos/terminal logs not yet available. Each test record: test ID, date, tester, board/OS/kernel/toolchain/commit, setup and steps, expected vs observed, status PASS/FAIL/BLOCKED/NOT RUN, artifact link, fault owner and retry. Do not claim simulated results as physical evidence.
+Luồng target: sau khảo sát và xác nhận Pi/USB riêng, chạy stock USB boot T03b trước G1/G2. Dùng kết quả để khóa G1, rồi kiểm self-built kernel, module, tích hợp Pi, built-in và service theo phụ thuộc. Kiểm tra host/desktop và phần cứng ngoại vi có thể đi song song khi đủ điều kiện tương ứng. BT01 có bằng chứng từ terminal người dùng cung cấp ngày 2026-12-18. Đã thấy boot từ USB đúng thiết bị, rootfs mở rộng, `aarch64`, OS/boot mount và SSH Ethernet. BT02 và các bài custom/hardware chưa chạy. [Bằng chứng BT01](../software_n_tools.md#eeprom-firmware-và-usb) Each test record: test ID, date, tester, board/OS/kernel/toolchain/commit, setup and steps, expected vs observed, status PASS/FAIL/BLOCKED/NOT RUN, artifact link, fault owner and retry. Do not claim simulated results as physical evidence.
 
 | ID | Stage / action | Expected result | Owner |
 |---|---|---|---|
