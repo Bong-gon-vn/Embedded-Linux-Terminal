@@ -92,7 +92,7 @@ Log ghi cùng `test.c` được build với `-std=c17 -Wall -Wextra`. Kết qu�
 | `test_x86` | ELF64 x86-64 | Đạt theo log 18/12 |
 | `test_arm64` | ELF64 AArch64, liên kết động, interpreter `/lib/ld-linux-aarch64.so.1` | Chưa chạy trên Pi |
 
-Build ứng dụng SDL2, build module, thử Kbuild ARM trên x86_64 và custom kernel đều **NOT RUN**. Toolchain host trên đây là ứng viên G1. Compiler dùng để build stock kernel theo `/proc/version` là GCC 14.2.0 Debian `14.2.0-19`, GNU Binutils 2.44.
+Trên laptop Xubuntu ở lần khảo sát này, build ứng dụng SDL2, build module, thử Kbuild ARM trên x86_64 và custom kernel đều **NOT RUN**. Toolchain host trên đây là ứng viên G1. Compiler dùng để build stock kernel theo `/proc/version` là GCC 14.2.0 Debian `14.2.0-19`, GNU Binutils 2.44.
 
 ## Bản lưu chọn lọc của stock kernel
 
@@ -138,13 +138,38 @@ Ba file có sẵn, nguồn theo log là kho gói Raspberry Pi. Đã đọc metad
 | `linux_6.18.65.orig.tar.xz` | 155483608 | `c92606f956f09dc50b5a0e2af9e86763fce27ada1647de97f8d1ac8cfc95801d`, khớp `.dsc` |
 | `linux_6.18.65-1+rpt1.debian.tar.xz` | 2565572 | `e5776ffcdb69332c264053888fc0931432ee623c8858bda76977630d7feb94c6`, khớp `.dsc` |
 
-`Vcs-Git` trong `.dsc` trỏ đến [RPi-Distro/linux-packaging](https://github.com/RPi-Distro/linux-packaging.git). Linux Git commit và SHA-256 của OS image còn TBD. Các digest trên định danh tarball nguồn. Khớp metadata kiểm tra tính toàn vẹn của file có sẵn. Việc xác thực nguồn phát hành còn mở. Chưa giải nén, áp patch hoặc build gói.
+`Vcs-Git` trong `.dsc` trỏ đến [RPi-Distro/linux-packaging](https://github.com/RPi-Distro/linux-packaging.git). Lần khảo sát gói nguồn ban đầu chưa có commit và SHA-256 ảnh OS. Kết quả bổ sung ở [hồ sơ G1](#hồ-sơ-cần-chốt-tại-g1). Các digest trên định danh tarball nguồn. Khớp metadata kiểm tra tính toàn vẹn của file có sẵn. Việc xác thực nguồn phát hành còn mở. Ở bước này nhóm chưa áp patch hoặc build lại gói Debian.
 
 ## Hồ sơ cần chốt tại G1
 
-- M2 bổ sung SHA-256 của đúng image OS đã dùng và backup và rollback. [Hồ sơ phần cứng](hardware_info.md).
-- M3 truy xuất Linux Git commit, chốt host toolchain, config và quy trình tái lập. Nếu chưa xác định được commit, trình nhóm phương án khóa bằng source package đã xác thực, kèm phiên bản, patch và digest. G1 hiện vẫn yêu cầu commit.
-- M3/M5 chốt sysroot và thư viện đích của Pi app theo tiêu chí G1 hiện có. Sysroot của app được ghi riêng với đầu vào Kbuild. Kiểm chạy ARM64 trên Pi, build SDL2 và kiểm chứng `Module.symvers`/generated headers thuộc các lượt được phép sau. [Gate và task](progress.md)
+### Khảo sát T04a của M3 ngày 22/12/2026
+
+**G1 còn mở.** Các thông số dưới đây dùng để nhóm đối chiếu trước T04b. Tách biệt ảnh tham chiếu tải từ kho phát hành, USB đã boot của M2 và bản tự build trong môi trường thử.
+
+| Đầu vào | Kết quả khảo sát | Cần chốt |
+|---|---|---|
+| Ảnh OS | [Raspberry Pi OS Lite ARM64, 16/12/2026](https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-12-16/). SHA-256 tệp `2026-12-16-raspios-trixie-arm64-lite.img.xz` là `2e140981dbf6fd89b1eaae434229b35cd263a25347a95d7bd87021fcf7da970f` | M2 đối chiếu với tệp nén gốc đã dùng cho USB và xác nhận bộ quay lui |
+| Kernel stock | Mục đầu của `debian/changelog` trong `linux_6.18.65-1+rpt1.debian.tar.xz` ghi [commit 5eafcb4f0fe5b158f2c91895d337cbe93bc55cdb](https://github.com/raspberrypi/linux/commit/5eafcb4f0fe5b158f2c91895d337cbe93bc55cdb). Hash vmlinuz trong gói trùng [bản lưu stock](#bản-lưu-chọn-lọc-của-stock-kernel) | M2/M3 đối chiếu nguồn với gói phát hành. Cây tại commit có thể khác bản đóng gói do patch của Debian |
+| Đầu vào Kbuild | [Snapshot mã nguồn](https://codeload.github.com/raspberrypi/linux/tar.gz/5eafcb4f0fe5b158f2c91895d337cbe93bc55cdb) có SHA-256 `70d4954deed19d7591de8664d69d69aebd6bc8db6234e2769877e53808b183a9`. Đề xuất `ARCH=arm64`, `bcm2711_defconfig` và [pi4.fragment](../kernel/configs/pi4.fragment) với `CONFIG_SPI_BCM2835=y` | M3 ghi hash cấu hình cuối, toolchain và tên release sau khi nhóm chọn đầu vào |
+| Toolchain | Máy thử Debian 13 x86_64 dùng GCC cross 14.2.0-19, GNU ld 2.44, Make 4.4.1, DTC 1.7.2. Log máy ảo Ubuntu 24.04.4 ghi GCC cross 14.2.0-4ubuntu2~24.04.2, GNU ld 2.42 | M3 so sánh cấu hình trước khi chọn toolchain. Hai máy trên khác laptop Xubuntu khảo sát trước |
+| Sysroot app | Trích từ ảnh tham chiếu vào `~/ELT/sysroots/2026-12-16-raspios-trixie-arm64-lite/`. Chương trình C17 liên kết với libc ARM64 và in `ELT C17 arm64 8` trên QEMU user mode | M3/M5 kiểm thư viện và trình nạp động của ứng dụng thật |
+
+#### Cách kiểm lại trên Linux x86_64
+
+Từ thư mục gốc của repo, dùng Bash, Git, Make, curl, Python 3, dpkg-deb, tar, xz, debugfs, kmod, DTC, GCC cross 14, binutils và libc phát triển ARM64. Cài thêm qemu-user để chạy thử ELF. Các lệnh dưới chỉ khảo sát, không ghi lên USB hay nạp module.
+
+~~~bash
+bash kernel/build/probe.sh &&
+bash kernel/build/source.sh &&
+bash kernel/build/stock.sh &&
+bash kernel/build/os.sh
+~~~
+
+Các script kiểm hash trước khi giải nén. Nếu đã có cây Linux ở `~/ELT/linux-source/`, bước kiểm lại cây hiện có chỉ so Makefile và defconfig. Thư mục `~/ELT/evidence/` chứa `host.txt`, `source.txt`, `stock-audit.txt`, `os.sha256`, `sysroot.txt` và `qemu.txt` khi có QEMU. M2 có thể chỉ kiểm tệp nén gốc bằng `bash kernel/build/os.sh "/đường/dẫn/ảnh.img.xz"`. Giữ cache, sysroot và log ngoài Git.
+
+#### Phạm vi thử nghiệm
+
+Bản thử riêng `6.18.65-v8-elt-m3-trial1` chạy trên QEMU với module mẫu. Các tệp và log ở gói bàn giao thử bên ngoài Git. Chưa kiểm chứng bản này trên Pi, chưa thử driver thật và chưa duyệt G1/G2. Đối chiếu [tiến độ](progress.md) và [yêu cầu bàn giao](phase0/08_INTERFACE_CONTRACTS.md#build-artifact-contract) trước khi dùng cho tích hợp.
 
 Manifest custom còn cần branch và exact Linux commit, config/fragments và checksum, localversion, release, tên Image/DTB/DTBO, chính sách ký module, generated headers, `Module.symvers`, vermagic và hash. M3 bàn giao context khớp release cho M1/M4. Stock có `CONFIG_MODVERSIONS`, nên đo đúng context nếu thử module ngoài cây. `modules_prepare` riêng lẻ chưa sinh `Module.symvers` khi bật tùy chọn này. [Build artifact contract](phase0/08_INTERFACE_CONTRACTS.md#build-artifact-contract)
 
