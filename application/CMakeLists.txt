@@ -5,8 +5,10 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 option(M5_BUILD_DESKTOP "Build SDL2 desktop simulator" ON)
 option(M5_BUILD_PI "Build Raspberry Pi application" OFF)
+
 set(M5_SOURCES
     core/app.c
+    core/key_repeat.c
     graphics/framebuffer.c
     graphics/graphics.c
     graphics/font.c
@@ -15,7 +17,8 @@ set(M5_SOURCES
     apps/clock_app.c
     apps/stopwatch.c
     apps/countdown.c
-    apps/hardware_test.c
+    apps/admin.c
+    apps/snake.c
 )
 if(M5_BUILD_DESKTOP)
     find_package(PkgConfig REQUIRED)

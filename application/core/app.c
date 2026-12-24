@@ -1,5 +1,6 @@
 #include "app.h"
 #include "input.h"
+#include "key_repeat.h"
 
 #include "../graphics/framebuffer.h"
 #include "../graphics/graphics.h"
@@ -10,6 +11,8 @@
 #include "../apps/clock_app.h"
 #include "../apps/stopwatch.h"
 #include "../apps/countdown.h"
+#include "../apps/admin.h"
+#include "../apps/snake.h"
 
 #include <stdio.h>
 
@@ -17,8 +20,18 @@ static Page page = PAGE_MENU;
 static int selected = 0;
 static uint8_t previous = 0;
 
+/* Keys that auto-repeat while held in the menu. */
+static const uint8_t MENU_REPEAT_KEYS = KEY_UP | KEY_DOWN | KEY_LEFT | KEY_RIGHT;
+static const uint64_t MENU_REPEAT_INTERVAL_MS = 300;
+static KeyRepeat menu_repeat;
+
 static Stopwatch sw;
 static Countdown cd;
+static Admin admin;
+static Snake snake;
+static CountdownField countdown_field;
+static const uint64_t COUNTDOWN_REPEAT_INTERVAL_MS = 80;
+static KeyRepeat countdown_repeat;
 
 static uint64_t tick = 0;
 static int running = 1;
@@ -29,19 +42,48 @@ static const uint16_t WHITE = 0x0000;
 static const uint16_t MUTED = 0x0000;
 static const uint16_t ACCENT = 0x0000;
 static const uint16_t GREEN = 0x0000;
-static const uint16_t RED = 0x0000;
+static const uint16_t RED = 0xF800;
 
 void app_init(void)
 {
     page = PAGE_MENU;
     selected = 0;
     previous = 0;
+    key_repeat_reset(&menu_repeat);
 
     sw_reset(&sw);
     cd_reset(&cd, 60);
+    countdown_field = COUNTDOWN_HOURS;
 
     tick = 0;
     running = 1;
+}
+
+static void update_countdown(AppInput in, uint8_t pressed)
+{
+    uint8_t held = in.keys & (KEY_UP | KEY_DOWN);
+    pressed |= key_repeat_update(&countdown_repeat, held, in.now_ms, COUNTDOWN_REPEAT_INTERVAL_MS);
+
+    if ((pressed & KEY_LEFT) && countdown_field > COUNTDOWN_HOURS)
+    {
+        countdown_field--;
+    }
+    if ((pressed & KEY_RIGHT) && countdown_field < COUNTDOWN_SECONDS)
+    {
+        countdown_field++;
+    }
+
+    if (pressed & KEY_SELECT)
+    {
+        cd_toggle(&cd, in.now_ms);
+    }
+
+    bool up = (pressed & KEY_UP) != 0;
+    bool down = (pressed & KEY_DOWN) != 0;
+    if (up != down)
+    {
+        cd_adjust(&cd, in.now_ms, countdown_field, up);
+    }
 }
 
 void app_update(AppInput in)
@@ -59,6 +101,16 @@ void app_update(AppInput in)
 
     if (page == PAGE_MENU)
     {
+        uint8_t held = (uint8_t)(in.keys & MENU_REPEAT_KEYS);
+        pressed |= key_repeat_update(&menu_repeat, held, in.now_ms, MENU_REPEAT_INTERVAL_MS);
+    }
+    else
+    {
+        key_repeat_reset(&menu_repeat);
+    }
+
+    if (page == PAGE_MENU)
+    {
         if (pressed & KEY_LEFT)
         {
             selected = (selected + menu_count() - 1) % menu_count();
@@ -71,17 +123,17 @@ void app_update(AppInput in)
 
         if (pressed & KEY_UP)
         {
-            if (selected >= 3)
+            if (selected >= MENU_COLUMNS)
             {
-                selected -= 3;
+                selected -= MENU_COLUMNS;
             }
         }
 
         if (pressed & KEY_DOWN)
         {
-            if (selected + 3 < menu_count())
+            if (selected + MENU_COLUMNS < menu_count())
             {
-                selected += 3;
+                selected += MENU_COLUMNS;
             }
         }
 
@@ -89,30 +141,40 @@ void app_update(AppInput in)
         {
             switch (selected)
             {
-                case 0:
+                case MENU_MONITOR:
                     page = PAGE_MONITOR;
                     break;
 
-                case 1:
+                case MENU_CLOCK:
                     page = PAGE_CLOCK;
                     break;
 
-                case 2:
+                case MENU_STOPWATCH:
                     page = PAGE_STOPWATCH;
                     break;
 
-                case 3:
+                case MENU_COUNTDOWN:
                     page = PAGE_COUNTDOWN;
+                    key_repeat_reset(&countdown_repeat);
                     break;
 
-                case 4:
-                    page = PAGE_HARDWARE;
+                case MENU_ADMIN:
+                    admin = (Admin){0};
+                    page = PAGE_ADMIN;
                     break;
 
-                default:
-                    running = 0;
+                case MENU_SNAKE:
+                    snake_init(&snake);
+                    page = PAGE_SNAKE;
                     break;
             }
+        }
+    }
+    else if (page == PAGE_ADMIN)
+    {
+        if (!admin_update(&admin, pressed))
+        {
+            page = PAGE_MENU;
         }
     }
     else if (pressed & KEY_RETURN)
@@ -133,36 +195,11 @@ void app_update(AppInput in)
     }
     else if (page == PAGE_COUNTDOWN)
     {
-        if (pressed & KEY_SELECT)
-        {
-            cd_toggle(&cd, in.now_ms);
-        }
-
-        if (pressed & KEY_LEFT)
-        {
-            cd_reset(&cd, 0);
-        }
-
-        if (pressed & KEY_UP)
-        {
-            uint64_t current = cd_value(&cd, in.now_ms);
-            cd_reset(&cd, current / 1000 + 300);
-        }
-
-        if (pressed & KEY_DOWN)
-        {
-            uint64_t current = cd_value(&cd, in.now_ms);
-            uint64_t seconds = current / 1000;
-
-            if (seconds > 10)
-            {
-                cd_reset(&cd, seconds - 10);
-            }
-            else
-            {
-                cd_reset(&cd, 0);
-            }
-        }
+        update_countdown(in, pressed);
+    }
+    else if (page == PAGE_SNAKE)
+    {
+        snake_update(&snake, pressed, in.now_ms);
     }
 }
 
@@ -199,7 +236,7 @@ static void draw_home_icon(int index, int x, int y, int selected_icon)
     gfx_fill_round_rect(x, y, 48, 48, 10, icon_bg);
     gfx_round_rect(x, y, 48, 48, 10, border_color);
 
-    if (index == 0)
+    if (index == MENU_MONITOR)
     {
         /* Monitor: outline-only screen, stand and outlined activity bars. */
         gfx_round_rect(x + 9, y + 9, 30, 25, 3, icon_color);
@@ -209,7 +246,7 @@ static void draw_home_icon(int index, int x, int y, int selected_icon)
         gfx_rect(x + 22, y + 19, 5, 11, icon_color);
         gfx_rect(x + 30, y + 14, 5, 16, icon_color);
     }
-    else if (index == 1)
+    else if (index == MENU_CLOCK)
     {
         /* Clock: circular face and hands. */
         gfx_circle(x + 24, y + 24, 15, icon_color);
@@ -217,7 +254,7 @@ static void draw_home_icon(int index, int x, int y, int selected_icon)
         gfx_line(x + 24, y + 24, x + 33, y + 29, icon_color);
         gfx_fill_circle(x + 24, y + 24, 1, icon_color);
     }
-    else if (index == 2)
+    else if (index == MENU_STOPWATCH)
     {
         /* Stopwatch: top button, outer ring and hands. */
         gfx_round_rect(x + 20, y + 5, 8, 5, 2, icon_color);
@@ -226,7 +263,7 @@ static void draw_home_icon(int index, int x, int y, int selected_icon)
         gfx_line(x + 24, y + 28, x + 24, y + 19, icon_color);
         gfx_line(x + 24, y + 28, x + 31, y + 32, icon_color);
     }
-    else if (index == 3)
+    else if (index == MENU_COUNTDOWN)
     {
         /* Countdown: timer top and clock face. */
         gfx_line(x + 18, y + 8, x + 30, y + 8, icon_color);
@@ -235,46 +272,59 @@ static void draw_home_icon(int index, int x, int y, int selected_icon)
         gfx_line(x + 24, y + 28, x + 24, y + 19, icon_color);
         gfx_line(x + 24, y + 28, x + 32, y + 28, icon_color);
     }
-    else
+    else if (index == MENU_ADMIN)
     {
-        /* Hardware test: six outlined keys, not filled blocks. */
-        gfx_round_rect(x + 8, y + 8, 32, 32, 4, icon_color);
-
-        for (int button = 0; button < 6; button++)
-        {
-            int button_x = x + 11 + (button % 3) * 10;
-            int button_y = y + 13 + (button / 3) * 13;
-
-            gfx_round_rect(button_x, button_y, 7, 7, 2, icon_color);
-        }
+        gfx_circle(x + 24, y + 15, 7, icon_color);
+        gfx_round_rect(x + 10, y + 25, 28, 13, 5, icon_color);
+    }
+    else if (index == MENU_SNAKE)
+    {
+        gfx_line(x + 12, y + 34, x + 24, y + 34, icon_color);
+        gfx_line(x + 24, y + 34, x + 24, y + 20, icon_color);
+        gfx_line(x + 24, y + 20, x + 34, y + 20, icon_color);
+        gfx_fill_rect(x + 33, y + 17, 6, 7, icon_color);
+        gfx_fill_rect(x + 34, y + 9, 3, 3, icon_color);
     }
 }
 
 static void draw_home_screen(void)
 {
-    static const char *labels[] = {
-        "MONITOR",
-        "CLOCK",
-        "STOPWATCH",
-        "COUNTDOWN",
-        "HARDWARE"
-    };
-
-    /* Three icons on the first row, two centered on the second row. */
-    static const int icon_x[] = { 32, 136, 240, 84, 188 };
-    static const int icon_y[] = { 42, 42, 42, 137, 137 };
-
     fb_clear(0xFFFF);
 
     for (int i = 0; i < menu_count(); i++)
     {
-        int text_width = font_width(labels[i], 1);
-        int text_x = icon_x[i] + (48 - text_width) / 2;
+        int icon_x = 32 + (i % MENU_COLUMNS) * 104;
+        int icon_y = 42 + (i / MENU_COLUMNS) * 95;
+        const char *label = menu_name(i);
+        int text_x = icon_x + (48 - font_width(label, 1)) / 2;
 
-        draw_home_icon(i, icon_x[i], icon_y[i], i == selected);
-        uint16_t label_color = (i == selected) ? 0x0000 : 0x0000;
-        font_text(text_x, icon_y[i] + 54, labels[i], label_color, 1);
+        draw_home_icon(i, icon_x, icon_y, i == selected);
+        font_text(text_x, icon_y + 54, label, MUTED, 1);
     }
+}
+
+static void draw_countdown(void)
+{
+    uint64_t seconds = cd_seconds(&cd, tick);
+    char time[32];
+    snprintf(time, sizeof(time), "%02llu:%02llu:%02llu",
+             (unsigned long long)(seconds / 3600),
+             (unsigned long long)(seconds / 60 % 60),
+             (unsigned long long)(seconds % 60));
+
+    const int scale = 2;
+    int x = (SCREEN_WIDTH - font_width(time, scale)) / 2;
+    int character_width = font_width("0", scale);
+
+    for (int i = 0; time[i] != '\0'; i++)
+    {
+        bool selected_digit = time[i] != ':' && i / 3 == (int)countdown_field;
+        font_char(x + i * character_width, 100, time[i], selected_digit ? RED : ACCENT, scale);
+    }
+
+    draw_centered_text(150, cd.running ? "SELECT: PAUSE" : "SELECT: START", WHITE, 1);
+    draw_centered_text(176, "UP/DOWN: CHANGE TIME", MUTED, 1);
+    draw_centered_text(198, "LEFT/RIGHT: HOURS MIN SEC", MUTED, 1);
 }
 
 void app_render(void)
@@ -284,6 +334,18 @@ void app_render(void)
     if (page == PAGE_MENU)
     {
         draw_home_screen();
+        return;
+    }
+    if (page == PAGE_ADMIN)
+    {
+        admin_render(&admin);
+        return;
+    }
+    if (page == PAGE_SNAKE)
+    {
+        header("SNAKE");
+        snake_render(&snake);
+        font_text(10, 224, "RETURN: BACK", MUTED, 1);
         return;
     }
 
@@ -301,13 +363,9 @@ void app_render(void)
     {
         title = "STOPWATCH";
     }
-    else if (page == PAGE_COUNTDOWN)
-    {
-        title = "COUNTDOWN";
-    }
     else
     {
-        title = "HARDWARE TEST";
+        title = "COUNTDOWN";
     }
 
     header(title);
@@ -366,60 +424,7 @@ void app_render(void)
     }
     else if (page == PAGE_COUNTDOWN)
     {
-        uint64_t ms = cd_value(&cd, tick);
-        char buffer[32];
-
-        snprintf(
-            buffer,
-            sizeof(buffer),
-            "%02llu:%02llu",
-            (unsigned long long)(ms / 60000),
-            (unsigned long long)((ms / 1000) % 60)
-        );
-
-        draw_centered_text(100, buffer, ms ? ACCENT : RED, 2);
-
-        const char *status = cd.running ? "SELECT: PAUSE" : "SELECT: START";
-
-        draw_centered_text(150, status, WHITE, 1);
-        draw_centered_text(176, "UP: 5 MIN  DOWN: 10 SEC", MUTED, 1);
-        draw_centered_text(198, "LEFT: RESET 00:00", MUTED, 1);
+        draw_countdown();
     }
-    else
-    {
-        const char *names[] = {
-            "UP",
-            "DOWN",
-            "LEFT",
-            "RIGHT",
-            "SELECT",
-            "RETURN"
-        };
-
-        font_text(14, 55, "BUTTON INPUT STATUS", WHITE, 1);
-
-        for (int i = 0; i < 6; i++)
-        {
-            int x = 14 + (i % 2) * 150;
-            int y = 85 + (i / 2) * 42;
-            int on = (previous & (1u << i)) != 0;
-
-            if (on)
-            {
-                fb_fill_rect(x, y, 132, 30, 0x0000);
-                font_text(x + 10, y + 11, names[i], 0xFFFF, 1);
-            }
-            else
-            {
-                gfx_rect(x, y, 132, 30, 0x0000);
-                font_text(x + 10, y + 11, names[i], 0x0000, 1);
-            }
-        }
-
-    }
-
-    if (page != PAGE_MENU)
-    {
-        font_text(10, 224, "RETURN: BACK", MUTED, 1);
-    }
+    font_text(10, 224, "RETURN: BACK", MUTED, 1);
 }
