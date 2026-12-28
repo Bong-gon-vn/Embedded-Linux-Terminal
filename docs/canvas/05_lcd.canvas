@@ -1,0 +1,427 @@
+{
+  "nodes": [
+    {
+      "id": "e189",
+      "type": "text",
+      "x": 0,
+      "y": -60,
+      "width": 1000,
+      "height": 80,
+      "text": "# Luồng gửi khung hình ra LCD"
+    },
+    {
+      "id": "e190",
+      "type": "text",
+      "x": 0,
+      "y": 36,
+      "width": 1000,
+      "height": 130,
+      "text": "App Pi hiện dừng vòng lặp khi ghi LCD lỗi. Driver 1.1 gửi cả khung vào lần ghi hợp lệ tiếp theo sau lỗi SPI."
+    },
+    {
+      "id": "e192",
+      "type": "group",
+      "x": 0,
+      "y": 262,
+      "width": 684,
+      "height": 700,
+      "label": "Ứng dụng chuẩn bị khung hình"
+    },
+    {
+      "id": "e193",
+      "type": "text",
+      "x": 202,
+      "y": 302,
+      "width": 280,
+      "height": 52,
+      "text": "Trạng thái màn hình"
+    },
+    {
+      "id": "e194",
+      "type": "text",
+      "x": 202,
+      "y": 422,
+      "width": 280,
+      "height": 52,
+      "text": "Hàm vẽ và font bitmap"
+    },
+    {
+      "id": "e195",
+      "type": "text",
+      "x": 202,
+      "y": 542,
+      "width": 280,
+      "height": 96,
+      "text": "Framebuffer RGB565 u16 trong RAM\nCấu hình hiện tại 320×240"
+    },
+    {
+      "id": "e196",
+      "type": "text",
+      "x": 364,
+      "y": 706,
+      "width": 280,
+      "height": 96,
+      "text": "Desktop dùng texture SDL2\nchuyển theo thứ tự byte của host",
+      "color": "4"
+    },
+    {
+      "id": "e197",
+      "type": "text",
+      "x": 40,
+      "y": 706,
+      "width": 280,
+      "height": 96,
+      "text": "Pi backend xếp ảnh theo hàng\nbyte cao trước, 153.600 byte nếu 320×240"
+    },
+    {
+      "id": "e198",
+      "type": "text",
+      "x": 40,
+      "y": 870,
+      "width": 280,
+      "height": 52,
+      "text": "write vào device file LCD",
+      "color": "4"
+    },
+    {
+      "id": "e204",
+      "type": "group",
+      "x": 754,
+      "y": 262,
+      "width": 1023,
+      "height": 2506,
+      "label": "Driver kiểm tra và gửi ảnh qua SPI"
+    },
+    {
+      "id": "e205",
+      "type": "text",
+      "x": 961,
+      "y": 302,
+      "width": 280,
+      "height": 96,
+      "text": "Overlay elt,st7789\nreg, mode, tốc độ SPI và DC/RST/BL"
+    },
+    {
+      "id": "e206",
+      "type": "text",
+      "x": 961,
+      "y": 490,
+      "width": 280,
+      "height": 96,
+      "text": "Probe, reset và init panel\nchỉ tạo device node khi sẵn sàng"
+    },
+    {
+      "id": "e207",
+      "type": "text",
+      "x": 961,
+      "y": 678,
+      "width": 280,
+      "height": 74,
+      "text": "VFS chuyển write đến LCD Driver"
+    },
+    {
+      "id": "e208",
+      "type": "text",
+      "x": 951,
+      "y": 844,
+      "width": 300,
+      "height": 150,
+      "text": "count bằng 0?",
+      "color": "3"
+    },
+    {
+      "id": "e209",
+      "type": "text",
+      "x": 794,
+      "y": 1135,
+      "width": 280,
+      "height": 52,
+      "text": "Trả 0 và không phát SPI",
+      "color": "4"
+    },
+    {
+      "id": "e210",
+      "type": "text",
+      "x": 1118,
+      "y": 1086,
+      "width": 300,
+      "height": 150,
+      "text": "Thiết bị online và đủ byte?",
+      "color": "3"
+    },
+    {
+      "id": "e211",
+      "type": "text",
+      "x": 799,
+      "y": 2665,
+      "width": 280,
+      "height": 52,
+      "text": "Trả errno âm",
+      "color": "1"
+    },
+    {
+      "id": "e212",
+      "type": "text",
+      "x": 1290,
+      "y": 1328,
+      "width": 280,
+      "height": 74,
+      "text": "Sao chép cả khung từ app\ncopy lỗi thì không phát SPI"
+    },
+    {
+      "id": "e213",
+      "type": "text",
+      "x": 1290,
+      "y": 1494,
+      "width": 280,
+      "height": 74,
+      "text": "Dùng mutex để gửi từng khung theo thứ tự"
+    },
+    {
+      "id": "e214",
+      "type": "text",
+      "x": 1290,
+      "y": 1660,
+      "width": 280,
+      "height": 96,
+      "text": "Driver 1.1 đặt vùng cập nhật bằng CASET/RASET\nRAMWR bắt đầu ghi, DC chuyển sang DATA"
+    },
+    {
+      "id": "e215",
+      "type": "text",
+      "x": 1290,
+      "y": 1848,
+      "width": 280,
+      "height": 118,
+      "text": "Chia theo giới hạn transfer/message\ngiữ đúng quy tắc CS của panel"
+    },
+    {
+      "id": "e216",
+      "type": "text",
+      "x": 1290,
+      "y": 2058,
+      "width": 280,
+      "height": 74,
+      "text": "spi_sync với spi_message/spi_transfer"
+    },
+    {
+      "id": "e217",
+      "type": "text",
+      "x": 1290,
+      "y": 2224,
+      "width": 280,
+      "height": 96,
+      "text": "SPI controller điều khiển\nCLK, CS, FIFO và IRQ/DMA nếu dùng"
+    },
+    {
+      "id": "e218",
+      "type": "text",
+      "x": 1047,
+      "y": 2450,
+      "width": 280,
+      "height": 74,
+      "text": "MOSI/SCLK/CS tới ST7789\nDC/RST đi qua GPIO"
+    },
+    {
+      "id": "e219",
+      "type": "text",
+      "x": 1123,
+      "y": 2654,
+      "width": 280,
+      "height": 74,
+      "text": "ST7789 ghi GRAM và quét pixel",
+      "color": "4"
+    },
+    {
+      "id": "e220",
+      "type": "text",
+      "x": 1371,
+      "y": 2412,
+      "width": 300,
+      "height": 150,
+      "text": "Truyền thành công?",
+      "color": "3"
+    },
+    {
+      "id": "e221",
+      "type": "text",
+      "x": 1457,
+      "y": 2665,
+      "width": 280,
+      "height": 52,
+      "text": "Trả đủ số byte của khung",
+      "color": "4"
+    },
+    {
+      "id": "src",
+      "type": "text",
+      "x": -640,
+      "y": 0,
+      "width": 560,
+      "height": 280,
+      "text": "## Tài liệu và sơ đồ liên quan\n\n- [Markdown nguồn](../diagrams/05_lcd.md)\n- [Vòng lặp ứng dụng](./06_application.canvas)\n- [Truy vết đến thanh ghi](./11_register_learning.canvas)\n- [UAPI LCD](../../interfaces/display.md)\n- [Pinout và Device Tree](../../interfaces/hardware.md)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e199",
+      "fromNode": "e193",
+      "fromSide": "bottom",
+      "toNode": "e194",
+      "toSide": "top"
+    },
+    {
+      "id": "e200",
+      "fromNode": "e194",
+      "fromSide": "bottom",
+      "toNode": "e195",
+      "toSide": "top"
+    },
+    {
+      "id": "e201",
+      "fromNode": "e195",
+      "fromSide": "bottom",
+      "toNode": "e196",
+      "toSide": "top"
+    },
+    {
+      "id": "e202",
+      "fromNode": "e195",
+      "fromSide": "bottom",
+      "toNode": "e197",
+      "toSide": "top"
+    },
+    {
+      "id": "e203",
+      "fromNode": "e197",
+      "fromSide": "bottom",
+      "toNode": "e198",
+      "toSide": "top"
+    },
+    {
+      "id": "e222",
+      "fromNode": "e205",
+      "fromSide": "bottom",
+      "toNode": "e206",
+      "toSide": "top"
+    },
+    {
+      "id": "e223",
+      "fromNode": "e206",
+      "fromSide": "bottom",
+      "toNode": "e207",
+      "toSide": "top"
+    },
+    {
+      "id": "e224",
+      "fromNode": "e207",
+      "fromSide": "bottom",
+      "toNode": "e208",
+      "toSide": "top"
+    },
+    {
+      "id": "e225",
+      "fromNode": "e208",
+      "fromSide": "bottom",
+      "toNode": "e209",
+      "toSide": "top",
+      "label": "Có"
+    },
+    {
+      "id": "e226",
+      "fromNode": "e208",
+      "fromSide": "bottom",
+      "toNode": "e210",
+      "toSide": "top",
+      "label": "Không"
+    },
+    {
+      "id": "e227",
+      "fromNode": "e210",
+      "fromSide": "bottom",
+      "toNode": "e211",
+      "toSide": "top",
+      "label": "Không"
+    },
+    {
+      "id": "e228",
+      "fromNode": "e210",
+      "fromSide": "bottom",
+      "toNode": "e212",
+      "toSide": "top",
+      "label": "Có"
+    },
+    {
+      "id": "e229",
+      "fromNode": "e212",
+      "fromSide": "bottom",
+      "toNode": "e213",
+      "toSide": "top"
+    },
+    {
+      "id": "e230",
+      "fromNode": "e213",
+      "fromSide": "bottom",
+      "toNode": "e214",
+      "toSide": "top"
+    },
+    {
+      "id": "e231",
+      "fromNode": "e214",
+      "fromSide": "bottom",
+      "toNode": "e215",
+      "toSide": "top"
+    },
+    {
+      "id": "e232",
+      "fromNode": "e215",
+      "fromSide": "bottom",
+      "toNode": "e216",
+      "toSide": "top"
+    },
+    {
+      "id": "e233",
+      "fromNode": "e216",
+      "fromSide": "bottom",
+      "toNode": "e217",
+      "toSide": "top"
+    },
+    {
+      "id": "e234",
+      "fromNode": "e217",
+      "fromSide": "bottom",
+      "toNode": "e218",
+      "toSide": "top"
+    },
+    {
+      "id": "e235",
+      "fromNode": "e218",
+      "fromSide": "bottom",
+      "toNode": "e219",
+      "toSide": "top"
+    },
+    {
+      "id": "e236",
+      "fromNode": "e217",
+      "fromSide": "bottom",
+      "toNode": "e220",
+      "toSide": "top"
+    },
+    {
+      "id": "e237",
+      "fromNode": "e220",
+      "fromSide": "bottom",
+      "toNode": "e221",
+      "toSide": "top",
+      "label": "Có"
+    },
+    {
+      "id": "e238",
+      "fromNode": "e220",
+      "fromSide": "bottom",
+      "toNode": "e211",
+      "toSide": "top",
+      "label": "Không"
+    }
+  ]
+}

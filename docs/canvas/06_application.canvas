@@ -1,0 +1,373 @@
+{
+  "nodes": [
+    {
+      "id": "e239",
+      "type": "text",
+      "x": 0,
+      "y": -60,
+      "width": 1000,
+      "height": 80,
+      "text": "# Vòng lặp ứng dụng"
+    },
+    {
+      "id": "e240",
+      "type": "text",
+      "x": 0,
+      "y": 36,
+      "width": 1000,
+      "height": 130,
+      "text": "Luồng thiết kế có wait_input và resync. Bản Pi hiện gọi read(), cập nhật app, vẽ và gửi khung trong vòng lặp chính. Chờ nhả phím sau resync chưa có trong bản M5 hiện tại."
+    },
+    {
+      "id": "e242",
+      "type": "group",
+      "x": 0,
+      "y": 218,
+      "width": 1175,
+      "height": 2982,
+      "label": "Vòng lặp ứng dụng"
+    },
+    {
+      "id": "e243",
+      "type": "text",
+      "x": 80,
+      "y": 258,
+      "width": 280,
+      "height": 74,
+      "text": "Khởi tạo backend, đồ họa và app"
+    },
+    {
+      "id": "e244",
+      "type": "text",
+      "x": 80,
+      "y": 424,
+      "width": 280,
+      "height": 74,
+      "text": "Đọc trạng thái ban đầu\nchờ nhả các phím đang giữ"
+    },
+    {
+      "id": "e245",
+      "type": "text",
+      "x": 343,
+      "y": 590,
+      "width": 280,
+      "height": 96,
+      "text": "Tính hạn monotonic tiếp theo\nrefresh, timer, lặp phím và số liệu"
+    },
+    {
+      "id": "e246",
+      "type": "text",
+      "x": 752,
+      "y": 778,
+      "width": 280,
+      "height": 96,
+      "text": "wait_input(timeout)\nPi dùng poll, desktop dùng SDL2"
+    },
+    {
+      "id": "e247",
+      "type": "text",
+      "x": 742,
+      "y": 966,
+      "width": 300,
+      "height": 150,
+      "text": "Kết quả chờ",
+      "color": "3"
+    },
+    {
+      "id": "e248",
+      "type": "text",
+      "x": 616,
+      "y": 1208,
+      "width": 280,
+      "height": 52,
+      "text": "Đọc snapshot hiện tại"
+    },
+    {
+      "id": "e249",
+      "type": "text",
+      "x": 616,
+      "y": 1760,
+      "width": 280,
+      "height": 74,
+      "text": "Kiểm tra các mốc giờ ở mỗi vòng"
+    },
+    {
+      "id": "e250",
+      "type": "text",
+      "x": 545,
+      "y": 3108,
+      "width": 280,
+      "height": 52,
+      "text": "Đóng thiết bị và tài nguyên",
+      "color": "4"
+    },
+    {
+      "id": "e251",
+      "type": "text",
+      "x": 434,
+      "y": 2942,
+      "width": 280,
+      "height": 74,
+      "text": "Ghi log rồi thử lại có giới hạn hoặc dừng",
+      "color": "1"
+    },
+    {
+      "id": "e252",
+      "type": "text",
+      "x": 606,
+      "y": 1352,
+      "width": 300,
+      "height": 150,
+      "text": "Vừa bị khựng hoặc đổi màn?",
+      "color": "3"
+    },
+    {
+      "id": "e253",
+      "type": "text",
+      "x": 778,
+      "y": 1594,
+      "width": 280,
+      "height": 74,
+      "text": "Đồng bộ trạng thái và chờ nhả phím đang giữ"
+    },
+    {
+      "id": "e254",
+      "type": "text",
+      "x": 454,
+      "y": 1594,
+      "width": 280,
+      "height": 74,
+      "text": "So sánh cũ/mới và ghi thời điểm nhấn/thả"
+    },
+    {
+      "id": "e255",
+      "type": "text",
+      "x": 616,
+      "y": 1926,
+      "width": 280,
+      "height": 118,
+      "text": "Giữ 1 giây rồi lặp\nMenu 300 ms\nCountdown UP/DOWN 80 ms"
+    },
+    {
+      "id": "e256",
+      "type": "text",
+      "x": 616,
+      "y": 2136,
+      "width": 280,
+      "height": 140,
+      "text": "Menu, System Monitor, đồng hồ, bấm giờ, đếm ngược, Admin và Snake"
+    },
+    {
+      "id": "e257",
+      "type": "text",
+      "x": 449,
+      "y": 2368,
+      "width": 300,
+      "height": 150,
+      "text": "Màn hình cần vẽ lại?",
+      "color": "3"
+    },
+    {
+      "id": "e258",
+      "type": "text",
+      "x": 459,
+      "y": 2610,
+      "width": 280,
+      "height": 52,
+      "text": "Vẽ framebuffer mới nhất"
+    },
+    {
+      "id": "e259",
+      "type": "text",
+      "x": 368,
+      "y": 2754,
+      "width": 280,
+      "height": 96,
+      "text": "present(frame)\nPi ghi đồng bộ, SDL2 vẽ cửa sổ"
+    },
+    {
+      "id": "src",
+      "type": "text",
+      "x": -640,
+      "y": 0,
+      "width": 560,
+      "height": 280,
+      "text": "## Tài liệu và sơ đồ liên quan\n\n- [Markdown nguồn](../diagrams/06_application.md)\n- [Backend và số liệu hệ thống](./07_backend_metrics.canvas)\n- [UAPI nút](../../interfaces/buttons.md)\n- [UAPI LCD](../../interfaces/display.md)\n- [Luồng driver nút theo mã nguồn](../map/nut-nhan.canvas)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e260",
+      "fromNode": "e243",
+      "fromSide": "bottom",
+      "toNode": "e244",
+      "toSide": "top"
+    },
+    {
+      "id": "e261",
+      "fromNode": "e244",
+      "fromSide": "bottom",
+      "toNode": "e245",
+      "toSide": "top"
+    },
+    {
+      "id": "e262",
+      "fromNode": "e245",
+      "fromSide": "bottom",
+      "toNode": "e246",
+      "toSide": "top"
+    },
+    {
+      "id": "e263",
+      "fromNode": "e246",
+      "fromSide": "bottom",
+      "toNode": "e247",
+      "toSide": "top"
+    },
+    {
+      "id": "e264",
+      "fromNode": "e247",
+      "fromSide": "bottom",
+      "toNode": "e248",
+      "toSide": "top",
+      "label": "Có input"
+    },
+    {
+      "id": "e265",
+      "fromNode": "e247",
+      "fromSide": "bottom",
+      "toNode": "e249",
+      "toSide": "top",
+      "label": "Hết thời gian"
+    },
+    {
+      "id": "e266",
+      "fromNode": "e247",
+      "fromSide": "bottom",
+      "toNode": "e250",
+      "toSide": "top",
+      "label": "Thoát"
+    },
+    {
+      "id": "e267",
+      "fromNode": "e247",
+      "fromSide": "bottom",
+      "toNode": "e251",
+      "toSide": "top",
+      "label": "Lỗi"
+    },
+    {
+      "id": "e268",
+      "fromNode": "e251",
+      "fromSide": "left",
+      "toNode": "e244",
+      "toSide": "left",
+      "label": "Thử lại"
+    },
+    {
+      "id": "e269",
+      "fromNode": "e251",
+      "fromSide": "bottom",
+      "toNode": "e250",
+      "toSide": "top",
+      "label": "Dừng"
+    },
+    {
+      "id": "e270",
+      "fromNode": "e248",
+      "fromSide": "bottom",
+      "toNode": "e252",
+      "toSide": "top"
+    },
+    {
+      "id": "e271",
+      "fromNode": "e252",
+      "fromSide": "bottom",
+      "toNode": "e253",
+      "toSide": "top",
+      "label": "Có"
+    },
+    {
+      "id": "e272",
+      "fromNode": "e252",
+      "fromSide": "bottom",
+      "toNode": "e254",
+      "toSide": "top",
+      "label": "Không"
+    },
+    {
+      "id": "e273",
+      "fromNode": "e253",
+      "fromSide": "bottom",
+      "toNode": "e249",
+      "toSide": "top"
+    },
+    {
+      "id": "e274",
+      "fromNode": "e254",
+      "fromSide": "bottom",
+      "toNode": "e249",
+      "toSide": "top"
+    },
+    {
+      "id": "e275",
+      "fromNode": "e249",
+      "fromSide": "bottom",
+      "toNode": "e255",
+      "toSide": "top"
+    },
+    {
+      "id": "e276",
+      "fromNode": "e255",
+      "fromSide": "bottom",
+      "toNode": "e256",
+      "toSide": "top"
+    },
+    {
+      "id": "e277",
+      "fromNode": "e256",
+      "fromSide": "bottom",
+      "toNode": "e257",
+      "toSide": "top"
+    },
+    {
+      "id": "e278",
+      "fromNode": "e257",
+      "fromSide": "left",
+      "toNode": "e245",
+      "toSide": "left",
+      "label": "Không"
+    },
+    {
+      "id": "e279",
+      "fromNode": "e257",
+      "fromSide": "bottom",
+      "toNode": "e258",
+      "toSide": "top",
+      "label": "Có"
+    },
+    {
+      "id": "e280",
+      "fromNode": "e258",
+      "fromSide": "bottom",
+      "toNode": "e259",
+      "toSide": "top"
+    },
+    {
+      "id": "e281",
+      "fromNode": "e259",
+      "fromSide": "left",
+      "toNode": "e245",
+      "toSide": "left",
+      "label": "Thành công"
+    },
+    {
+      "id": "e282",
+      "fromNode": "e259",
+      "fromSide": "bottom",
+      "toNode": "e251",
+      "toSide": "top",
+      "label": "Lỗi"
+    }
+  ]
+}

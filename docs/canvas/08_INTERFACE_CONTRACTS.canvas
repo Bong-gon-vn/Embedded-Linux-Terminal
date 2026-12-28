@@ -1,0 +1,438 @@
+{
+  "nodes": [
+    {
+      "id": "e585",
+      "type": "text",
+      "x": 0,
+      "y": -60,
+      "width": 1000,
+      "height": 80,
+      "text": "# Giao ước: mỗi bên gửi gì, nhận gì"
+    },
+    {
+      "id": "e586",
+      "type": "text",
+      "x": 0,
+      "y": 36,
+      "width": 1000,
+      "height": 130,
+      "text": "App chỉ nói chuyện với hai file trong /dev. Ai cũng sửa được code bên trong phần của mình, miễn giữ đúng các quy tắc dưới đây."
+    },
+    {
+      "id": "e588",
+      "type": "group",
+      "x": 0,
+      "y": 220,
+      "width": 1060,
+      "height": 588,
+      "label": "Đọc nút: UAPI-BUTTON v1, đã khóa"
+    },
+    {
+      "id": "e589",
+      "type": "text",
+      "x": 24,
+      "y": 250,
+      "width": 215,
+      "height": 76,
+      "text": "6 nút nhấn"
+    },
+    {
+      "id": "e590",
+      "type": "text",
+      "x": 289,
+      "y": 250,
+      "width": 215,
+      "height": 76,
+      "text": "Button Driver"
+    },
+    {
+      "id": "e592",
+      "type": "text",
+      "x": 554,
+      "y": 250,
+      "width": 215,
+      "height": 76,
+      "text": "/dev/project_buttons"
+    },
+    {
+      "id": "e594",
+      "type": "text",
+      "x": 819,
+      "y": 250,
+      "width": 215,
+      "height": 76,
+      "text": "App đọc 1 byte"
+    },
+    {
+      "id": "e596",
+      "type": "text",
+      "x": 24,
+      "y": 360,
+      "width": 117,
+      "height": 74,
+      "text": "**bit 7**\nluôn 0"
+    },
+    {
+      "id": "e597",
+      "type": "text",
+      "x": 151,
+      "y": 360,
+      "width": 117,
+      "height": 74,
+      "text": "**bit 6**\nluôn 0"
+    },
+    {
+      "id": "e598",
+      "type": "text",
+      "x": 278,
+      "y": 360,
+      "width": 117,
+      "height": 74,
+      "text": "**bit 5**\nRETURN"
+    },
+    {
+      "id": "e599",
+      "type": "text",
+      "x": 405,
+      "y": 360,
+      "width": 117,
+      "height": 74,
+      "text": "**bit 4**\nSELECT"
+    },
+    {
+      "id": "e600",
+      "type": "text",
+      "x": 532,
+      "y": 360,
+      "width": 117,
+      "height": 74,
+      "text": "**bit 3**\nRIGHT"
+    },
+    {
+      "id": "e601",
+      "type": "text",
+      "x": 659,
+      "y": 360,
+      "width": 117,
+      "height": 74,
+      "text": "**bit 2**\nLEFT"
+    },
+    {
+      "id": "e602",
+      "type": "text",
+      "x": 786,
+      "y": 360,
+      "width": 117,
+      "height": 74,
+      "text": "**bit 1**\nDOWN"
+    },
+    {
+      "id": "e603",
+      "type": "text",
+      "x": 913,
+      "y": 360,
+      "width": 117,
+      "height": 74,
+      "text": "**bit 0**\nUP"
+    },
+    {
+      "id": "e604",
+      "type": "text",
+      "x": 24,
+      "y": 444,
+      "width": 700,
+      "height": 44,
+      "text": "1 nghĩa là đang nhấn. Ví dụ 0x11 là UP + SELECT. App tự xử lý giữ và lặp phím."
+    },
+    {
+      "id": "e605",
+      "type": "text",
+      "x": 24,
+      "y": 496,
+      "width": 1012,
+      "height": 284,
+      "text": "| Thao tác | Quy tắc |\n|---|---|\n| Mở | Một phiên đọc độc lập, O_RDONLY \\| O_CLOEXEC. Có trạng thái ban đầu. App bỏ qua nút đã bị giữ lúc mở. |\n| read() | Đọc ngay 1 byte trạng thái ổn định, thành công trả 1. Yêu cầu 0 byte trả 0. Kích thước khác báo EINVAL. |\n| poll() | Báo đọc được khi chưa đọc trạng thái ban đầu hoặc có thay đổi từ lần đọc thành công. Thay đổi trong lúc đọc vẫn được báo. Offline thì báo ERR/HUP. |\n| Đóng | Driver giải phóng phiên đọc. O_NONBLOCK và file offset không đổi cách đọc. |"
+    },
+    {
+      "id": "e606",
+      "type": "group",
+      "x": 1140,
+      "y": 220,
+      "width": 1060,
+      "height": 588,
+      "label": "Ghi LCD: UAPI-LCD v1, đã khóa cách dùng, khổ hình chờ xác minh"
+    },
+    {
+      "id": "e607",
+      "type": "text",
+      "x": 1164,
+      "y": 250,
+      "width": 200,
+      "height": 76,
+      "text": "App vẽ 1 khung hình"
+    },
+    {
+      "id": "e608",
+      "type": "text",
+      "x": 1434,
+      "y": 250,
+      "width": 200,
+      "height": 76,
+      "text": "/dev/project_lcd"
+    },
+    {
+      "id": "e610",
+      "type": "text",
+      "x": 1704,
+      "y": 250,
+      "width": 200,
+      "height": 76,
+      "text": "LCD Driver"
+    },
+    {
+      "id": "e612",
+      "type": "text",
+      "x": 1974,
+      "y": 250,
+      "width": 200,
+      "height": 76,
+      "text": "ST7789"
+    },
+    {
+      "id": "e614",
+      "type": "text",
+      "x": 1164,
+      "y": 360,
+      "width": 1012,
+      "height": 438,
+      "text": "| Việc | Quy tắc |\n|---|---|\n| Mở | Một phiên ghi độc lập, O_WRONLY \\| O_CLOEXEC |\n| Điểm ảnh | RGB565, 2 byte, byte cao trước. Gửi theo hàng từ góc trên trái, không header, không padding |\n| Khổ hình | Ngang 320×240 là dự kiến, tức 153.600 byte nếu panel đúng khổ |\n| write 0 byte | Trả 0 và không phát SPI |\n| Sai kích thước | Báo EINVAL |\n| Khung hợp lệ | Chờ truyền xong rồi trả đủ số byte, hoặc báo lỗi |\n| Lỗi, ghi thiếu | App phục hồi rồi gửi lại cả khung khi an toàn. Màn hình có thể đổi một phần nếu bus lỗi giữa chừng |\n| Truyền SPI | Driver tự chia các đoạn bên trong |"
+    },
+    {
+      "id": "e615",
+      "type": "group",
+      "x": 0,
+      "y": 888,
+      "width": 1060,
+      "height": 362,
+      "label": "Gặp lỗi thì app làm gì"
+    },
+    {
+      "id": "e616",
+      "type": "text",
+      "x": 24,
+      "y": 912,
+      "width": 1012,
+      "height": 328,
+      "text": "| Tình huống | Cách xử lý |\n|---|---|\n| Thiếu thiết bị, offline (ENOENT, ENODEV, ERR/HUP) | Đóng fd nếu đang mở, thử lại có giới hạn hoặc dừng |\n| Thiết bị đang bận (EBUSY) | Dừng app/service trước khi chạy test độc lập |\n| Sai kích thước hoặc vùng nhớ (EINVAL, EFAULT) | Sửa lời gọi. Copy lỗi giữ thông báo nút hoặc không phát SPI |\n| Chờ bị ngắt (EINTR) | Tính lại thời gian chờ bằng đồng hồ monotonic, thử tiếp nếu còn chạy |\n| Thiếu quyền (EACCES, EPERM) | Kiểm udev và group elt. App chạy non-root, quyền 0660 |"
+    },
+    {
+      "id": "e617",
+      "type": "group",
+      "x": 1140,
+      "y": 888,
+      "width": 1060,
+      "height": 620,
+      "label": "Bàn giao và duyệt thay đổi"
+    },
+    {
+      "id": "e618",
+      "type": "text",
+      "x": 1164,
+      "y": 918,
+      "width": 300,
+      "height": 150,
+      "text": "**M3 giao** Image, DTB, overlay, module cùng phiên bản, kèm manifest, hash, kết quả thử và bản quay lui"
+    },
+    {
+      "id": "e619",
+      "type": "text",
+      "x": 1534,
+      "y": 918,
+      "width": 270,
+      "height": 150,
+      "text": "**M2** đối chiếu bộ tệp và USB đích"
+    },
+    {
+      "id": "e620",
+      "type": "text",
+      "x": 1874,
+      "y": 918,
+      "width": 300,
+      "height": 150,
+      "text": "Triển khai trên Pi"
+    },
+    {
+      "id": "e623",
+      "type": "text",
+      "x": 1164,
+      "y": 1138,
+      "width": 640,
+      "height": 80,
+      "text": "**M1, M4** build module bằng cùng build context: config, headers sinh ra và Module.symvers"
+    },
+    {
+      "id": "e625",
+      "type": "text",
+      "x": 1164,
+      "y": 1258,
+      "width": 800,
+      "height": 240,
+      "text": "| Đổi giao ước về | Ai duyệt |\n|---|---|\n| Nút | M1 + M5 |\n| LCD | M4 + M5 |\n| Phần cứng, Device Tree | M1 + M3 + M4 |\n| Build và deploy | M2 + M3 |"
+    },
+    {
+      "id": "e626",
+      "type": "group",
+      "x": 0,
+      "y": 1330,
+      "width": 1060,
+      "height": 244,
+      "label": "Device Tree"
+    },
+    {
+      "id": "e627",
+      "type": "text",
+      "x": 24,
+      "y": 1358,
+      "width": 494,
+      "height": 96,
+      "text": "Mô tả tài nguyên phần cứng cho driver. M1/M4 xác nhận chân, nguồn, khổ màn hình, SPI. M3 đưa vào hai overlay độc lập."
+    },
+    {
+      "id": "e628",
+      "type": "text",
+      "x": 542,
+      "y": 1358,
+      "width": 494,
+      "height": 74,
+      "text": "Driver nút nhận sáu GPIO qua **elt,buttons**. Driver LCD gắn với **elt,st7789**."
+    },
+    {
+      "id": "e629",
+      "type": "text",
+      "x": 24,
+      "y": 1472,
+      "width": 494,
+      "height": 74,
+      "text": "Chân thực tế, tên thuộc tính và tốc độ SPI chờ xác minh tại G2. Kiểm xung đột GPIO/CS trước khi dùng."
+    },
+    {
+      "id": "e630",
+      "type": "group",
+      "x": 1140,
+      "y": 1588,
+      "width": 1060,
+      "height": 222,
+      "label": "Ứng dụng và G2"
+    },
+    {
+      "id": "e631",
+      "type": "text",
+      "x": 1164,
+      "y": 1616,
+      "width": 494,
+      "height": 74,
+      "text": "Core dùng chung trạng thái nút, đồng hồ, số liệu và kết quả vẽ. Backend Pi gọi hai driver thật."
+    },
+    {
+      "id": "e632",
+      "type": "text",
+      "x": 1682,
+      "y": 1616,
+      "width": 494,
+      "height": 74,
+      "text": "Backend SDL2 mô phỏng nút và màn hình, xóa trạng thái nhấn khi mất focus, ghi rõ số liệu mô phỏng."
+    },
+    {
+      "id": "e633",
+      "type": "text",
+      "x": 1164,
+      "y": 1708,
+      "width": 494,
+      "height": 74,
+      "text": "G2 còn rà đọc đồng thời và ngắt kết nối khi fd đang mở. Driver giữ dữ liệu tới khi fd cuối đóng."
+    },
+    {
+      "id": "e634",
+      "type": "text",
+      "x": 1682,
+      "y": 1708,
+      "width": 494,
+      "height": 74,
+      "text": "Sau khi bị khựng, app đọc lại trạng thái nút hiện tại và chờ nhả phím đang giữ."
+    },
+    {
+      "id": "src",
+      "type": "text",
+      "x": -640,
+      "y": 0,
+      "width": 560,
+      "height": 280,
+      "text": "## Tài liệu và sơ đồ liên quan\n\n- [Markdown nguồn](../phase0/08_INTERFACE_CONTRACTS.md)\n- [UAPI nút](../../interfaces/buttons.md)\n- [UAPI LCD](../../interfaces/display.md)\n- [Pinout và Device Tree](../../interfaces/hardware.md)\n- [Kế hoạch kiểm thử](./11_TEST_PLAN.canvas)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e591",
+      "fromNode": "e589",
+      "fromSide": "right",
+      "toNode": "e590",
+      "toSide": "left"
+    },
+    {
+      "id": "e593",
+      "fromNode": "e590",
+      "fromSide": "right",
+      "toNode": "e592",
+      "toSide": "left"
+    },
+    {
+      "id": "e595",
+      "fromNode": "e592",
+      "fromSide": "right",
+      "toNode": "e594",
+      "toSide": "left"
+    },
+    {
+      "id": "e609",
+      "fromNode": "e607",
+      "fromSide": "right",
+      "toNode": "e608",
+      "toSide": "left"
+    },
+    {
+      "id": "e611",
+      "fromNode": "e608",
+      "fromSide": "right",
+      "toNode": "e610",
+      "toSide": "left"
+    },
+    {
+      "id": "e613",
+      "fromNode": "e610",
+      "fromSide": "right",
+      "toNode": "e612",
+      "toSide": "left"
+    },
+    {
+      "id": "e621",
+      "fromNode": "e618",
+      "fromSide": "right",
+      "toNode": "e619",
+      "toSide": "left"
+    },
+    {
+      "id": "e622",
+      "fromNode": "e619",
+      "fromSide": "right",
+      "toNode": "e620",
+      "toSide": "left"
+    },
+    {
+      "id": "e624",
+      "fromNode": "e618",
+      "fromSide": "bottom",
+      "toNode": "e623",
+      "toSide": "top"
+    }
+  ]
+}

@@ -44,7 +44,6 @@ Luồng target: sau khảo sát và xác nhận Pi/USB riêng, chạy stock USB 
 | A08 | clock and time change | wall time shown; stopwatch/countdown unaffected by wall clock jump | M5 |
 | A09 | start/pause/resume/reset countdown/stopwatch | elapsed monotonic correct, no underflow, visual completion | M5 |
 | A10 | sustained input while timer active | timers still progress, no starvation | M5 |
-| A11 | Hardware Test gồm nhấn và giữ RETURN | Nhấn RETURN hiển thị bit, giữ liên tục 2 giây mới thoát, LCD pattern và trạng thái đúng | M5 |
 | A12 | missing device/permissions/failed present | clean error/log, bounded retry, no spin | M5 |
 | I01 | ARM64 app manual against two .ko | end-to-end button → UI → LCD | M2/all |
 | I02 | run for prolonged period (e.g. 30min proposed) | stable, no accumulating memory/CPU issues | all |
@@ -63,4 +62,4 @@ Chạy ca zero-length trên fd LCD đã mở hợp lệ, khi không có frame ha
 
 ## Demo acceptance
 
-Boot own USB into custom ARM64 kernel; show uname, modules/probe logs and /dev nodes; demonstrate CLI tests (stop app to avoid exclusive open), then app with 6 physical keys, menu/monitor/clock/timer/hardware test. Show LCD color/corner pattern and bitmask combination. If built-in achieved, show kernel config =y, no project .ko loaded, device functionality after reboot. If only module, honestly report achieved requirement level and blocker. Show SDL parallel development and source architecture. Explain why IRQ + state/notify, why SPI framework, why ARM64. Capture evidence, not fabricated screenshots. Report measured values with conditions (SPI clock, frame size, kernel, board, method), not theoretical numbers called benchmark.
+Boot own USB into custom ARM64 kernel; show uname, modules/probe logs and /dev nodes; demonstrate CLI tests (stop app to avoid exclusive open), then app with 6 physical keys, menu/monitor/clock/timer. Show LCD color/corner pattern and bitmask combination. If built-in achieved, show kernel config =y, no project .ko loaded, device functionality after reboot. If only module, honestly report achieved requirement level and blocker. Show SDL parallel development and source architecture. Explain why IRQ + state/notify, why SPI framework, why ARM64. Capture evidence, not fabricated screenshots. Report measured values with conditions (SPI clock, frame size, kernel, board, method), not theoretical numbers called benchmark.

@@ -78,6 +78,7 @@ Có `/dev/gpiochip0`, `/dev/gpiochip1` và symlink `/dev/gpiochip4` → `gpiochi
 | SELECT | 24 | 18 | Input, pull-up active-low |
 | RETURN | 25 | 22 | Input, pull-up active-low |
 | SPI0 MOSI | 10 | 19 | Dữ liệu LCD |
+| SPI0 MISO | 9 | 21 | LCD SDO → Pi |
 | SPI0 SCLK | 11 | 23 | Clock |
 | SPI0 CE0 | 8 | 24 | CS nếu module hỗ trợ |
 | LCD DC | 5 | 29 | Command/data |
@@ -87,13 +88,14 @@ Có `/dev/gpiochip0`, `/dev/gpiochip1` và symlink `/dev/gpiochip4` → `gpiochi
 | GND chung | — | Ví dụ 6 | Xác minh kết nối thực tế |
 | LCD VCC | TBD | TBD | Theo datasheet module thực tế |
 
-**PROPOSED.** BCM là số GPIO của SoC. Header là chân vật lý. Sáu nút độc lập nối GND, active-low, ưu tiên pull-up nội. Xác minh tiếp điểm của nút 4 chân, xung đột pinmux và overlay. SPI0/CE0 dự kiến. LCD chỉ ghi có thể bỏ MISO. Sử dụng chung GND, ngắt nguồn khi đổi dây và kiểm tra rail nguồn trước khi đấu. GPIO không cấp 5 V hay dòng tải backlight trực tiếp.
+**PROPOSED.** BCM là số GPIO của SoC. Header là chân vật lý. Sáu nút độc lập nối GND, active-low, ưu tiên pull-up nội. Xác minh tiếp điểm của nút 4 chân, xung đột pinmux và overlay. SPI0/CE0 dự kiến. Sử dụng chung GND, ngắt nguồn khi đổi dây và kiểm tra rail nguồn trước khi đấu. GPIO không cấp 5 V hay dòng tải backlight trực tiếp.
 
 ## Checklist LCD
 
 Đã có [PDF bàn giao ST7789 trên Pi 4B](../hardware/schematic/ST7789_Pi4B_Ban_giao_M1.pdf). Đây là phương án đấu nối và cấu hình khởi đầu. PDF đề xuất SPI0/CE0, SPI Mode 3, 10 MHz và khung dọc 240×320. M1/M4 đối chiếu nhãn và nguồn của module thật, cách cấp backlight và thông số panel trước khi dùng phương án này trên Pi.
 
 - **Chân nút và LCD.** PDF đề xuất `RST = BCM24` (J8-18) và `DC = BCM25` (J8-22). Bảng pinout dự kiến trên trang này dùng BCM24/25 cho SELECT/RETURN. M1 chốt chân nút, rồi M1/M3/M4 thống nhất một bảng chân chung trước khi hàn hoặc khai báo overlay. [Bảng chân Pi chính thức](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#pin-layout)
+- **SDO trên layout 9 chân.** Nối LCD `SDO` qua chân mới cạnh `LED` trên cả hai hàng rào tới SPI0 MISO, tức BCM9 ở J8-21. Dùng bảng pinout trên trang này cho đường SDO khi đối chiếu PDF bàn giao cũ. M1/M4 xác minh module đưa SDO ra ngoài và mức tín hiệu tương thích logic 3,3 V của Pi. [Bảng chân Pi chính thức](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#pin-functions)
 - **Khung ảnh.** Dự án đã chọn hướng ngang và dự kiến 320×240. M4 kiểm rotation và offset trên panel thật, rồi xác nhận kích thước khung với M5. Backend Pi chịu trách nhiệm gửi byte cao trước theo giao ước RGB565. [Giao ước LCD](../interfaces/display.md)
 
 Photograph front/back and labels; identify exact controller/module revision, actual active matrix 240×320 or other; glass orientation; RGB/BGR and color order; SPI 4-wire vs 3-wire, CS exposed/tied low, DC/RST and BL pins, regulator/level shifter presence, current limits. Datasheet ST7789 alone does not prove breakout wiring. Confirm supported supply and signal levels, max SPI frequency, timing, reset/sleep out/display on sequence, address offsets for rotation, SPI mode. M4 must test actual output, not assume one init array from Internet. If no MISO, cannot read chip ID reliably. No heavy current/backlight directly from GPIO. Use suitable backlight control transistor/circuit only if warranted. Keep grounds common and wire powered off. No powering motor/audio directly from pins.

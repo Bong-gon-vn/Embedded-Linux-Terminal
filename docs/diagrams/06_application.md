@@ -18,7 +18,7 @@ flowchart TB
   DROP --> TIMER
   DELTA --> TIMER
   TIMER --> POLICY["Áp dụng giữ/lặp cho bốn hướng<br/>500 ms rồi mỗi 33 ms theo mặc định"]
-  POLICY --> UI["Menu, theo dõi hệ thống, đồng hồ hoặc kiểm tra phần cứng<br/>giữ RETURN 2 giây để thoát Hardware Test"]
+  POLICY --> UI["Menu, theo dõi hệ thống, đồng hồ, bấm giờ hoặc đếm ngược"]
   UI --> DIRTY{"Màn hình cần vẽ lại?"}
   DIRTY -->|Không| NEXT
   DIRTY -->|Có| DRAW["Vẽ framebuffer mới nhất"]

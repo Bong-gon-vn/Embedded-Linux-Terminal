@@ -1,0 +1,41 @@
+{
+	"nodes":[
+		{"id":"g-pi","type":"group","x":1048,"y":36,"width":1784,"height":592,"color":"5","label":"Ứng dụng m5_pi · Raspberry Pi 4"},
+		{"id":"g-kernel","type":"group","x":1048,"y":748,"width":1784,"height":286,"color":"6","label":"Linux kernel · Raspberry Pi 4"},
+		{"id":"g-qemu","type":"group","x":68,"y":748,"width":504,"height":286,"color":"2","label":"M3 · Kiểm thử boot với QEMU"},
+		{"id":"g-test","type":"group","x":3028,"y":748,"width":504,"height":286,"color":"2","label":"test_lcd · Chạy riêng trên Pi"},
+		{"id":"g-desktop","type":"group","x":-162,"y":36,"width":504,"height":282,"color":"5","label":"Ứng dụng m5_desktop · Máy tính"},
+		{"id":"g-core","type":"group","x":518,"y":36,"width":504,"height":282,"color":"5","label":"M5 · Mã dùng chung"},
+		{"id":"g-buttons","type":"group","x":1048,"y":1150,"width":504,"height":274,"color":"4","label":"Phần cứng · Cụm nút"},
+		{"id":"g-lcd","type":"group","x":2328,"y":1150,"width":504,"height":274,"color":"4","label":"Phần cứng · LCD ST7789"},
+		{"id":"g-build","type":"group","x":68,"y":394,"width":504,"height":254,"color":"2","label":"M3 · Build trên máy phát triển"},
+		{"id":"desktop","type":"text","text":"## Trình mô phỏng SDL2\n\nĐọc phím máy tính và hiển thị khung RGB565 trong cửa sổ SDL2.\n\n[[elt-tong-quan-desktop|Xem code]]","x":-130,"y":68,"width":440,"height":218},
+		{"id":"core","type":"text","text":"## Lõi giao diện M5\n\nNhận trạng thái phím và thời gian để cập nhật trang đang mở rồi vẽ khung 320×240.\n\n[[elt-tong-quan-core|Xem code]]","x":550,"y":68,"width":440,"height":218},
+		{"id":"pi","type":"text","text":"## Vòng lặp trên Pi\n\nMở hai thiết bị, đọc nút, cập nhật giao diện và gửi khung đã vẽ.\n\n[[elt-tong-quan-pi|Xem code]]","x":1720,"y":68,"width":440,"height":218},
+		{"id":"input","type":"text","text":"## Đọc nút\n\nĐọc một byte từ thiết bị nút và lấy sáu bit thấp, với UP ở bit 0.\n\n[[elt-tong-quan-input|Xem code]]","x":1080,"y":398,"width":440,"height":198},
+		{"id":"monitor","type":"text","text":"## System Monitor\n\nĐọc dữ liệu CPU và RAM trên Pi để hiển thị số liệu.\n\n[[elt-tong-quan-monitor|Xem code]]","x":1720,"y":398,"width":440,"height":198},
+		{"id":"output","type":"text","text":"## Gửi khung hình\n\nBỏ qua khung trùng rồi ghi cả khung mới theo thứ tự byte cao trước.\n\n[[elt-tong-quan-output|Xem code]]","x":2360,"y":398,"width":440,"height":198},
+		{"id":"button-driver","type":"text","text":"## Driver nút\n\nMã M1 trong artifacts bắt GPIO theo overlay và tạo thiết bị cho app đọc.\n\n[[elt-tong-quan-button-driver|Xem code]]","x":1080,"y":780,"width":440,"height":222},
+		{"id":"proc","type":"text","text":"## Linux procfs\n\nCung cấp số liệu CPU qua `/proc/stat` và số liệu RAM qua `/proc/meminfo`.\n\n[[elt-tong-quan-proc|Xem code]]","x":1720,"y":780,"width":440,"height":222},
+		{"id":"lcd-driver","type":"text","text":"## Driver project_lcd\n\nNhận cả khung RGB565, so với khung trước và gửi vùng thay đổi qua SPI khi cập nhật từng vùng được bật.\n\n[[elt-tong-quan-lcd-driver|Xem code]]","x":2360,"y":780,"width":440,"height":222},
+		{"id":"buttons","type":"text","text":"## Sáu nút nhấn\n\nDevice Tree khai báo sáu đường GPIO active-low có pull-up.\n\n[[elt-tong-quan-buttons|Xem code]]","x":1080,"y":1182,"width":440,"height":210},
+		{"id":"lcd","type":"text","text":"## Màn hình ST7789\n\nOverlay đặt LCD 320×240 tại SPI0 CE0 và khai báo các chân DC, reset và backlight.\n\n[[elt-tong-quan-lcd|Xem code]]","x":2360,"y":1182,"width":440,"height":210},
+		{"id":"build","type":"text","text":"## Build kernel và overlay\n\nDùng Kbuild để tạo kernel ARM64 và dùng DTC để biên dịch hai Device Tree overlay.\n\n[[elt-tong-quan-build|Xem code]]","x":100,"y":426,"width":440,"height":190},
+		{"id":"qemu","type":"text","text":"## Boot smoke test\n\nBoot kernel với chương trình `/init` tối giản để kiểm tra khởi động và thử nạp module nếu được cấp.\n\n[[elt-tong-quan-qemu|Xem code]]","x":100,"y":780,"width":440,"height":222},
+		{"id":"test","type":"text","text":"## Kiểm thử LCD\n\nChương trình build riêng bằng GCC ghi khung màu hoặc mẫu thử vào cùng thiết bị LCD mà app dùng.\n\n[[elt-tong-quan-test|Xem code]]","x":3060,"y":780,"width":440,"height":222}
+	],
+	"edges":[
+		{"id":"desktop-core","fromNode":"desktop","fromSide":"right","toNode":"core","toSide":"left","fromEnd":"arrow","label":"API C · phím, thời gian ↔ RGB565"},
+		{"id":"pi-core","fromNode":"pi","fromSide":"left","toNode":"core","toSide":"right","fromEnd":"arrow","label":"API C · phím, thời gian ↔ RGB565"},
+		{"id":"input-pi","fromNode":"input","fromSide":"top","toNode":"pi","toSide":"bottom","label":"API C · bitmask phím"},
+		{"id":"monitor-pi","fromNode":"monitor","fromSide":"top","toNode":"pi","toSide":"bottom","label":"API C · số liệu CPU, RAM"},
+		{"id":"pi-output","fromNode":"pi","fromSide":"bottom","toNode":"output","toSide":"top","label":"API C · khung RGB565"},
+		{"id":"button-driver-input","fromNode":"button-driver","fromSide":"top","toNode":"input","toSide":"bottom","label":"read() /dev/project_buttons · 1 byte"},
+		{"id":"proc-monitor","fromNode":"proc","fromSide":"top","toNode":"monitor","toSide":"bottom","label":"procfs · bộ đếm CPU, số liệu RAM"},
+		{"id":"output-lcd-driver","fromNode":"output","fromSide":"bottom","toNode":"lcd-driver","toSide":"top","label":"write() /dev/project_lcd · 153600 byte"},
+		{"id":"buttons-button-driver","fromNode":"buttons","fromSide":"top","toNode":"button-driver","toSide":"bottom","label":"GPIO active-low · mức nhấn/thả"},
+		{"id":"lcd-driver-lcd","fromNode":"lcd-driver","fromSide":"bottom","toNode":"lcd","toSide":"top","label":"SPI0 CE0 · lệnh và pixel RGB565\nGPIO · DC, reset, backlight"},
+		{"id":"test-lcd-driver","fromNode":"test","fromSide":"left","toNode":"lcd-driver","toSide":"right","label":"write() · khung thử RGB565"},
+		{"id":"build-qemu","fromNode":"build","fromSide":"bottom","toNode":"qemu","toSide":"top","label":"Tệp đầu vào · Image, DTB"}
+	]
+}

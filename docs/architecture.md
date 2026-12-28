@@ -41,7 +41,7 @@ Laptop biên dịch kernel, driver và app cho Pi. Nhóm đóng gói kernel, c�
 | Driver · M1/M4 | Đọc nút và truyền hình sang LCD. Hai driver chạy trong kernel.                      |
 | Ứng dụng · M5  | Xử lý phím, menu và nội dung hiển thị.                                              |
 
-[Sơ đồ đầy đủ](diagrams/01_system.md) · [Sơ đồ boot](diagrams/02_boot.md) · [Sơ đồ build](diagrams/08_build_module.md)
+[Sơ đồ đầy đủ](canvas/01_system.canvas) · [Sơ đồ boot](canvas/02_boot.canvas) · [Sơ đồ build](canvas/08_build_module.canvas)
 
 ## Chia việc và tích hợp
 
@@ -96,19 +96,19 @@ Lý do phải dùng bộ tệp của M3 là để `.ko` **khớp với kernel m�
 ## Nguyên tắc triển khai
 ### Driver nút báo trạng thái ổn định
 
-- Khi nút được nhấn hoặc thả, ngắt GPIO chỉ đặt lại lịch kiểm tra cho **nút đó**. Sau khi tín hiệu yên khoảng **20 ms** theo mặc định, driver đọc lại. Driver chỉ báo app khi trạng thái ổn định thực sự đổi. [Luồng lọc rung tiếp điểm](diagrams/03_button_irq.md)
+- Khi nút được nhấn hoặc thả, ngắt GPIO chỉ đặt lại lịch kiểm tra cho **nút đó**. Sau khi tín hiệu yên khoảng **20 ms** theo mặc định, driver đọc lại. Driver chỉ báo app khi trạng thái ổn định thực sự đổi. [Luồng lọc rung tiếp điểm](canvas/03_button_irq.canvas)
 - Khi app dùng `poll()` để chờ, driver đăng ký app vào hàng đợi trước khi kiểm tra có thay đổi mới. Mỗi lần đổi trạng thái, driver tăng một bộ đếm phiên bản. `read()` lấy trạng thái kèm phiên bản, nhả khóa rồi mới sao chép byte sang app. Chỉ phiên bản đã gửi thành công được đánh dấu đã đọc. Ví dụ, nếu UP được thả trong lúc đang gửi trạng thái «UP đang nhấn», lần thả vẫn còn chờ app đọc.
 - Khi tháo thiết bị khỏi driver, chặn phiên mở mới, báo lỗi cho app đang chờ, đợi ngắt xử lý xong và hủy các lượt kiểm tra còn chờ. Giữ dữ liệu cho đến khi app đóng tay cầm thiết bị (`fd`) cuối cùng. [Giao ước nút](phase0/08_INTERFACE_CONTRACTS.md#uapi-button-v1--locked)
 
 ### Driver LCD nhận cả khung hình
 
-Driver gắn với LCD qua SPI theo cấu hình Device Tree. Kiểm tra nguồn và kích thước ảnh trước khi khởi tạo panel và cho app mở thiết bị. Khi app gửi hình, driver kiểm kích thước, sao chép đủ cả khung, rồi gửi lần lượt qua SPI theo giới hạn của bộ điều khiển. Dùng hình thử màu và đánh dấu bốn góc để kiểm màn hình thật. [Giao ước LCD](phase0/08_INTERFACE_CONTRACTS.md#uapi-lcd-v1--locked-semantics-geometry-tbd) · [Luồng LCD](diagrams/05_lcd.md)
+Driver gắn với LCD qua SPI theo cấu hình Device Tree. Kiểm tra nguồn và kích thước ảnh trước khi khởi tạo panel và cho app mở thiết bị. Khi app gửi hình, driver kiểm kích thước, sao chép đủ cả khung, rồi gửi lần lượt qua SPI theo giới hạn của bộ điều khiển. Dùng hình thử màu và đánh dấu bốn góc để kiểm màn hình thật. [Giao ước LCD](phase0/08_INTERFACE_CONTRACTS.md#uapi-lcd-v1--locked-semantics-geometry-tbd) · [Luồng LCD](canvas/05_lcd.canvas)
 
 ### App quyết định thao tác và nội dung hiển thị
 
-- Menu, theo dõi hệ thống, đồng hồ, bấm giờ, đếm ngược và kiểm tra phần cứng dùng chung logic trên Pi và laptop. Pi giao tiếp với driver thật. Bản SDL2 dùng bàn phím và cửa sổ, có ghi rõ số liệu mô phỏng.
-- Chỉ bốn phím hướng tự lặp khi giữ. Mặc định chờ **500 ms**, rồi lặp mỗi **33 ms**. Sau khi app bị khựng hoặc đổi màn, app đọc lại trạng thái mới nhất và chờ nhả các phím đang giữ. Trong Hardware Test, giữ **RETURN 2 giây** để thoát.
-- Đồng hồ, bấm giờ và đếm ngược vẫn được cập nhật khi bấm phím liên tục. Các khoảng thời gian dùng đồng hồ monotonic, tức bộ đếm thời gian không nhảy theo chỉnh giờ hệ thống. [Luồng ứng dụng](diagrams/06_application.md)
+- Menu, theo dõi hệ thống, đồng hồ, bấm giờ và đếm ngược dùng chung logic trên Pi và laptop. Pi giao tiếp với driver thật. Bản SDL2 dùng bàn phím và cửa sổ, có ghi rõ số liệu mô phỏng.
+- Chỉ bốn phím hướng tự lặp khi giữ. Mặc định chờ **500 ms**, rồi lặp mỗi **33 ms**. Sau khi app bị khựng hoặc đổi màn, app đọc lại trạng thái mới nhất và chờ nhả các phím đang giữ.
+- Đồng hồ, bấm giờ và đếm ngược vẫn được cập nhật khi bấm phím liên tục. Các khoảng thời gian dùng đồng hồ monotonic, tức bộ đếm thời gian không nhảy theo chỉnh giờ hệ thống. [Luồng ứng dụng](canvas/06_application.canvas)
 
 ### Khi một phần thay đổi
 

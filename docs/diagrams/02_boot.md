@@ -21,4 +21,4 @@ flowchart TB
   SVC --> APP["App chạy trong user space"]
 ```
 
-Ở lượt T03b, nhóm ghi phiên bản OS/kernel, phân vùng gắn và kết quả SSH làm đầu vào G1. Nếu bản tự build lỗi, giữ log và quay về bộ config, Image, DTB và module đã chạy tốt. [Lưu ý khi boot](../../boot/boot-guide.md) · [Network Boot/NFS tạm hoãn](12_network_optional.md)
+Ở lượt T03b, nhóm ghi phiên bản OS/kernel, phân vùng gắn và kết quả SSH làm đầu vào G1. Nếu bản tự build lỗi, giữ log và quay về bộ config, Image, DTB và module đã chạy tốt. [Lưu ý khi boot](../../boot/boot-guide.md) · [Network Boot/NFS tạm hoãn](../canvas/12_network_optional.canvas)

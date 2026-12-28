@@ -1,6 +1,6 @@
 # Button Driver — UAPI v1 LOCKED
 
-Nếu chỉ nhấn **UP**, snapshot ổn định mà app đọc từ `/dev/project_buttons` là `0x01` vì **UP nằm ở bit 0**. Nếu giữ cả UP và SELECT, snapshot là `0x11`.
+Nhấn **UP** thì app đọc được `0x01` từ `/dev/project_buttons` vì UP là **bit 0**. Giữ thêm **SELECT** thì đọc được `0x11`. Thứ tự cắm dây J1 xem ở [pinout thực tế](hardware.md#sáu-nút--j1).
 
 ## Byte trạng thái
 
@@ -8,23 +8,23 @@ Nếu chỉ nhấn **UP**, snapshot ổn định mà app đọc từ `/dev/proje
 |---|---|---|---|---|---|---|---|---|
 | Nút | — | — | RETURN | SELECT | RIGHT | LEFT | DOWN | UP |
 
-Snapshot là một byte `u8` ghi trạng thái ổn định hiện tại. Bit bằng 1 nghĩa là đang nhấn, bằng 0 là đã thả. Bit 6 và 7 luôn bằng 0. Vị trí bit độc lập với chân BCM và cách C sắp xếp bit-field hay union.
-
-Driver báo khi có thay đổi (State + Notification). Nhiều lần nhấn hoặc thả có thể gộp vào snapshot mới nhất. Snapshot đầu tiên gồm cả nút đang giữ. Với mỗi nút đang giữ lúc mở thiết bị, app chờ nút đó được thả rồi mới nhận thao tác từ nút đó. App tự xử lý action, hold, repeat và resync.
+Snapshot là trạng thái ổn định hiện tại của sáu nút. Bit `1` nghĩa là nhấn, `0` là thả. Bit 6–7 luôn bằng 0. Snapshot đầu tiên gồm cả nút đang giữ. Nhiều lần nhấn hoặc thả giữa hai lượt đọc có thể gộp vào snapshot mới nhất.
 
 ## App gọi driver
 
-| Thao tác | Hành vi LOCKED |
+| Thao tác | Hành vi |
 |---|---|
-| `open()` | Mở character device `/dev/project_buttons` ở chế độ read-only. Chỉ một reader. Lần mở thứ hai trả `EBUSY`. |
-| `read()` | `count = 1` trả 1 byte snapshot ngay cả khi trạng thái chưa đổi. `count = 0` trả 0. Các kích thước khác trả `EINVAL`. |
-| `poll()` | Báo `POLLIN \| POLLRDNORM` khi app chưa đọc snapshot đầu tiên hoặc có generation mới hơn lần đọc thành công gần nhất. Khi thiết bị offline, báo `ERR/HUP`. |
-| `close()` | Giải phóng dữ liệu per-open. Driver phải xử lý an toàn khi unbind mà fd vẫn mở. |
+| `open()` | Mở read-only, mỗi lần chỉ có một reader. Lần mở cạnh tranh trả `EBUSY`. |
+| `read()` | `count = 1` trả ngay một byte, kể cả khi trạng thái chưa đổi. `count = 0` trả 0. Kích thước khác trả `EINVAL`. |
+| `poll()` | Báo `POLLIN \| POLLRDNORM` nếu snapshot đầu chưa được đọc hoặc có generation mới. Khi thiết bị offline, báo `ERR/HUP`. |
+| `close()` | Giải phóng phiên đọc. Driver phải xử lý an toàn nếu unbind khi fd vẫn mở. |
 
-## Driver lọc rung và báo thay đổi
+**App Pi hiện tại** gọi `read()` trong vòng lặp chính. `app_update()` so snapshot với lần trước để nhận phím vừa nhấn và tự xử lý lặp phím. Giao ước yêu cầu chờ thả nút đang giữ lúc mở hoặc sau resync. Mã M5 hiện chưa có bước chờ thả riêng cho hai trường hợp này. [Backend Pi](../application/platform/pi/pi_main.c) · [Lõi M5](../application/core/app.c)
 
-1. Sáu nút dùng pull-up, active-low và nối GND (Q06). Driver lấy GPIO descriptor từ Device Tree Overlay. Cả cạnh lên và cạnh xuống đều tạo IRQ.
-2. IRQ chỉ đặt lịch delayed work riêng cho nút đó. Mỗi cạnh mới đặt lại thời gian chờ. Worker đọc trạng thái logic qua descriptor sau 20 ms theo mặc định (Q08). M1 có thể chỉnh thời gian sau khi đo.
-3. Khi trạng thái ổn định đổi, driver cập nhật bitmask và generation cùng nhau rồi báo app. Driver copy byte sang user space ngoài spinlock, chỉ đánh dấu đã đọc generation copy thành công. Nếu UP được thả trong lúc copy snapshot «UP đang nhấn», lần thả vẫn được báo.
+## Chống dội và báo thay đổi
 
-**TBD tại G2.** M1 và M5 review chi tiết lifecycle, concurrency và unbind. B01–B10 bao gồm IRQ, đồng thời, copy lỗi, offline và resync. [Kiến trúc](../docs/architecture.md#nguyên-tắc-triển-khai) · [Giao ước](../docs/phase0/08_INTERFACE_CONTRACTS.md) · [Kế hoạch kiểm thử](../docs/phase0/11_TEST_PLAN.md)
+1. Nút thường hở nối GND, dùng pull-up nội và active-low. Overlay cung cấp sáu GPIO, driver đăng ký IRQ cả hai cạnh.
+2. IRQ đặt lại lịch delayed work của nút. Worker đọc mức logic sau cửa sổ chống dội **20 ms**. Bản bàn giao M1 ngày 28/12 bỏ mẫu đọc nếu có cạnh ngắt mới trong lúc worker lấy mẫu.
+3. Khi bit đổi, driver cập nhật snapshot và generation rồi đánh thức bên chờ. Driver chỉ đánh dấu đã đọc generation thực sự copy thành công. Nếu UP được thả trong lúc app đang copy snapshot «UP đang nhấn», `poll()` vẫn báo snapshot mới.
+
+**Cần xác minh.** Bản source M1 ngày 28/12 nằm trong gói `M1_Final_Submission_20261228.zip`. Chưa xác nhận module đang nạp trên Pi được build từ source đó. M1 và M5 vẫn cần rà concurrency, unbind và resync theo B01–B10. [Overlay nút](../kernel/overlays/project-buttons-overlay.dts) · [Giao ước](../docs/phase0/08_INTERFACE_CONTRACTS.md) · [Kế hoạch kiểm thử](../docs/phase0/11_TEST_PLAN.md)

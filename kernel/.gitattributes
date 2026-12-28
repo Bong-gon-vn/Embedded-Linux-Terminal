@@ -1,0 +1,9 @@
+*.sh text eol=lf
+*.py text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.fragment text eol=lf
+*.dts text eol=lf
+*.dtsi text eol=lf
+Makefile text eol=lf
+Kbuild* text eol=lf

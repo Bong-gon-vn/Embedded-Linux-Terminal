@@ -1,0 +1,50 @@
+// M3 | Mapping M1 and properties M4 | BL via a suitable external driver
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2711";
+
+	/* Bật SPI0 */
+	fragment@0 {
+		target = <&spi0>;
+		__overlay__ {
+			status = "okay";
+		};
+	};
+
+	/* Không để spidev chiếm CE0 */
+	fragment@1 {
+		target = <&spidev0>;
+		__overlay__ {
+			status = "disabled";
+		};
+	};
+
+	fragment@2 {
+		target = <&spi0>;
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			project_lcd: lcd@0 {
+				compatible = "elt,st7789";
+				reg = <0>;                       /* CE0 */
+				spi-max-frequency = <10000000>;  /* 10 MHz */
+				spi-cpol;                        /* SPI mode 3 */
+				spi-cpha;
+
+				dc-gpios = <&gpio 5 0>;          /* GPIO_ACTIVE_HIGH */
+				reset-gpios = <&gpio 6 1>;       /* GPIO_ACTIVE_LOW */
+				backlight-gpios = <&gpio 12 0>;  /* qua mạch cấp tải, không kéo dòng BL trực tiếp */
+
+				width = <320>;                   /* hướng ngang */
+				height = <240>;
+				x-offset = <0>;
+				y-offset = <0>;
+				madctl = <0x60>;                 /* MV | MX: ma trận 240x320 quay ngang */
+				/* invert-colors; */             /* bật nếu panel IPS hiện màu đảo */
+			};
+		};
+	};
+};

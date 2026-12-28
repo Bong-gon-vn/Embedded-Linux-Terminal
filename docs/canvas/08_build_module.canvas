@@ -1,0 +1,492 @@
+{
+  "nodes": [
+    {
+      "id": "e313",
+      "type": "text",
+      "x": 0,
+      "y": -60,
+      "width": 1000,
+      "height": 80,
+      "text": "# Luồng build và tích hợp driver"
+    },
+    {
+      "id": "e314",
+      "type": "text",
+      "x": 0,
+      "y": 36,
+      "width": 1000,
+      "height": 130,
+      "text": "**Màu:** vàng là chỗ rẽ nhánh, hồng là xử lý lỗi hoặc quay lui, xanh lá là điểm cuối của luồng."
+    },
+    {
+      "id": "e316",
+      "type": "group",
+      "x": 0,
+      "y": 218,
+      "width": 1008,
+      "height": 1126,
+      "label": "Khóa đầu vào và build kernel"
+    },
+    {
+      "id": "e317",
+      "type": "text",
+      "x": 364,
+      "y": 258,
+      "width": 280,
+      "height": 74,
+      "text": "T04a khảo sát và log stock USB boot T03b"
+    },
+    {
+      "id": "e318",
+      "type": "text",
+      "x": 364,
+      "y": 400,
+      "width": 280,
+      "height": 52,
+      "text": "T04b / G1 khóa môi trường"
+    },
+    {
+      "id": "e319",
+      "type": "text",
+      "x": 526,
+      "y": 520,
+      "width": 280,
+      "height": 74,
+      "text": "Chốt commit Raspberry Pi Linux"
+    },
+    {
+      "id": "e320",
+      "type": "text",
+      "x": 202,
+      "y": 662,
+      "width": 280,
+      "height": 96,
+      "text": "Chốt aarch64-linux-gnu toolchain\nLinux hoặc WSL2"
+    },
+    {
+      "id": "e321",
+      "type": "text",
+      "x": 526,
+      "y": 662,
+      "width": 280,
+      "height": 96,
+      "text": "ARCH=arm64\nbcm2711_defconfig và config đã rà"
+    },
+    {
+      "id": "e322",
+      "type": "text",
+      "x": 364,
+      "y": 826,
+      "width": 280,
+      "height": 52,
+      "text": "Kbuild / GNU Make"
+    },
+    {
+      "id": "e323",
+      "type": "text",
+      "x": 688,
+      "y": 957,
+      "width": 280,
+      "height": 74,
+      "text": "Image, module tree và kernel release"
+    },
+    {
+      "id": "e324",
+      "type": "text",
+      "x": 364,
+      "y": 968,
+      "width": 280,
+      "height": 52,
+      "text": "DTC từ board DTS tạo DTB"
+    },
+    {
+      "id": "e325",
+      "type": "text",
+      "x": 40,
+      "y": 946,
+      "width": 280,
+      "height": 96,
+      "text": "Build context cho module ngoài cây\nheaders và Module.symvers",
+      "color": "4"
+    },
+    {
+      "id": "e326",
+      "type": "text",
+      "x": 526,
+      "y": 1110,
+      "width": 280,
+      "height": 52,
+      "text": "Manifest cho bộ boot đồng bộ"
+    },
+    {
+      "id": "e327",
+      "type": "text",
+      "x": 526,
+      "y": 1230,
+      "width": 280,
+      "height": 74,
+      "text": "M2 sao lưu và thử boot bản đúng release trên USB",
+      "color": "4"
+    },
+    {
+      "id": "e340",
+      "type": "group",
+      "x": 1078,
+      "y": 218,
+      "width": 1321,
+      "height": 1634,
+      "label": "Kiểm thử module rồi tích hợp built-in"
+    },
+    {
+      "id": "e341",
+      "type": "text",
+      "x": 1578,
+      "y": 258,
+      "width": 280,
+      "height": 74,
+      "text": "G2 chốt binding Device Tree và giao ước driver"
+    },
+    {
+      "id": "e342",
+      "type": "text",
+      "x": 1897,
+      "y": 424,
+      "width": 280,
+      "height": 74,
+      "text": "Build DTBO theo binding đã duyệt"
+    },
+    {
+      "id": "e343",
+      "type": "text",
+      "x": 1229,
+      "y": 998,
+      "width": 280,
+      "height": 74,
+      "text": "Mã Button Driver và LCD Driver"
+    },
+    {
+      "id": "e344",
+      "type": "text",
+      "x": 1158,
+      "y": 794,
+      "width": 280,
+      "height": 74,
+      "text": "Build context đúng kernel release"
+    },
+    {
+      "id": "e345",
+      "type": "text",
+      "x": 1502,
+      "y": 1164,
+      "width": 280,
+      "height": 74,
+      "text": "Build hai module .ko bằng Kbuild"
+    },
+    {
+      "id": "e346",
+      "type": "text",
+      "x": 1502,
+      "y": 424,
+      "width": 280,
+      "height": 74,
+      "text": "Kernel cùng release đã boot được"
+    },
+    {
+      "id": "e347",
+      "type": "text",
+      "x": 1664,
+      "y": 590,
+      "width": 280,
+      "height": 74,
+      "text": "Nạp module, kiểm probe và thử CLI"
+    },
+    {
+      "id": "e348",
+      "type": "text",
+      "x": 1816,
+      "y": 756,
+      "width": 300,
+      "height": 150,
+      "text": "Cả hai module đạt?",
+      "color": "3"
+    },
+    {
+      "id": "e349",
+      "type": "text",
+      "x": 2079,
+      "y": 1009,
+      "width": 280,
+      "height": 52,
+      "text": "Owner sửa, build và thử lại",
+      "color": "1"
+    },
+    {
+      "id": "e350",
+      "type": "text",
+      "x": 1755,
+      "y": 998,
+      "width": 280,
+      "height": 74,
+      "text": "Tích hợp vào kernel tree\nKconfig và Kbuild, chọn =y"
+    },
+    {
+      "id": "e351",
+      "type": "text",
+      "x": 1826,
+      "y": 1164,
+      "width": 280,
+      "height": 74,
+      "text": "Build Image, DT và module đồng bộ"
+    },
+    {
+      "id": "e352",
+      "type": "text",
+      "x": 1826,
+      "y": 1330,
+      "width": 280,
+      "height": 74,
+      "text": "Triển khai, reboot và kiểm lại"
+    },
+    {
+      "id": "e353",
+      "type": "text",
+      "x": 1816,
+      "y": 1496,
+      "width": 300,
+      "height": 150,
+      "text": "Bản built-in đạt?",
+      "color": "3"
+    },
+    {
+      "id": "e354",
+      "type": "text",
+      "x": 2079,
+      "y": 1738,
+      "width": 280,
+      "height": 74,
+      "text": "Bản nâng cao và bằng chứng báo cáo",
+      "color": "4"
+    },
+    {
+      "id": "e355",
+      "type": "text",
+      "x": 1755,
+      "y": 1749,
+      "width": 280,
+      "height": 52,
+      "text": "Quay lại bản .ko đã chạy tốt",
+      "color": "1"
+    },
+    {
+      "id": "src",
+      "type": "text",
+      "x": -640,
+      "y": 0,
+      "width": 560,
+      "height": 280,
+      "text": "## Tài liệu và sơ đồ liên quan\n\n- [Markdown nguồn](../diagrams/08_build_module.md)\n- [Bàn giao giữa các thành viên](./09_handoffs.canvas)\n- [Các mốc nghiệm thu](./10_gates.canvas)\n- [Hướng dẫn build M3](../../kernel/M3.md)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e328",
+      "fromNode": "e317",
+      "fromSide": "bottom",
+      "toNode": "e318",
+      "toSide": "top"
+    },
+    {
+      "id": "e329",
+      "fromNode": "e318",
+      "fromSide": "bottom",
+      "toNode": "e319",
+      "toSide": "top"
+    },
+    {
+      "id": "e330",
+      "fromNode": "e318",
+      "fromSide": "bottom",
+      "toNode": "e320",
+      "toSide": "top"
+    },
+    {
+      "id": "e331",
+      "fromNode": "e319",
+      "fromSide": "bottom",
+      "toNode": "e321",
+      "toSide": "top"
+    },
+    {
+      "id": "e332",
+      "fromNode": "e321",
+      "fromSide": "bottom",
+      "toNode": "e322",
+      "toSide": "top"
+    },
+    {
+      "id": "e333",
+      "fromNode": "e320",
+      "fromSide": "bottom",
+      "toNode": "e322",
+      "toSide": "top"
+    },
+    {
+      "id": "e334",
+      "fromNode": "e322",
+      "fromSide": "bottom",
+      "toNode": "e323",
+      "toSide": "top"
+    },
+    {
+      "id": "e335",
+      "fromNode": "e322",
+      "fromSide": "bottom",
+      "toNode": "e324",
+      "toSide": "top"
+    },
+    {
+      "id": "e336",
+      "fromNode": "e322",
+      "fromSide": "bottom",
+      "toNode": "e325",
+      "toSide": "top"
+    },
+    {
+      "id": "e337",
+      "fromNode": "e323",
+      "fromSide": "bottom",
+      "toNode": "e326",
+      "toSide": "top"
+    },
+    {
+      "id": "e338",
+      "fromNode": "e324",
+      "fromSide": "bottom",
+      "toNode": "e326",
+      "toSide": "top"
+    },
+    {
+      "id": "e339",
+      "fromNode": "e326",
+      "fromSide": "bottom",
+      "toNode": "e327",
+      "toSide": "top"
+    },
+    {
+      "id": "e356",
+      "fromNode": "e341",
+      "fromSide": "bottom",
+      "toNode": "e342",
+      "toSide": "top"
+    },
+    {
+      "id": "e357",
+      "fromNode": "e341",
+      "fromSide": "bottom",
+      "toNode": "e343",
+      "toSide": "top"
+    },
+    {
+      "id": "e358",
+      "fromNode": "e344",
+      "fromSide": "bottom",
+      "toNode": "e343",
+      "toSide": "top"
+    },
+    {
+      "id": "e359",
+      "fromNode": "e343",
+      "fromSide": "bottom",
+      "toNode": "e345",
+      "toSide": "top"
+    },
+    {
+      "id": "e360",
+      "fromNode": "e346",
+      "fromSide": "bottom",
+      "toNode": "e347",
+      "toSide": "top"
+    },
+    {
+      "id": "e361",
+      "fromNode": "e342",
+      "fromSide": "bottom",
+      "toNode": "e347",
+      "toSide": "top"
+    },
+    {
+      "id": "e362",
+      "fromNode": "e345",
+      "fromSide": "left",
+      "toNode": "e347",
+      "toSide": "left"
+    },
+    {
+      "id": "e363",
+      "fromNode": "e347",
+      "fromSide": "bottom",
+      "toNode": "e348",
+      "toSide": "top"
+    },
+    {
+      "id": "e364",
+      "fromNode": "e348",
+      "fromSide": "bottom",
+      "toNode": "e349",
+      "toSide": "top",
+      "label": "Chưa"
+    },
+    {
+      "id": "e365",
+      "fromNode": "e349",
+      "fromSide": "bottom",
+      "toNode": "e345",
+      "toSide": "top"
+    },
+    {
+      "id": "e366",
+      "fromNode": "e348",
+      "fromSide": "bottom",
+      "toNode": "e350",
+      "toSide": "top",
+      "label": "Đạt"
+    },
+    {
+      "id": "e367",
+      "fromNode": "e350",
+      "fromSide": "bottom",
+      "toNode": "e351",
+      "toSide": "top"
+    },
+    {
+      "id": "e368",
+      "fromNode": "e351",
+      "fromSide": "bottom",
+      "toNode": "e352",
+      "toSide": "top"
+    },
+    {
+      "id": "e369",
+      "fromNode": "e352",
+      "fromSide": "bottom",
+      "toNode": "e353",
+      "toSide": "top"
+    },
+    {
+      "id": "e370",
+      "fromNode": "e353",
+      "fromSide": "bottom",
+      "toNode": "e354",
+      "toSide": "top",
+      "label": "Đạt"
+    },
+    {
+      "id": "e371",
+      "fromNode": "e353",
+      "fromSide": "bottom",
+      "toNode": "e355",
+      "toSide": "top",
+      "label": "Chưa"
+    }
+  ]
+}

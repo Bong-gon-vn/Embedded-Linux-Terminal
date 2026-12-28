@@ -1,0 +1,515 @@
+{
+  "nodes": [
+    {
+      "id": "e1",
+      "type": "text",
+      "x": 0,
+      "y": -60,
+      "width": 1000,
+      "height": 80,
+      "text": "# Kiến trúc hệ thống đầy đủ"
+    },
+    {
+      "id": "e2",
+      "type": "text",
+      "x": 0,
+      "y": 36,
+      "width": 1000,
+      "height": 130,
+      "text": "Lõi ứng dụng dùng chung giữa Pi và SDL2. Pi đọc nút bằng read() và gửi khung bằng write(). Driver nút hỗ trợ thêm poll() cho chương trình cần chờ sự kiện."
+    },
+    {
+      "id": "e4",
+      "type": "group",
+      "x": 0,
+      "y": 284,
+      "width": 704,
+      "height": 580,
+      "label": "1. Build trên máy phát triển"
+    },
+    {
+      "id": "e5",
+      "type": "text",
+      "x": 212,
+      "y": 324,
+      "width": 280,
+      "height": 52,
+      "text": "Mã nguồn và PR trong Git"
+    },
+    {
+      "id": "e6",
+      "type": "text",
+      "x": 384,
+      "y": 444,
+      "width": 280,
+      "height": 74,
+      "text": "Build chéo kernel và driver\nARM64, Kbuild, Make, DTC"
+    },
+    {
+      "id": "e7",
+      "type": "text",
+      "x": 50,
+      "y": 455,
+      "width": 280,
+      "height": 52,
+      "text": "Build app bằng CMake"
+    },
+    {
+      "id": "e8",
+      "type": "text",
+      "x": 40,
+      "y": 586,
+      "width": 280,
+      "height": 96,
+      "text": "Bản desktop SDL2\nbàn phím, cửa sổ và số liệu mô phỏng",
+      "color": "4"
+    },
+    {
+      "id": "e9",
+      "type": "text",
+      "x": 374,
+      "y": 586,
+      "width": 280,
+      "height": 96,
+      "text": "Bộ bàn giao theo manifest\nImage, DTB, DTBO, modules, app"
+    },
+    {
+      "id": "e10",
+      "type": "text",
+      "x": 374,
+      "y": 750,
+      "width": 280,
+      "height": 74,
+      "text": "M2 sao lưu và ghi đúng USB\nchuyển tệp bằng SCP khi cần",
+      "color": "4"
+    },
+    {
+      "id": "e17",
+      "type": "group",
+      "x": 774,
+      "y": 284,
+      "width": 684,
+      "height": 1072,
+      "label": "2. Khởi động Raspberry Pi"
+    },
+    {
+      "id": "e18",
+      "type": "text",
+      "x": 976,
+      "y": 324,
+      "width": 280,
+      "height": 52,
+      "text": "Nguồn 5 V và GND chung"
+    },
+    {
+      "id": "e19",
+      "type": "text",
+      "x": 976,
+      "y": 444,
+      "width": 280,
+      "height": 52,
+      "text": "Boot ROM → EEPROM bootloader"
+    },
+    {
+      "id": "e20",
+      "type": "text",
+      "x": 976,
+      "y": 564,
+      "width": 280,
+      "height": 96,
+      "text": "USB FAT32\nfirmware, config.txt, cmdline.txt"
+    },
+    {
+      "id": "e21",
+      "type": "text",
+      "x": 976,
+      "y": 728,
+      "width": 280,
+      "height": 96,
+      "text": "Nạp Image ARM64 và Device Tree\nkèm overlay nếu đã cấu hình"
+    },
+    {
+      "id": "e22",
+      "type": "text",
+      "x": 1138,
+      "y": 892,
+      "width": 280,
+      "height": 96,
+      "text": "Gắn USB rootfs ext4\nRaspberry Pi OS Lite, thư viện và module"
+    },
+    {
+      "id": "e23",
+      "type": "text",
+      "x": 1138,
+      "y": 1056,
+      "width": 280,
+      "height": 74,
+      "text": "systemd và udev chuẩn bị dịch vụ và quyền"
+    },
+    {
+      "id": "e24",
+      "type": "text",
+      "x": 814,
+      "y": 903,
+      "width": 280,
+      "height": 74,
+      "text": "Kernel gắn hai driver qua Device Tree"
+    },
+    {
+      "id": "e25",
+      "type": "text",
+      "x": 814,
+      "y": 1056,
+      "width": 280,
+      "height": 74,
+      "text": "Tạo device node khi driver sẵn sàng"
+    },
+    {
+      "id": "e26",
+      "type": "text",
+      "x": 976,
+      "y": 1198,
+      "width": 280,
+      "height": 118,
+      "text": "Chạy app thủ công hoặc qua systemd\nuser thường, group elt, quyền 0660",
+      "color": "4"
+    },
+    {
+      "id": "e36",
+      "type": "group",
+      "x": 1528,
+      "y": 284,
+      "width": 360,
+      "height": 700,
+      "label": "3. Khi bấm nút"
+    },
+    {
+      "id": "e37",
+      "type": "text",
+      "x": 1568,
+      "y": 324,
+      "width": 280,
+      "height": 52,
+      "text": "Sáu nút active-low nối GND"
+    },
+    {
+      "id": "e38",
+      "type": "text",
+      "x": 1568,
+      "y": 444,
+      "width": 280,
+      "height": 74,
+      "text": "GPIO và IRQ controller của BCM2711"
+    },
+    {
+      "id": "e39",
+      "type": "text",
+      "x": 1568,
+      "y": 586,
+      "width": 280,
+      "height": 96,
+      "text": "Button Driver trong kernel\nIRQ, debounce, trạng thái u8 và wait queue"
+    },
+    {
+      "id": "e40",
+      "type": "text",
+      "x": 1568,
+      "y": 750,
+      "width": 280,
+      "height": 74,
+      "text": "VFS và character device\npoll/read trả trạng thái nút"
+    },
+    {
+      "id": "e41",
+      "type": "text",
+      "x": 1568,
+      "y": 892,
+      "width": 280,
+      "height": 52,
+      "text": "App C17 xử lý phím và vẽ lại",
+      "color": "4"
+    },
+    {
+      "id": "e46",
+      "type": "group",
+      "x": 1958,
+      "y": 284,
+      "width": 684,
+      "height": 1094,
+      "label": "4. Khi app gửi hình mới"
+    },
+    {
+      "id": "e47",
+      "type": "text",
+      "x": 2160,
+      "y": 466,
+      "width": 280,
+      "height": 74,
+      "text": "App C17 vẽ vào framebuffer RGB565"
+    },
+    {
+      "id": "e48",
+      "type": "text",
+      "x": 2160,
+      "y": 324,
+      "width": 280,
+      "height": 74,
+      "text": "System Monitor hiện đọc CPU và RAM từ /proc"
+    },
+    {
+      "id": "e49",
+      "type": "text",
+      "x": 2160,
+      "y": 608,
+      "width": 280,
+      "height": 74,
+      "text": "write gửi cả khung qua character device"
+    },
+    {
+      "id": "e50",
+      "type": "text",
+      "x": 2160,
+      "y": 750,
+      "width": 280,
+      "height": 118,
+      "text": "LCD Driver 1.1 so khung, đặt vùng vẽ và chia lượt truyền"
+    },
+    {
+      "id": "e51",
+      "type": "text",
+      "x": 2322,
+      "y": 936,
+      "width": 280,
+      "height": 118,
+      "text": "SPI framework và controller driver\nspi_message, spi_transfer, MMIO"
+    },
+    {
+      "id": "e52",
+      "type": "text",
+      "x": 1998,
+      "y": 1133,
+      "width": 280,
+      "height": 52,
+      "text": "GPIO descriptor cho DC/RST"
+    },
+    {
+      "id": "e53",
+      "type": "text",
+      "x": 2322,
+      "y": 1122,
+      "width": 280,
+      "height": 74,
+      "text": "SPI controller BCM2711\nMOSI, SCLK, CS và FIFO"
+    },
+    {
+      "id": "e54",
+      "type": "text",
+      "x": 2160,
+      "y": 1264,
+      "width": 280,
+      "height": 74,
+      "text": "ST7789 ghi GRAM và hiển thị pixel",
+      "color": "4"
+    },
+    {
+      "id": "src",
+      "type": "text",
+      "x": -640,
+      "y": 0,
+      "width": 560,
+      "height": 280,
+      "text": "## Tài liệu và sơ đồ liên quan\n\n- [Markdown nguồn](../diagrams/01_system.md)\n- [Khởi động Raspberry Pi](./02_boot.canvas)\n- [Lọc rung và ngắt GPIO](./03_button_irq.canvas)\n- [Gửi khung hình ra LCD](./05_lcd.canvas)\n- [Vòng lặp ứng dụng](./06_application.canvas)\n- [Giao ước giữa các thành phần](./08_INTERFACE_CONTRACTS.canvas)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e11",
+      "fromNode": "e5",
+      "fromSide": "bottom",
+      "toNode": "e6",
+      "toSide": "top"
+    },
+    {
+      "id": "e12",
+      "fromNode": "e5",
+      "fromSide": "bottom",
+      "toNode": "e7",
+      "toSide": "top"
+    },
+    {
+      "id": "e13",
+      "fromNode": "e7",
+      "fromSide": "bottom",
+      "toNode": "e8",
+      "toSide": "top"
+    },
+    {
+      "id": "e14",
+      "fromNode": "e6",
+      "fromSide": "bottom",
+      "toNode": "e9",
+      "toSide": "top"
+    },
+    {
+      "id": "e15",
+      "fromNode": "e7",
+      "fromSide": "bottom",
+      "toNode": "e9",
+      "toSide": "top"
+    },
+    {
+      "id": "e16",
+      "fromNode": "e9",
+      "fromSide": "bottom",
+      "toNode": "e10",
+      "toSide": "top"
+    },
+    {
+      "id": "e27",
+      "fromNode": "e18",
+      "fromSide": "bottom",
+      "toNode": "e19",
+      "toSide": "top"
+    },
+    {
+      "id": "e28",
+      "fromNode": "e19",
+      "fromSide": "bottom",
+      "toNode": "e20",
+      "toSide": "top"
+    },
+    {
+      "id": "e29",
+      "fromNode": "e20",
+      "fromSide": "bottom",
+      "toNode": "e21",
+      "toSide": "top"
+    },
+    {
+      "id": "e30",
+      "fromNode": "e21",
+      "fromSide": "bottom",
+      "toNode": "e22",
+      "toSide": "top"
+    },
+    {
+      "id": "e31",
+      "fromNode": "e22",
+      "fromSide": "bottom",
+      "toNode": "e23",
+      "toSide": "top"
+    },
+    {
+      "id": "e32",
+      "fromNode": "e21",
+      "fromSide": "bottom",
+      "toNode": "e24",
+      "toSide": "top"
+    },
+    {
+      "id": "e33",
+      "fromNode": "e24",
+      "fromSide": "bottom",
+      "toNode": "e25",
+      "toSide": "top"
+    },
+    {
+      "id": "e34",
+      "fromNode": "e23",
+      "fromSide": "bottom",
+      "toNode": "e26",
+      "toSide": "top"
+    },
+    {
+      "id": "e35",
+      "fromNode": "e25",
+      "fromSide": "bottom",
+      "toNode": "e26",
+      "toSide": "top"
+    },
+    {
+      "id": "e42",
+      "fromNode": "e37",
+      "fromSide": "bottom",
+      "toNode": "e38",
+      "toSide": "top"
+    },
+    {
+      "id": "e43",
+      "fromNode": "e38",
+      "fromSide": "bottom",
+      "toNode": "e39",
+      "toSide": "top"
+    },
+    {
+      "id": "e44",
+      "fromNode": "e39",
+      "fromSide": "bottom",
+      "toNode": "e40",
+      "toSide": "top"
+    },
+    {
+      "id": "e45",
+      "fromNode": "e40",
+      "fromSide": "bottom",
+      "toNode": "e41",
+      "toSide": "top"
+    },
+    {
+      "id": "e55",
+      "fromNode": "e48",
+      "fromSide": "bottom",
+      "toNode": "e47",
+      "toSide": "top"
+    },
+    {
+      "id": "e56",
+      "fromNode": "e47",
+      "fromSide": "bottom",
+      "toNode": "e49",
+      "toSide": "top"
+    },
+    {
+      "id": "e57",
+      "fromNode": "e49",
+      "fromSide": "bottom",
+      "toNode": "e50",
+      "toSide": "top"
+    },
+    {
+      "id": "e58",
+      "fromNode": "e50",
+      "fromSide": "bottom",
+      "toNode": "e51",
+      "toSide": "top"
+    },
+    {
+      "id": "e59",
+      "fromNode": "e50",
+      "fromSide": "bottom",
+      "toNode": "e52",
+      "toSide": "top"
+    },
+    {
+      "id": "e60",
+      "fromNode": "e51",
+      "fromSide": "bottom",
+      "toNode": "e53",
+      "toSide": "top"
+    },
+    {
+      "id": "e61",
+      "fromNode": "e53",
+      "fromSide": "bottom",
+      "toNode": "e54",
+      "toSide": "top"
+    },
+    {
+      "id": "e62",
+      "fromNode": "e52",
+      "fromSide": "bottom",
+      "toNode": "e54",
+      "toSide": "top"
+    }
+  ]
+}

@@ -1,0 +1,555 @@
+{
+  "nodes": [
+    {
+      "id": "e635",
+      "type": "text",
+      "x": 0,
+      "y": -60,
+      "width": 1000,
+      "height": 80,
+      "text": "# Kế hoạch kiểm thử"
+    },
+    {
+      "id": "e636",
+      "type": "text",
+      "x": 0,
+      "y": 36,
+      "width": 1100,
+      "height": 130,
+      "text": "Di chuyển thẻ khi có kết quả và bằng chứng. Bản Markdown nguồn ghi mã ca, tiêu chí và trạng thái. BT01 có bằng chứng ngày 18/12/2026."
+    },
+    {
+      "id": "e638",
+      "type": "group",
+      "x": 0,
+      "y": 230,
+      "width": 348,
+      "height": 758,
+      "label": "Phần cứng"
+    },
+    {
+      "id": "e639",
+      "type": "text",
+      "x": 24,
+      "y": 258,
+      "width": 300,
+      "height": 118,
+      "text": "**HW01** Verify exact board and TFT label/pinout/datasheet\n→ model and rails documented\nM1/M4"
+    },
+    {
+      "id": "e640",
+      "type": "text",
+      "x": 24,
+      "y": 394,
+      "width": 300,
+      "height": 140,
+      "text": "**HW02** Power off continuity/short check, safe rails/GND\n→ no shorts, GPIO signal 3.3V compatible\nM1"
+    },
+    {
+      "id": "e641",
+      "type": "text",
+      "x": 24,
+      "y": 552,
+      "width": 300,
+      "height": 140,
+      "text": "**HW03** Validate six switches idle/press electrical levels\n→ stable expected levels, no conflicting pin\nM1"
+    },
+    {
+      "id": "e642",
+      "type": "text",
+      "x": 24,
+      "y": 710,
+      "width": 300,
+      "height": 118,
+      "text": "**HW04** Inspect BL supply/control\n→ current rating safe, no direct heavy GPIO load\nM1/M4"
+    },
+    {
+      "id": "e643",
+      "type": "group",
+      "x": 398,
+      "y": 230,
+      "width": 348,
+      "height": 758,
+      "label": "Khởi động"
+    },
+    {
+      "id": "e644",
+      "type": "text",
+      "x": 422,
+      "y": 258,
+      "width": 300,
+      "height": 162,
+      "text": "**BT02** Xác minh media dùng chung trước/sau stock boot\n→ Media dự án khác được giữ nguyên. Nếu cần sửa EEPROM, có xác nhận riêng trước thao tác\nM2"
+    },
+    {
+      "id": "e645",
+      "type": "text",
+      "x": 422,
+      "y": 438,
+      "width": 300,
+      "height": 140,
+      "text": "**BT03** Deploy self-built bundle, reboot\n→ uname expected release, rootfs/DT/module tree match\nM2/M3"
+    },
+    {
+      "id": "e646",
+      "type": "text",
+      "x": 422,
+      "y": 596,
+      "width": 300,
+      "height": 140,
+      "text": "**BT04** Restore known-good release in controlled drill\n→ boots after rollback; no data loss\nM2"
+    },
+    {
+      "id": "e647",
+      "type": "group",
+      "x": 796,
+      "y": 230,
+      "width": 348,
+      "height": 758,
+      "label": "Build kernel (M3)"
+    },
+    {
+      "id": "e648",
+      "type": "text",
+      "x": 820,
+      "y": 258,
+      "width": 300,
+      "height": 118,
+      "text": "**K01** Cross-build exact commit/config\n→ Image/DTB/modules outputs, recorded compiler/hash"
+    },
+    {
+      "id": "e649",
+      "type": "text",
+      "x": 820,
+      "y": 394,
+      "width": 300,
+      "height": 140,
+      "text": "**K02** Reproduce build context on another host\n→ compatible artifacts/build (hash may differ unless reproducible config)"
+    },
+    {
+      "id": "e650",
+      "type": "text",
+      "x": 820,
+      "y": 552,
+      "width": 300,
+      "height": 118,
+      "text": "**K03** Check resolved DT and driver binding\n→ correct compatible, GPIO/CS owned once, no spidev conflict"
+    },
+    {
+      "id": "e651",
+      "type": "text",
+      "x": 820,
+      "y": 688,
+      "width": 300,
+      "height": 140,
+      "text": "**K04** Verify module arch/vermagic/symbol compatibility\n→ load matching .ko; mismatched rejected without force"
+    },
+    {
+      "id": "e652",
+      "type": "group",
+      "x": 1194,
+      "y": 230,
+      "width": 672,
+      "height": 758,
+      "label": "Ghép hệ thống"
+    },
+    {
+      "id": "e653",
+      "type": "text",
+      "x": 1218,
+      "y": 258,
+      "width": 300,
+      "height": 118,
+      "text": "**I01** ARM64 app manual against two .ko\n→ end-to-end button → UI → LCD\nM2/all"
+    },
+    {
+      "id": "e654",
+      "type": "text",
+      "x": 1542,
+      "y": 258,
+      "width": 300,
+      "height": 140,
+      "text": "**I02** run for prolonged period (e.g. 30min proposed)\n→ stable, no accumulating memory/CPU issues\nall"
+    },
+    {
+      "id": "e655",
+      "type": "text",
+      "x": 1218,
+      "y": 394,
+      "width": 300,
+      "height": 140,
+      "text": "**I03** full frame while input changes\n→ responsive per measured latency; no replay\nall"
+    },
+    {
+      "id": "e656",
+      "type": "text",
+      "x": 1542,
+      "y": 416,
+      "width": 300,
+      "height": 162,
+      "text": "**I04** custom drivers built-in (=y), reboot\n→ devices present without loading project .ko; matching config evidence\nM2/M3"
+    },
+    {
+      "id": "e657",
+      "type": "text",
+      "x": 1218,
+      "y": 552,
+      "width": 300,
+      "height": 140,
+      "text": "**I05** repeat B/L/A core cases on built-in\n→ same UAPI and real functionality\nall"
+    },
+    {
+      "id": "e658",
+      "type": "text",
+      "x": 1542,
+      "y": 596,
+      "width": 300,
+      "height": 184,
+      "text": "**I06** systemd cold boot, readiness, stop và restart\n→ Device dependency + bounded retry, Restart=on-failure, delay/rate-limit, một instance, dừng service trước manual\nM2/M5"
+    },
+    {
+      "id": "e659",
+      "type": "text",
+      "x": 1218,
+      "y": 710,
+      "width": 300,
+      "height": 162,
+      "text": "**I07** Quyền device với user non-root\n→ udev 0660, group elt, truy cập theo quyền, sudo chỉ quản trị\nM2"
+    },
+    {
+      "id": "e660",
+      "type": "text",
+      "x": 1542,
+      "y": 798,
+      "width": 300,
+      "height": 162,
+      "text": "**I08** unplug/power loss scenarios only safely\n→ documented recovery; avoid deliberate unsafe disconnect/write corruption\nM2"
+    },
+    {
+      "id": "e661",
+      "type": "group",
+      "x": 0,
+      "y": 1068,
+      "width": 672,
+      "height": 762,
+      "label": "Nút (M1)"
+    },
+    {
+      "id": "e662",
+      "type": "text",
+      "x": 24,
+      "y": 1096,
+      "width": 300,
+      "height": 118,
+      "text": "**B01** Open button device, read initial idle/held\n→ 1 byte correct, poll initial ready"
+    },
+    {
+      "id": "e663",
+      "type": "text",
+      "x": 348,
+      "y": 1096,
+      "width": 300,
+      "height": 96,
+      "text": "**B02** Press/release each key\n→ exact bit positions, reserved zero"
+    },
+    {
+      "id": "e664",
+      "type": "text",
+      "x": 24,
+      "y": 1232,
+      "width": 300,
+      "height": 118,
+      "text": "**B03** Simultaneous UP+SELECT, then all\n→ 0x11, 0x3F, independent release"
+    },
+    {
+      "id": "e665",
+      "type": "text",
+      "x": 348,
+      "y": 1210,
+      "width": 300,
+      "height": 118,
+      "text": "**B04** Repeated bounce waveform / mechanical test\n→ one stable change per actual accepted transition"
+    },
+    {
+      "id": "e666",
+      "type": "text",
+      "x": 24,
+      "y": 1368,
+      "width": 300,
+      "height": 96,
+      "text": "**B05** Long hold 2–5s\n→ stable pressed no synthetic repeats from driver"
+    },
+    {
+      "id": "e667",
+      "type": "text",
+      "x": 348,
+      "y": 1346,
+      "width": 300,
+      "height": 118,
+      "text": "**B06** poll no changes, timeout then button change\n→ sleep/wake, no busy loop or permanent readiness"
+    },
+    {
+      "id": "e668",
+      "type": "text",
+      "x": 24,
+      "y": 1482,
+      "width": 300,
+      "height": 140,
+      "text": "**B07** Pause reader; press/release repeatedly; resume\n→ latest snapshot, no replay, poll may signal same final state"
+    },
+    {
+      "id": "e669",
+      "type": "text",
+      "x": 348,
+      "y": 1482,
+      "width": 300,
+      "height": 118,
+      "text": "**B08** Change during read/copy/concurrent workers\n→ coherent bitmask, unseen generation stays pending"
+    },
+    {
+      "id": "e670",
+      "type": "text",
+      "x": 24,
+      "y": 1640,
+      "width": 300,
+      "height": 162,
+      "text": "**B09** Read 0/1 byte, kích thước sai và copy lỗi\n→ Return 0 cho count 0, snapshot cho count 1, EINVAL với count khác. EFAULT không ack"
+    },
+    {
+      "id": "e671",
+      "type": "text",
+      "x": 348,
+      "y": 1618,
+      "width": 300,
+      "height": 140,
+      "text": "**B10** Second open, removal/close, unload/reload\n→ documented EBUSY/offline; no hang/UAF; only safe controlled unbind"
+    },
+    {
+      "id": "e672",
+      "type": "group",
+      "x": 722,
+      "y": 1068,
+      "width": 672,
+      "height": 762,
+      "label": "LCD (M4)"
+    },
+    {
+      "id": "e673",
+      "type": "text",
+      "x": 746,
+      "y": 1096,
+      "width": 300,
+      "height": 118,
+      "text": "**L01** LCD driver probe and /dev node\n→ correct binding, init logs, no conflict"
+    },
+    {
+      "id": "e674",
+      "type": "text",
+      "x": 1070,
+      "y": 1096,
+      "width": 300,
+      "height": 118,
+      "text": "**L02** Fill red/green/blue/white/black\n→ actual colors correct (photo/visual)"
+    },
+    {
+      "id": "e675",
+      "type": "text",
+      "x": 746,
+      "y": 1232,
+      "width": 300,
+      "height": 118,
+      "text": "**L03** Corners, checkerboard, quadrant labels\n→ row-major, orientation/offset correct"
+    },
+    {
+      "id": "e676",
+      "type": "text",
+      "x": 1070,
+      "y": 1232,
+      "width": 300,
+      "height": 184,
+      "text": "**L04** Write frame đúng kích thước, kích thước dương sai, copy lỗi\n→ Trả đủ số byte frame hợp lệ. Wrong size trả EINVAL, copy lỗi trả EFAULT. Hai trường hợp lỗi không phát SPI"
+    },
+    {
+      "id": "e677",
+      "type": "text",
+      "x": 746,
+      "y": 1368,
+      "width": 300,
+      "height": 250,
+      "text": "**L04 (zero-length)** Trên fd LCD đã mở hợp lệ, gọi write(fd, buffer, 0) giữa hai giao dịch frame đã hoàn tất\n→ Trả đúng 0. Khoảng gọi không có SPI transfer cho LCD, kể cả command. Ghi return value và kiểm bằng SPI trace/instrumentation hoặc logic analyzer"
+    },
+    {
+      "id": "e678",
+      "type": "text",
+      "x": 1070,
+      "y": 1434,
+      "width": 300,
+      "height": 118,
+      "text": "**L05** Multiple frames and measured SPI duration\n→ stable output, measured throughput, no overheating"
+    },
+    {
+      "id": "e679",
+      "type": "text",
+      "x": 746,
+      "y": 1636,
+      "width": 300,
+      "height": 162,
+      "text": "**L06** SPI error handling and second writer\n→ Trả lỗi SPI phù hợp, không trả thành công một phần. Retry toàn frame khi an toàn. Open khác trả EBUSY"
+    },
+    {
+      "id": "e680",
+      "type": "text",
+      "x": 1070,
+      "y": 1570,
+      "width": 300,
+      "height": 118,
+      "text": "**L07** Stop/unload/reload, controlled offline\n→ no leak/UAF; safe screen/backlight state"
+    },
+    {
+      "id": "e681",
+      "type": "group",
+      "x": 1444,
+      "y": 1068,
+      "width": 996,
+      "height": 762,
+      "label": "Ứng dụng (M5)"
+    },
+    {
+      "id": "e682",
+      "type": "text",
+      "x": 1468,
+      "y": 1096,
+      "width": 300,
+      "height": 96,
+      "text": "**A01** Native SDL on Windows/Linux\n→ window appears with expected logical geometry"
+    },
+    {
+      "id": "e683",
+      "type": "text",
+      "x": 1792,
+      "y": 1096,
+      "width": 300,
+      "height": 96,
+      "text": "**A02** keyboard 6 keys, combinations/focus loss\n→ same bitmask, no stuck key"
+    },
+    {
+      "id": "e684",
+      "type": "text",
+      "x": 2116,
+      "y": 1096,
+      "width": 300,
+      "height": 118,
+      "text": "**A03** graphics known colors/clipping/corners/font\n→ correct pixels; no buffer overflow"
+    },
+    {
+      "id": "e685",
+      "type": "text",
+      "x": 1468,
+      "y": 1210,
+      "width": 300,
+      "height": 74,
+      "text": "**A04** menu navigate/return\n→ consistent screen state"
+    },
+    {
+      "id": "e686",
+      "type": "text",
+      "x": 1792,
+      "y": 1210,
+      "width": 300,
+      "height": 184,
+      "text": "**A05** Test keyboard repeat, stall và đổi màn hình\n→ Chỉ bốn phím hướng repeat, hold 500 ms và interval 33 ms ban đầu, SELECT/RETURN không repeat, release gating và không catch-up"
+    },
+    {
+      "id": "e687",
+      "type": "text",
+      "x": 2116,
+      "y": 1232,
+      "width": 300,
+      "height": 118,
+      "text": "**A06** simulated slow present/reader stall + spam\n→ no action backlog; release gating if held"
+    },
+    {
+      "id": "e688",
+      "type": "text",
+      "x": 1468,
+      "y": 1302,
+      "width": 300,
+      "height": 118,
+      "text": "**A07** System monitor values and invalid input\n→ true Linux Pi values, desktop mock labeled; N/A on failure"
+    },
+    {
+      "id": "e689",
+      "type": "text",
+      "x": 1792,
+      "y": 1412,
+      "width": 300,
+      "height": 118,
+      "text": "**A08** clock and time change\n→ wall time shown; stopwatch/countdown unaffected by wall clock jump"
+    },
+    {
+      "id": "e690",
+      "type": "text",
+      "x": 2116,
+      "y": 1368,
+      "width": 300,
+      "height": 118,
+      "text": "**A09** start/pause/resume/reset countdown/stopwatch\n→ elapsed monotonic correct, no underflow, visual completion"
+    },
+    {
+      "id": "e691",
+      "type": "text",
+      "x": 1468,
+      "y": 1438,
+      "width": 300,
+      "height": 118,
+      "text": "**A10** sustained input while timer active\n→ timers still progress, no starvation"
+    },
+    {
+      "id": "e693",
+      "type": "text",
+      "x": 2116,
+      "y": 1504,
+      "width": 300,
+      "height": 140,
+      "text": "**A12** missing device/permissions/failed present\n→ clean error/log, bounded retry, no spin"
+    },
+    {
+      "id": "e694",
+      "type": "group",
+      "x": 2490,
+      "y": 230,
+      "width": 672,
+      "height": 1600,
+      "label": "Đã đạt: kéo thẻ vào đây"
+    },
+    {
+      "id": "e695",
+      "type": "text",
+      "x": 2514,
+      "y": 258,
+      "width": 300,
+      "height": 184,
+      "text": "**BT01** T03b, cold boot stock OS từ USB riêng trước G1/G2, sau xác nhận T03a\n→ Rootfs đúng USB, aarch64, ghi release/boot mount và kết quả SSH\nM2",
+      "color": "4"
+    },
+    {
+      "id": "e696",
+      "type": "text",
+      "x": 1916,
+      "y": 230,
+      "width": 524,
+      "height": 382,
+      "text": "**Mỗi lần thử ghi lại:** mã bài, ngày, người thử, board, OS, kernel, toolchain, commit, các bước, kết quả mong đợi và thực tế, PASS/FAIL/BLOCKED/NOT RUN, link bằng chứng, người xử lý lỗi, lần thử lại. Không lấy kết quả mô phỏng làm bằng chứng phần cứng.\n\n**L04 ghi 0 byte:** chạy trên fd LCD đã mở, khi không có frame hay SPI nào đang chạy. Ghi giá trị trả về và bằng chứng không có lệnh hay pixel nào được gửi, rồi thử lại một khung hợp lệ. Kiểm ở G4, chạy lại ở G6.\n\n**Khi demo:** boot kernel ARM64 tự build từ USB, cho xem uname, log probe và /dev. Chạy test CLI (tắt app trước), rồi chạy app với 6 nút. Cho xem màu, góc LCD và tổ hợp nút. Nếu mới đạt mức module thì nói đúng mức đó và lý do. Số đo phải kèm điều kiện đo."
+    },
+    {
+      "id": "src",
+      "type": "text",
+      "x": -640,
+      "y": 0,
+      "width": 560,
+      "height": 280,
+      "text": "## Tài liệu và sơ đồ liên quan\n\n- [Markdown nguồn](../phase0/11_TEST_PLAN.md)\n- [Các mốc nghiệm thu](./10_gates.canvas)\n- [Giao ước giữa các thành phần](./08_INTERFACE_CONTRACTS.canvas)\n- [Kế hoạch benchmark](../../tests/benchmark-plan.md)"
+    }
+  ],
+  "edges": []
+}

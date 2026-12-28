@@ -5,4 +5,4 @@
 - **Sau khi boot:** Kiểm tra Pi đang chạy đúng kernel và ổ gốc `/` nằm trên USB đã chọn. Nếu cần thao tác từ xa, kiểm tra SSH trước khi tiếp tục.
 - **Nếu boot lỗi:** Ghi lại thông báo hoặc log có sẵn. Thử lại với bộ boot đã chạy tốt. Khi khôi phục kernel, dùng cùng bộ Image, Device Tree và module tương ứng.
 
-[Bằng chứng boot USB và cấu hình khảo sát](../docs/software_n_tools.md#eeprom-firmware-và-usb) · [Sơ đồ boot](../docs/diagrams/02_boot.md)
+[Bằng chứng boot USB và cấu hình khảo sát](../docs/software_n_tools.md#eeprom-firmware-và-usb) · [Sơ đồ boot](../docs/canvas/02_boot.canvas)

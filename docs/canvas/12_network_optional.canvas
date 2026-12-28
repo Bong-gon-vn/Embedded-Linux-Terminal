@@ -1,0 +1,240 @@
+{
+  "nodes": [
+    {
+      "id": "e513",
+      "type": "text",
+      "x": 0,
+      "y": -60,
+      "width": 1000,
+      "height": 80,
+      "text": "# Network Boot và NFS (tạm hoãn)"
+    },
+    {
+      "id": "e514",
+      "type": "text",
+      "x": 0,
+      "y": 36,
+      "width": 1000,
+      "height": 130,
+      "text": "Nạp kernel qua mạng và gắn rootfs qua NFS là hai việc độc lập. Nếu dùng NFS root, server phải duy trì kết nối trong khi Pi chạy. Phần Q15 nằm ngoài các mốc nghiệm thu hiện tại. Mạng thử nghiệm phải được phép và tách khỏi mạng trường.\n\n**Màu:** vàng là chỗ rẽ nhánh, hồng là xử lý lỗi hoặc quay lui, xanh lá là điểm cuối của luồng."
+    },
+    {
+      "id": "e516",
+      "type": "group",
+      "x": 0,
+      "y": 284,
+      "width": 360,
+      "height": 612,
+      "label": "Luồng USB của bản demo"
+    },
+    {
+      "id": "e517",
+      "type": "text",
+      "x": 40,
+      "y": 324,
+      "width": 280,
+      "height": 52,
+      "text": "EEPROM bootloader"
+    },
+    {
+      "id": "e518",
+      "type": "text",
+      "x": 40,
+      "y": 444,
+      "width": 280,
+      "height": 52,
+      "text": "Đọc tệp khởi động trên USB"
+    },
+    {
+      "id": "e519",
+      "type": "text",
+      "x": 40,
+      "y": 564,
+      "width": 280,
+      "height": 52,
+      "text": "Nạp Linux kernel vào RAM"
+    },
+    {
+      "id": "e520",
+      "type": "text",
+      "x": 40,
+      "y": 684,
+      "width": 280,
+      "height": 52,
+      "text": "Gắn rootfs ext4 từ USB"
+    },
+    {
+      "id": "e521",
+      "type": "text",
+      "x": 40,
+      "y": 804,
+      "width": 280,
+      "height": 52,
+      "text": "systemd khởi động ứng dụng",
+      "color": "4"
+    },
+    {
+      "id": "e526",
+      "type": "group",
+      "x": 430,
+      "y": 284,
+      "width": 684,
+      "height": 940,
+      "label": "Q15 — Chỉ tham khảo"
+    },
+    {
+      "id": "e527",
+      "type": "text",
+      "x": 632,
+      "y": 324,
+      "width": 280,
+      "height": 74,
+      "text": "EEPROM bootloader thử boot qua mạng"
+    },
+    {
+      "id": "e528",
+      "type": "text",
+      "x": 632,
+      "y": 490,
+      "width": 280,
+      "height": 74,
+      "text": "DHCP / dnsmasq cấp IP và thông tin boot"
+    },
+    {
+      "id": "e529",
+      "type": "text",
+      "x": 632,
+      "y": 656,
+      "width": 280,
+      "height": 74,
+      "text": "TFTP cung cấp kernel và Device Tree"
+    },
+    {
+      "id": "e530",
+      "type": "text",
+      "x": 632,
+      "y": 822,
+      "width": 280,
+      "height": 52,
+      "text": "Linux kernel chạy trong RAM"
+    },
+    {
+      "id": "e531",
+      "type": "text",
+      "x": 794,
+      "y": 966,
+      "width": 280,
+      "height": 74,
+      "text": "NFS server cung cấp rootfs ARM64 dành cho Pi"
+    },
+    {
+      "id": "e532",
+      "type": "text",
+      "x": 470,
+      "y": 977,
+      "width": 280,
+      "height": 52,
+      "text": "Gắn rootfs từ USB"
+    },
+    {
+      "id": "e533",
+      "type": "text",
+      "x": 632,
+      "y": 1132,
+      "width": 280,
+      "height": 52,
+      "text": "systemd và ứng dụng",
+      "color": "4"
+    },
+    {
+      "id": "src",
+      "type": "text",
+      "x": -640,
+      "y": 0,
+      "width": 560,
+      "height": 280,
+      "text": "## Tài liệu và sơ đồ liên quan\n\n- [Markdown nguồn](../diagrams/12_network_optional.md)\n- [Khởi động Raspberry Pi](./02_boot.canvas)\n- [Baseline và phạm vi](./00_BASELINE.canvas)\n- [Hướng dẫn boot và rollback](../../boot/boot-guide.md)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e522",
+      "fromNode": "e517",
+      "fromSide": "bottom",
+      "toNode": "e518",
+      "toSide": "top"
+    },
+    {
+      "id": "e523",
+      "fromNode": "e518",
+      "fromSide": "bottom",
+      "toNode": "e519",
+      "toSide": "top"
+    },
+    {
+      "id": "e524",
+      "fromNode": "e519",
+      "fromSide": "bottom",
+      "toNode": "e520",
+      "toSide": "top"
+    },
+    {
+      "id": "e525",
+      "fromNode": "e520",
+      "fromSide": "bottom",
+      "toNode": "e521",
+      "toSide": "top"
+    },
+    {
+      "id": "e534",
+      "fromNode": "e527",
+      "fromSide": "bottom",
+      "toNode": "e528",
+      "toSide": "top"
+    },
+    {
+      "id": "e535",
+      "fromNode": "e528",
+      "fromSide": "bottom",
+      "toNode": "e529",
+      "toSide": "top"
+    },
+    {
+      "id": "e536",
+      "fromNode": "e529",
+      "fromSide": "bottom",
+      "toNode": "e530",
+      "toSide": "top"
+    },
+    {
+      "id": "e537",
+      "fromNode": "e530",
+      "fromSide": "bottom",
+      "toNode": "e531",
+      "toSide": "top",
+      "label": "Nếu cấu hình NFS root"
+    },
+    {
+      "id": "e538",
+      "fromNode": "e530",
+      "fromSide": "bottom",
+      "toNode": "e532",
+      "toSide": "top",
+      "label": "Nếu dùng USB root"
+    },
+    {
+      "id": "e539",
+      "fromNode": "e531",
+      "fromSide": "bottom",
+      "toNode": "e533",
+      "toSide": "top"
+    },
+    {
+      "id": "e540",
+      "fromNode": "e532",
+      "fromSide": "bottom",
+      "toNode": "e533",
+      "toSide": "top"
+    }
+  ]
+}

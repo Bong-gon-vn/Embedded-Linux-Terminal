@@ -1,0 +1,217 @@
+{
+  "nodes": [
+    {
+      "id": "e372",
+      "type": "text",
+      "x": 0,
+      "y": -60,
+      "width": 1000,
+      "height": 80,
+      "text": "# Luồng bàn giao giữa các thành viên"
+    },
+    {
+      "id": "e373",
+      "type": "text",
+      "x": 0,
+      "y": 36,
+      "width": 1000,
+      "height": 130,
+      "text": "Nhánh build chạy song song. M2 xác nhận quyền dùng Pi/USB và giao log boot stock, SSH. M3 dùng log để chốt đầu vào G1, rồi giao build context đã xác minh ở G3 cho M1 và M4.\n\nQ14 đề xuất M2 điều phối lịch dùng Pi. Xác nhận quyền và lịch trước mỗi lượt.\n\n**Màu:** vàng là chỗ rẽ nhánh, hồng là xử lý lỗi hoặc quay lui, xanh lá là điểm cuối của luồng."
+    },
+    {
+      "id": "e375",
+      "type": "group",
+      "x": 0,
+      "y": 328,
+      "width": 360,
+      "height": 602,
+      "label": "Dữ liệu để bắt đầu"
+    },
+    {
+      "id": "e376",
+      "type": "text",
+      "x": 40,
+      "y": 368,
+      "width": 280,
+      "height": 74,
+      "text": "M1 và M4 xác minh chân, điện áp và LCD"
+    },
+    {
+      "id": "e377",
+      "type": "text",
+      "x": 40,
+      "y": 510,
+      "width": 280,
+      "height": 74,
+      "text": "M3 và M4 chốt Device Tree và cấu hình LCD"
+    },
+    {
+      "id": "e378",
+      "type": "text",
+      "x": 40,
+      "y": 652,
+      "width": 280,
+      "height": 74,
+      "text": "M1, M4, M5 rà giao ước nút và LCD"
+    },
+    {
+      "id": "e379",
+      "type": "text",
+      "x": 40,
+      "y": 794,
+      "width": 280,
+      "height": 96,
+      "text": "G2 xác minh pinout, geometry và chi tiết còn mở\nUAPI đã khóa từ Q09",
+      "color": "4"
+    },
+    {
+      "id": "e383",
+      "type": "group",
+      "x": 430,
+      "y": 328,
+      "width": 684,
+      "height": 862,
+      "label": "Giao phần đã làm cho M2"
+    },
+    {
+      "id": "e384",
+      "type": "text",
+      "x": 470,
+      "y": 368,
+      "width": 280,
+      "height": 96,
+      "text": "M1 và M4 giao hai driver .ko\nkèm bằng chứng thử riêng bằng CLI"
+    },
+    {
+      "id": "e385",
+      "type": "text",
+      "x": 470,
+      "y": 578,
+      "width": 280,
+      "height": 74,
+      "text": "Nhóm rà giao ước và thay đổi qua PR"
+    },
+    {
+      "id": "e386",
+      "type": "text",
+      "x": 794,
+      "y": 556,
+      "width": 280,
+      "height": 118,
+      "text": "M3 giao Image, DTB, DTBO và module khớp release\nM5 giao app ARM64, bản SDL2 và kết quả test"
+    },
+    {
+      "id": "e387",
+      "type": "text",
+      "x": 632,
+      "y": 766,
+      "width": 280,
+      "height": 52,
+      "text": "M2 kiểm bộ tệp và manifest"
+    },
+    {
+      "id": "e388",
+      "type": "text",
+      "x": 632,
+      "y": 910,
+      "width": 280,
+      "height": 74,
+      "text": "M2 triển khai và lấy log trên Pi dùng chung"
+    },
+    {
+      "id": "e389",
+      "type": "text",
+      "x": 794,
+      "y": 1076,
+      "width": 280,
+      "height": 74,
+      "text": "Bản tích hợp, bộ quay lui và báo cáo",
+      "color": "4"
+    },
+    {
+      "id": "e390",
+      "type": "text",
+      "x": 470,
+      "y": 1076,
+      "width": 280,
+      "height": 74,
+      "text": "Chuyển evidence cho người phụ trách phần lỗi",
+      "color": "1"
+    },
+    {
+      "id": "src",
+      "type": "text",
+      "x": -640,
+      "y": 0,
+      "width": 560,
+      "height": 280,
+      "text": "## Tài liệu và sơ đồ liên quan\n\n- [Markdown nguồn](../diagrams/09_handoffs.md)\n- [Build và tích hợp driver](./08_build_module.canvas)\n- [Các mốc nghiệm thu](./10_gates.canvas)\n- [Kiến trúc và phân công](../architecture.md)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e380",
+      "fromNode": "e376",
+      "fromSide": "bottom",
+      "toNode": "e377",
+      "toSide": "top"
+    },
+    {
+      "id": "e381",
+      "fromNode": "e377",
+      "fromSide": "bottom",
+      "toNode": "e378",
+      "toSide": "top"
+    },
+    {
+      "id": "e382",
+      "fromNode": "e378",
+      "fromSide": "bottom",
+      "toNode": "e379",
+      "toSide": "top"
+    },
+    {
+      "id": "e391",
+      "fromNode": "e384",
+      "fromSide": "bottom",
+      "toNode": "e385",
+      "toSide": "top"
+    },
+    {
+      "id": "e392",
+      "fromNode": "e386",
+      "fromSide": "bottom",
+      "toNode": "e387",
+      "toSide": "top"
+    },
+    {
+      "id": "e393",
+      "fromNode": "e385",
+      "fromSide": "bottom",
+      "toNode": "e387",
+      "toSide": "top"
+    },
+    {
+      "id": "e394",
+      "fromNode": "e387",
+      "fromSide": "bottom",
+      "toNode": "e388",
+      "toSide": "top"
+    },
+    {
+      "id": "e395",
+      "fromNode": "e388",
+      "fromSide": "bottom",
+      "toNode": "e389",
+      "toSide": "top"
+    },
+    {
+      "id": "e396",
+      "fromNode": "e388",
+      "fromSide": "bottom",
+      "toNode": "e390",
+      "toSide": "top",
+      "label": "Có lỗi"
+    }
+  ]
+}

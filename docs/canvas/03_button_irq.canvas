@@ -1,0 +1,420 @@
+{
+  "nodes": [
+    {
+      "id": "e101",
+      "type": "text",
+      "x": 0,
+      "y": -60,
+      "width": 1000,
+      "height": 80,
+      "text": "# Luồng lọc rung tiếp điểm của nút"
+    },
+    {
+      "id": "e102",
+      "type": "text",
+      "x": 0,
+      "y": 36,
+      "width": 1000,
+      "height": 130,
+      "text": "Nhánh poll mô tả cơ chế chờ của driver. App Pi hiện đọc snapshot trong vòng lặp chính.\n\n**Màu:** vàng là nhánh quyết định, hồng là lỗi hoặc quay lui, xanh lá là điểm cuối."
+    },
+    {
+      "id": "e104",
+      "type": "group",
+      "x": 0,
+      "y": 218,
+      "width": 684,
+      "height": 2154,
+      "label": "Từ chân GPIO đến trạng thái ổn định"
+    },
+    {
+      "id": "e105",
+      "type": "text",
+      "x": 40,
+      "y": 258,
+      "width": 280,
+      "height": 74,
+      "text": "Nút nối hoặc ngắt GND\npull-up 3,3 V, active-low"
+    },
+    {
+      "id": "e106",
+      "type": "text",
+      "x": 40,
+      "y": 424,
+      "width": 280,
+      "height": 52,
+      "text": "Mức GPIO ở bit GPLEV"
+    },
+    {
+      "id": "e107",
+      "type": "text",
+      "x": 40,
+      "y": 568,
+      "width": 280,
+      "height": 74,
+      "text": "GPIO phát hiện cạnh lên hoặc xuống"
+    },
+    {
+      "id": "e108",
+      "type": "text",
+      "x": 40,
+      "y": 745,
+      "width": 280,
+      "height": 74,
+      "text": "IRQ controller và CPU nhận ngắt"
+    },
+    {
+      "id": "e109",
+      "type": "text",
+      "x": 202,
+      "y": 922,
+      "width": 280,
+      "height": 74,
+      "text": "irqchip chuyển ngắt đến IRQ handler"
+    },
+    {
+      "id": "e110",
+      "type": "text",
+      "x": 364,
+      "y": 734,
+      "width": 280,
+      "height": 96,
+      "text": "Overlay elt,buttons khai báo sáu GPIO active-low và pull-up nội"
+    },
+    {
+      "id": "e111",
+      "type": "text",
+      "x": 202,
+      "y": 1088,
+      "width": 280,
+      "height": 96,
+      "text": "IRQ handler đặt lại delayed work cho nút đó\nthoát ngay"
+    },
+    {
+      "id": "e112",
+      "type": "text",
+      "x": 288,
+      "y": 1276,
+      "width": 280,
+      "height": 74,
+      "text": "Hết thời gian debounce\nmặc định ban đầu 20 ms"
+    },
+    {
+      "id": "e113",
+      "type": "text",
+      "x": 288,
+      "y": 1442,
+      "width": 280,
+      "height": 74,
+      "text": "Đọc GPIO descriptor và kiểm tra mốc lấy mẫu"
+    },
+    {
+      "id": "e114",
+      "type": "text",
+      "x": 192,
+      "y": 1608,
+      "width": 300,
+      "height": 150,
+      "text": "Có cạnh mới trong lúc lấy mẫu?",
+      "color": "3"
+    },
+    {
+      "id": "e115",
+      "type": "text",
+      "x": 192,
+      "y": 1850,
+      "width": 300,
+      "height": 150,
+      "text": "Trạng thái ổn định có đổi?",
+      "color": "3"
+    },
+    {
+      "id": "e116",
+      "type": "text",
+      "x": 364,
+      "y": 2103,
+      "width": 280,
+      "height": 52,
+      "text": "Giữ trạng thái hiện tại",
+      "color": "4"
+    },
+    {
+      "id": "e117",
+      "type": "text",
+      "x": 40,
+      "y": 2092,
+      "width": 280,
+      "height": 74,
+      "text": "Cập nhật trạng thái u8 và generation dưới khóa"
+    },
+    {
+      "id": "e118",
+      "type": "text",
+      "x": 40,
+      "y": 2258,
+      "width": 280,
+      "height": 74,
+      "text": "Công bố dữ liệu rồi đánh thức wait queue",
+      "color": "4"
+    },
+    {
+      "id": "e133",
+      "type": "group",
+      "x": 754,
+      "y": 218,
+      "width": 576,
+      "height": 1316,
+      "label": "Từ driver đến ứng dụng"
+    },
+    {
+      "id": "e134",
+      "type": "text",
+      "x": 838,
+      "y": 258,
+      "width": 280,
+      "height": 52,
+      "text": "App gọi poll với timeout"
+    },
+    {
+      "id": "e135",
+      "type": "text",
+      "x": 924,
+      "y": 402,
+      "width": 280,
+      "height": 74,
+      "text": "Driver đăng ký poll_wait rồi kiểm generation chưa đọc"
+    },
+    {
+      "id": "e136",
+      "type": "text",
+      "x": 1010,
+      "y": 568,
+      "width": 280,
+      "height": 74,
+      "text": "App gọi read để lấy 1 byte trạng thái"
+    },
+    {
+      "id": "e137",
+      "type": "text",
+      "x": 1010,
+      "y": 734,
+      "width": 280,
+      "height": 74,
+      "text": "Driver lấy snapshot, nhả spinlock rồi copy_to_user"
+    },
+    {
+      "id": "e138",
+      "type": "text",
+      "x": 1010,
+      "y": 900,
+      "width": 280,
+      "height": 74,
+      "text": "Chỉ ghi nhận generation đã sao chép thành công"
+    },
+    {
+      "id": "e139",
+      "type": "text",
+      "x": 1010,
+      "y": 1066,
+      "width": 280,
+      "height": 96,
+      "text": "App so sánh cũ và mới\nđọc lại snapshot nếu vừa bị khựng"
+    },
+    {
+      "id": "e140",
+      "type": "text",
+      "x": 924,
+      "y": 1254,
+      "width": 280,
+      "height": 52,
+      "text": "App kiểm hạn giờ monotonic"
+    },
+    {
+      "id": "e141",
+      "type": "text",
+      "x": 838,
+      "y": 1398,
+      "width": 280,
+      "height": 96,
+      "text": "Xử lý nhấn/thả/giữ/lặp\nbỏ thao tác đã lỡ và cập nhật UI"
+    },
+    {
+      "id": "src",
+      "type": "text",
+      "x": -640,
+      "y": 0,
+      "width": 560,
+      "height": 280,
+      "text": "## Tài liệu và sơ đồ liên quan\n\n- [Markdown nguồn](../diagrams/03_button_irq.md)\n- [Đọc và báo trạng thái nút](./04_button_sequence.canvas)\n- [Truy vết đến thanh ghi](./11_register_learning.canvas)\n- [UAPI nút](../../interfaces/buttons.md)\n- [Luồng driver nút theo mã nguồn](../map/nut-nhan.canvas)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e119",
+      "fromNode": "e105",
+      "fromSide": "bottom",
+      "toNode": "e106",
+      "toSide": "top"
+    },
+    {
+      "id": "e120",
+      "fromNode": "e106",
+      "fromSide": "bottom",
+      "toNode": "e107",
+      "toSide": "top"
+    },
+    {
+      "id": "e121",
+      "fromNode": "e107",
+      "fromSide": "bottom",
+      "toNode": "e108",
+      "toSide": "top"
+    },
+    {
+      "id": "e122",
+      "fromNode": "e108",
+      "fromSide": "bottom",
+      "toNode": "e109",
+      "toSide": "top"
+    },
+    {
+      "id": "e123",
+      "fromNode": "e110",
+      "fromSide": "bottom",
+      "toNode": "e109",
+      "toSide": "top"
+    },
+    {
+      "id": "e124",
+      "fromNode": "e109",
+      "fromSide": "bottom",
+      "toNode": "e111",
+      "toSide": "top"
+    },
+    {
+      "id": "e125",
+      "fromNode": "e111",
+      "fromSide": "bottom",
+      "toNode": "e112",
+      "toSide": "top"
+    },
+    {
+      "id": "e126",
+      "fromNode": "e112",
+      "fromSide": "bottom",
+      "toNode": "e113",
+      "toSide": "top"
+    },
+    {
+      "id": "e127",
+      "fromNode": "e113",
+      "fromSide": "bottom",
+      "toNode": "e114",
+      "toSide": "top"
+    },
+    {
+      "id": "e128",
+      "fromNode": "e114",
+      "fromSide": "left",
+      "toNode": "e111",
+      "toSide": "left",
+      "label": "Có"
+    },
+    {
+      "id": "e129",
+      "fromNode": "e114",
+      "fromSide": "bottom",
+      "toNode": "e115",
+      "toSide": "top",
+      "label": "Không"
+    },
+    {
+      "id": "e130",
+      "fromNode": "e115",
+      "fromSide": "bottom",
+      "toNode": "e116",
+      "toSide": "top",
+      "label": "Không"
+    },
+    {
+      "id": "e131",
+      "fromNode": "e115",
+      "fromSide": "bottom",
+      "toNode": "e117",
+      "toSide": "top",
+      "label": "Có"
+    },
+    {
+      "id": "e132",
+      "fromNode": "e117",
+      "fromSide": "bottom",
+      "toNode": "e118",
+      "toSide": "top"
+    },
+    {
+      "id": "e142",
+      "fromNode": "e134",
+      "fromSide": "bottom",
+      "toNode": "e135",
+      "toSide": "top"
+    },
+    {
+      "id": "e143",
+      "fromNode": "e135",
+      "fromSide": "bottom",
+      "toNode": "e136",
+      "toSide": "top",
+      "label": "Có dữ liệu"
+    },
+    {
+      "id": "e144",
+      "fromNode": "e136",
+      "fromSide": "bottom",
+      "toNode": "e137",
+      "toSide": "top"
+    },
+    {
+      "id": "e145",
+      "fromNode": "e137",
+      "fromSide": "bottom",
+      "toNode": "e138",
+      "toSide": "top"
+    },
+    {
+      "id": "e146",
+      "fromNode": "e138",
+      "fromSide": "bottom",
+      "toNode": "e139",
+      "toSide": "top"
+    },
+    {
+      "id": "e147",
+      "fromNode": "e135",
+      "fromSide": "bottom",
+      "toNode": "e140",
+      "toSide": "top",
+      "label": "Hết thời gian chờ"
+    },
+    {
+      "id": "e148",
+      "fromNode": "e139",
+      "fromSide": "bottom",
+      "toNode": "e140",
+      "toSide": "top"
+    },
+    {
+      "id": "e149",
+      "fromNode": "e140",
+      "fromSide": "bottom",
+      "toNode": "e141",
+      "toSide": "top"
+    },
+    {
+      "id": "e150",
+      "fromNode": "e141",
+      "fromSide": "left",
+      "toNode": "e134",
+      "toSide": "left"
+    }
+  ]
+}

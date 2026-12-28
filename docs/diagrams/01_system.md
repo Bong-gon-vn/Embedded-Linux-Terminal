@@ -53,4 +53,4 @@ flowchart TB
   GP --> LCD
 ```
 
-Lõi ứng dụng dùng chung giữa Pi và SDL2. Pi backend gọi `poll/read/write` qua device file. ARM Cortex-A72 và RAM chạy kernel/app. Các đường IRQ và MMIO đi qua controller của Linux. [Chi tiết boot](02_boot.md) · [Device API](../phase0/08_INTERFACE_CONTRACTS.md) · [Network Boot/NFS tạm hoãn](12_network_optional.md)
+Lõi ứng dụng dùng chung giữa Pi và SDL2. Pi backend gọi `poll/read/write` qua device file. ARM Cortex-A72 và RAM chạy kernel/app. Các đường IRQ và MMIO đi qua controller của Linux. [Chi tiết boot](../canvas/02_boot.canvas) · [Device API](../phase0/08_INTERFACE_CONTRACTS.md) · [Network Boot/NFS tạm hoãn](../canvas/12_network_optional.canvas)

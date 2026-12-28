@@ -1,0 +1,401 @@
+{
+  "nodes": [
+    {
+      "id": "e541",
+      "type": "text",
+      "x": 0,
+      "y": -60,
+      "width": 1000,
+      "height": 80,
+      "text": "# Baseline: làm gì, không làm gì"
+    },
+    {
+      "id": "e542",
+      "type": "text",
+      "x": 0,
+      "y": 36,
+      "width": 1000,
+      "height": 130,
+      "text": "Đề tài chọn lựa chọn 2, phát triển hệ thống nhúng Linux. Cột càng về bên phải thì càng ít gấp. Kéo thẻ sang cột khác khi nhóm đổi ưu tiên."
+    },
+    {
+      "id": "e544",
+      "type": "group",
+      "x": 0,
+      "y": 220,
+      "width": 348,
+      "height": 980,
+      "label": "Đề yêu cầu"
+    },
+    {
+      "id": "e545",
+      "type": "text",
+      "x": 24,
+      "y": 248,
+      "width": 300,
+      "height": 52,
+      "text": "Nhóm tối đa 5 sinh viên"
+    },
+    {
+      "id": "e546",
+      "type": "text",
+      "x": 24,
+      "y": 318,
+      "width": 300,
+      "height": 74,
+      "text": "Driver cho LCD hoặc LED 7 đoạn, kết hợp nút nhấn"
+    },
+    {
+      "id": "e547",
+      "type": "text",
+      "x": 24,
+      "y": 410,
+      "width": 300,
+      "height": 74,
+      "text": "Driver dạng module và cài đặt: **mức đáp ứng**"
+    },
+    {
+      "id": "e548",
+      "type": "text",
+      "x": 24,
+      "y": 502,
+      "width": 300,
+      "height": 74,
+      "text": "Driver biên dịch chung với kernel: **mức tốt**"
+    },
+    {
+      "id": "e549",
+      "type": "text",
+      "x": 24,
+      "y": 594,
+      "width": 300,
+      "height": 74,
+      "text": "Chương trình test và ứng dụng, tự chọn nội dung demo"
+    },
+    {
+      "id": "e550",
+      "type": "text",
+      "x": 24,
+      "y": 686,
+      "width": 300,
+      "height": 52,
+      "text": "Raspberry Pi hoặc kit tương tự"
+    },
+    {
+      "id": "e551",
+      "type": "text",
+      "x": 24,
+      "y": 756,
+      "width": 300,
+      "height": 74,
+      "text": "Demo phần cứng, trình bày và vấn đáp"
+    },
+    {
+      "id": "e552",
+      "type": "text",
+      "x": 24,
+      "y": 848,
+      "width": 300,
+      "height": 118,
+      "text": "Báo cáo 25–30 trang, tiếng Anh với lớp tiếng Anh. Trang ngay sau bìa ghi đóng góp từng thành viên"
+    },
+    {
+      "id": "e553",
+      "type": "text",
+      "x": 24,
+      "y": 984,
+      "width": 300,
+      "height": 96,
+      "text": "Lab C404B tuần 8 và 9, thứ 3 cả ngày, cho mượn kit. Nhóm tự trang bị lưu trữ và ngoại vi"
+    },
+    {
+      "id": "e554",
+      "type": "text",
+      "x": 24,
+      "y": 1098,
+      "width": 300,
+      "height": 74,
+      "text": "Hai tuần là thời hạn kế hoạch, giảng viên đã xác nhận"
+    },
+    {
+      "id": "e555",
+      "type": "group",
+      "x": 400,
+      "y": 220,
+      "width": 348,
+      "height": 1016,
+      "label": "Nhóm đã chốt"
+    },
+    {
+      "id": "e556",
+      "type": "text",
+      "x": 424,
+      "y": 248,
+      "width": 300,
+      "height": 96,
+      "text": "**Thiết bị:** Raspberry Pi 4 Model B, Raspberry Pi OS Lite Stable 64-bit"
+    },
+    {
+      "id": "e557",
+      "type": "text",
+      "x": 424,
+      "y": 362,
+      "width": 300,
+      "height": 96,
+      "text": "**Khởi động:** thẳng từ USB bằng firmware của Pi, giữ initramfs mặc định"
+    },
+    {
+      "id": "e558",
+      "type": "text",
+      "x": 424,
+      "y": 476,
+      "width": 300,
+      "height": 118,
+      "text": "**Nút:** 6 nút nối GND, điện trở kéo lên, nhấn là mức thấp. Ngắt khi nhấn và khi thả, lọc rung 20 ms"
+    },
+    {
+      "id": "e559",
+      "type": "text",
+      "x": 424,
+      "y": 612,
+      "width": 300,
+      "height": 118,
+      "text": "**LCD:** ST7789 2,8 inch, SPI phần cứng, nhận cả khung hình, hướng ngang. 320×240 là dự kiến, cần kiểm trên panel thật"
+    },
+    {
+      "id": "e560",
+      "type": "text",
+      "x": 424,
+      "y": 748,
+      "width": 300,
+      "height": 118,
+      "text": "**Driver:** mỗi driver một file thiết bị và một overlay riêng. Mỗi thiết bị chỉ một phiên đọc nút hoặc ghi LCD"
+    },
+    {
+      "id": "e561",
+      "type": "text",
+      "x": 424,
+      "y": 884,
+      "width": 300,
+      "height": 96,
+      "text": "**App:** C17, đồ họa tự viết. Bản Pi gọi driver thật, bản desktop dùng SDL2"
+    },
+    {
+      "id": "e562",
+      "type": "text",
+      "x": 424,
+      "y": 998,
+      "width": 300,
+      "height": 96,
+      "text": "**Build:** CMake và Ninja cho app. Build cho Pi từ máy phát triển là chính"
+    },
+    {
+      "id": "e563",
+      "type": "text",
+      "x": 424,
+      "y": 1112,
+      "width": 300,
+      "height": 96,
+      "text": "**Chia việc:** 5 thành viên theo README, làm theo quy trình Git của nhóm"
+    },
+    {
+      "id": "e564",
+      "type": "group",
+      "x": 800,
+      "y": 220,
+      "width": 348,
+      "height": 560,
+      "label": "1. Bắt buộc cho demo"
+    },
+    {
+      "id": "e565",
+      "type": "text",
+      "x": 824,
+      "y": 248,
+      "width": 300,
+      "height": 74,
+      "text": "Boot kernel ARM64 tự build từ USB"
+    },
+    {
+      "id": "e566",
+      "type": "text",
+      "x": 824,
+      "y": 340,
+      "width": 300,
+      "height": 74,
+      "text": "Kiểm thử độc lập hai driver dạng module .ko"
+    },
+    {
+      "id": "e567",
+      "type": "text",
+      "x": 824,
+      "y": 432,
+      "width": 300,
+      "height": 52,
+      "text": "Chạy app trên Pi"
+    },
+    {
+      "id": "e568",
+      "type": "text",
+      "x": 824,
+      "y": 502,
+      "width": 300,
+      "height": 52,
+      "text": "Thử bản desktop"
+    },
+    {
+      "id": "e569",
+      "type": "text",
+      "x": 824,
+      "y": 572,
+      "width": 300,
+      "height": 96,
+      "text": "App có menu, theo dõi hệ thống, đồng hồ, bấm giờ và đếm ngược"
+    },
+    {
+      "id": "e570",
+      "type": "text",
+      "x": 824,
+      "y": 686,
+      "width": 300,
+      "height": 52,
+      "text": "Nộp báo cáo"
+    },
+    {
+      "id": "e571",
+      "type": "group",
+      "x": 1200,
+      "y": 220,
+      "width": 348,
+      "height": 560,
+      "label": "2. Sau khi bản chính ổn"
+    },
+    {
+      "id": "e572",
+      "type": "text",
+      "x": 1224,
+      "y": 248,
+      "width": 300,
+      "height": 52,
+      "text": "Tích hợp hai driver vào kernel"
+    },
+    {
+      "id": "e573",
+      "type": "text",
+      "x": 1224,
+      "y": 318,
+      "width": 300,
+      "height": 74,
+      "text": "Tự khởi động bằng systemd, sau khi đã kiểm chế độ chạy tay"
+    },
+    {
+      "id": "e574",
+      "type": "text",
+      "x": 1224,
+      "y": 410,
+      "width": 300,
+      "height": 52,
+      "text": "Hoàn thiện quy trình phục hồi"
+    },
+    {
+      "id": "e575",
+      "type": "group",
+      "x": 1600,
+      "y": 220,
+      "width": 348,
+      "height": 560,
+      "label": "3. Khi còn thời gian"
+    },
+    {
+      "id": "e576",
+      "type": "text",
+      "x": 1624,
+      "y": 248,
+      "width": 300,
+      "height": 52,
+      "text": "Cập nhật một phần màn hình"
+    },
+    {
+      "id": "e577",
+      "type": "text",
+      "x": 1624,
+      "y": 318,
+      "width": 300,
+      "height": 52,
+      "text": "Pomodoro hoặc game"
+    },
+    {
+      "id": "e578",
+      "type": "group",
+      "x": 2000,
+      "y": 220,
+      "width": 348,
+      "height": 560,
+      "label": "Hoãn hoặc ngoài phạm vi"
+    },
+    {
+      "id": "e579",
+      "type": "text",
+      "x": 2024,
+      "y": 248,
+      "width": 300,
+      "height": 74,
+      "text": "Network Boot, NFS, TFTP: hoãn (Q15)"
+    },
+    {
+      "id": "e580",
+      "type": "text",
+      "x": 2024,
+      "y": 340,
+      "width": 300,
+      "height": 52,
+      "text": "U-Boot"
+    },
+    {
+      "id": "e581",
+      "type": "text",
+      "x": 2024,
+      "y": 410,
+      "width": 300,
+      "height": 52,
+      "text": "Cảm biến, âm thanh, motor, AI"
+    },
+    {
+      "id": "e582",
+      "type": "group",
+      "x": 800,
+      "y": 860,
+      "width": 1524,
+      "height": 280,
+      "label": "Còn phải chốt"
+    },
+    {
+      "id": "e583",
+      "type": "text",
+      "x": 824,
+      "y": 884,
+      "width": 1476,
+      "height": 240,
+      "text": "| Mốc | Cần khóa | Phụ trách |\n|---|---|---|\n| G1 | Image/hash, Linux commit, config/toolchain và sysroot | M2/M3, M5 phối hợp về app |\n| G2 phần cứng | Nguồn, pinout, geometry, SPI/CS/polarity và binding thật | M1/M3/M4 |\n| G2 giao tiếp | Lifecycle, đồng thời, unbind và quyền chạy | Owner liên quan |\n| Dùng Pi chung | Lịch, quyền Pi/USB/SSH/EEPROM, nguồn và bộ rollback | Q14 đề xuất M2 điều phối. Xác nhận quyền trước từng lượt |"
+    },
+    {
+      "id": "e584",
+      "type": "text",
+      "x": 800,
+      "y": 1184,
+      "width": 1524,
+      "height": 74,
+      "text": "**Lịch sử Q01, 20/12/2026:** giảng viên cho phép dùng API subsystem Linux khi nhóm tự viết driver. Mức đáp ứng là module được cài và thử với app. Mức nâng cao là driver built-in và kernel boot cùng chức năng. Báo cáo cần truy vết từ syscall, qua callback nhóm viết, đến API kernel và controller."
+    },
+    {
+      "id": "src",
+      "type": "text",
+      "x": -640,
+      "y": 0,
+      "width": 560,
+      "height": 280,
+      "text": "## Tài liệu và sơ đồ liên quan\n\n- [Markdown nguồn](../phase0/00_BASELINE.md)\n- [Kiến trúc hệ thống](./01_system.canvas)\n- [Các mốc nghiệm thu](./10_gates.canvas)\n- [Giao ước giữa các thành phần](./08_INTERFACE_CONTRACTS.canvas)"
+    }
+  ],
+  "edges": []
+}

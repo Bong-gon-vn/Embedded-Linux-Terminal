@@ -1,0 +1,39 @@
+{
+	"nodes":[
+		{"id":"g-hw","type":"group","x":-30,"y":-50,"width":580,"height":310,"label":"1 · Phần cứng"},
+		{"id":"g-probe","type":"group","x":-30,"y":330,"width":580,"height":318,"label":"2 · Khởi tạo · task kernel (probe)"},
+		{"id":"g-irq","type":"group","x":-30,"y":718,"width":580,"height":546,"label":"3–4 · Đọc mức và chống dội · ngắt và worker"},
+		{"id":"g-state","type":"group","x":-30,"y":1334,"width":580,"height":516,"label":"5 · Nhận dạng thay đổi · worker kernel"},
+		{"id":"g-notify","type":"group","x":-30,"y":1920,"width":580,"height":298,"label":"6 · Báo lên tầng trên · syscall và wait queue"},
+		{"id":"g-poll","type":"group","x":690,"y":1920,"width":580,"height":298,"label":"Nhánh bên · poll() của driver"},
+		{"id":"g-app","type":"group","x":-30,"y":2288,"width":580,"height":856,"label":"7 · Ứng dụng Pi · vòng lặp chính"},
+		{"id":"g-repeat","type":"group","x":690,"y":2558,"width":580,"height":286,"label":"Nhánh bên · key_repeat_update()"},
+		{"id":"gpio","type":"text","text":"**GPIO của sáu nút**\nGPIO17 là UP, bit 0. Overlay cấu hình input có pull-up, active-low nên nhấn kéo mức xuống thấp.\n\n[[elt-nut-nhan-gpio|Xem code]]","x":0,"y":0,"width":520,"height":230,"color":"4"},
+		{"id":"probe","type":"text","text":"**`buttons_probe()` gắn GPIO và đăng ký callback**\nTask kernel đọc mức ban đầu, đăng ký ngắt hai cạnh, đặt lịch đọc lại để bù lúc khởi tạo và đăng ký `/dev/project_buttons`. Mã M1 nằm ở `artifacts/` trong workspace, ngoài repo.\n\n[[elt-nut-nhan-probe|Xem code]]","x":0,"y":380,"width":520,"height":238},
+		{"id":"irq","type":"text","text":"**`button_irq()` đặt lại lịch chống dội**\nTrong ngắt, mỗi cạnh lên hoặc xuống dời lịch chạy của `k->work` đến 20 ms sau cạnh mới nhất. Đọc mức trong IRQ: không có.\n\n[[elt-nut-nhan-irq|Xem code]]","x":0,"y":768,"width":520,"height":200},
+		{"id":"read-level","type":"text","text":"**`debounce()` đọc mức sau khoảng chờ**\nWorker của `system_wq` gọi `gpiod_get_value_cansleep()`. Giá trị logic 1 là nhấn và 0 là thả vì GPIO được khai báo active-low.\n\n[[elt-nut-nhan-read-level|Xem code]]","x":0,"y":1038,"width":520,"height":196},
+		{"id":"changed","type":"text","text":"◇ **`sample()` thấy bit nút đổi?**\nWorker tính `next` theo `v` và `k->bit`. Nếu đọc GPIO lỗi, thiết bị đã dừng hoặc bit giữ nguyên thì dừng tại đây.\n\n[[elt-nut-nhan-changed|Xem code]]","x":0,"y":1384,"width":520,"height":190,"color":"3"},
+		{"id":"publish","type":"text","text":"**Cập nhật snapshot rồi đánh thức bên chờ**\nWorker lưu `b->state`, tăng `b->generation` và đánh thức `b->wait`. Queue lưu từng sự kiện nhấn/thả: không có.\n\n[[elt-nut-nhan-publish|Xem code]]","x":0,"y":1644,"width":520,"height":176},
+		{"id":"read-device","type":"text","text":"**`buttons_read()` trả một byte khi app gọi `read()`**\nCallback chạy trong ngữ cảnh tiến trình gọi syscall. Nó chép snapshot hiện tại sang userspace, lưu `s->seen` rồi trả 1.\n\n[[elt-nut-nhan-read-device|Xem code]]","x":0,"y":1970,"width":520,"height":218},
+		{"id":"poll","type":"text","text":"**`buttons_poll()` báo có dữ liệu để đọc**\nCallback chạy khi tiến trình gọi `poll()`. Nó đăng ký `b->wait` và báo đọc được ở lần đầu hoặc khi `b->generation` đổi. Lời gọi `poll()` trong app Pi: không có.\n\n[[elt-nut-nhan-poll|Xem code]]","x":720,"y":1970,"width":520,"height":218},
+		{"id":"pi-loop","type":"text","text":"**`main()` đọc nút rồi gọi `app_update()`**\nVòng lặp chính đọc một byte non-blocking, giữ sáu bit thấp trong `keys` và chuyển cùng thời gian monotonic qua `AppInput`.\n\n[[elt-nut-nhan-pi-loop|Xem code]]","x":0,"y":2338,"width":520,"height":204},
+		{"id":"pressed","type":"text","text":"**`app_update()` nhận phím vừa nhấn**\nVòng lặp chính so `in.keys` với `previous` để tạo `pressed`. Callback riêng khi nhả nút: không có. `previous` ghi mức đã nhả để lần nhấn sau được nhận.\n\n[[elt-nut-nhan-pressed|Xem code]]","x":0,"y":2612,"width":520,"height":202},
+		{"id":"repeat","type":"text","text":"**Tạo thêm lượt nhấn khi giữ**\nVòng lặp chính bắt đầu lặp sau 1 giây. Bốn phím hướng trong menu lặp mỗi 300 ms. UP/DOWN trong Countdown lặp mỗi 80 ms.\n\n[[elt-nut-nhan-repeat|Xem code]]","x":720,"y":2612,"width":520,"height":202},
+		{"id":"react","type":"text","text":"**App đổi trạng thái rồi vẽ lại**\nVí dụ trong menu, UP đưa con trỏ lên một hàng nếu có ô phía trên. `app_render()` vẽ trạng thái mới trước khi vòng lặp gửi khung ra LCD.\n\n[[elt-nut-nhan-react|Xem code]]","x":0,"y":2884,"width":520,"height":230,"color":"1"}
+	],
+	"edges":[
+		{"id":"gpio-probe","fromNode":"gpio","fromSide":"bottom","toNode":"probe","toSide":"top","label":"Device Tree · elt,buttons và *-gpios","color":"5"},
+		{"id":"probe-irq","fromNode":"probe","fromSide":"bottom","toNode":"irq","toSide":"top","label":"request_irq() → button_irq(..., k)","color":"5"},
+		{"id":"irq-read-level","fromNode":"irq","fromSide":"bottom","toNode":"read-level","toSide":"top","label":"system_wq → k->work → debounce()","color":"5"},
+		{"id":"read-level-changed","fromNode":"read-level","fromSide":"bottom","toNode":"changed","toSide":"top","label":"sample(k, v) · v là mức logic","color":"5"},
+		{"id":"changed-publish","fromNode":"changed","fromSide":"bottom","toNode":"publish","toSide":"top","label":"Có · next != b->state"},
+		{"id":"publish-read-device","fromNode":"publish","fromSide":"bottom","toNode":"read-device","toSide":"top","label":"b->state, b->generation · snapshot"},
+		{"id":"publish-poll","fromNode":"publish","fromSide":"right","toNode":"poll","toSide":"top","label":"b->wait · wake_up_interruptible()","color":"5"},
+		{"id":"read-device-pi-loop","fromNode":"read-device","fromSide":"bottom","toNode":"pi-loop","toSide":"top","label":"/dev/project_buttons · read() trả 1 byte"},
+		{"id":"pi-loop-pressed","fromNode":"pi-loop","fromSide":"bottom","toNode":"pressed","toSide":"top","label":"app_update(in) · in.keys, in.now_ms","color":"5"},
+		{"id":"pressed-repeat","fromNode":"pressed","fromSide":"right","toNode":"repeat","toSide":"left","label":"gọi · held, now_ms, interval_ms","color":"5"},
+		{"id":"repeat-react","fromNode":"repeat","fromSide":"bottom","toNode":"react","toSide":"right","label":"bit lặp được OR vào pressed","color":"5"},
+		{"id":"pressed-react","fromNode":"pressed","fromSide":"bottom","toNode":"react","toSide":"top","label":"pressed · ví dụ KEY_UP → selected"},
+		{"id":"react-pi-loop","fromNode":"react","fromSide":"left","toNode":"pi-loop","toSide":"left","label":"nanosleep() · vòng kế tiếp"}
+	]
+}

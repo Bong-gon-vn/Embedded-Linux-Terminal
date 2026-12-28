@@ -1,0 +1,557 @@
+{
+  "nodes": [
+    {
+      "id": "e397",
+      "type": "text",
+      "x": 0,
+      "y": -60,
+      "width": 1000,
+      "height": 80,
+      "text": "# Các mốc nghiệm thu"
+    },
+    {
+      "id": "e398",
+      "type": "text",
+      "x": 0,
+      "y": 36,
+      "width": 1000,
+      "height": 130,
+      "text": "T22/T23 như cập nhật một phần màn hình và game chỉ cân nhắc sau khi bản chính ổn định.\n\n**Màu:** vàng là chỗ rẽ nhánh, hồng là xử lý lỗi hoặc quay lui, xanh lá là điểm cuối của luồng."
+    },
+    {
+      "id": "e400",
+      "type": "group",
+      "x": 0,
+      "y": 262,
+      "width": 1342,
+      "height": 1126,
+      "label": "Chuẩn bị và chốt nền tảng"
+    },
+    {
+      "id": "e401",
+      "type": "text",
+      "x": 622,
+      "y": 302,
+      "width": 280,
+      "height": 74,
+      "text": "G0 đã duyệt phạm vi và kiến trúc"
+    },
+    {
+      "id": "e402",
+      "type": "text",
+      "x": 1022,
+      "y": 870,
+      "width": 280,
+      "height": 74,
+      "text": "T01/T02 khảo sát phần cứng, sơ đồ và pinout"
+    },
+    {
+      "id": "e403",
+      "type": "text",
+      "x": 612,
+      "y": 444,
+      "width": 280,
+      "height": 74,
+      "text": "T03a xác nhận quyền, đúng USB và backup"
+    },
+    {
+      "id": "e404",
+      "type": "text",
+      "x": 40,
+      "y": 444,
+      "width": 280,
+      "height": 74,
+      "text": "T04a đối chiếu nguồn kernel và toolchain ứng viên"
+    },
+    {
+      "id": "e405",
+      "type": "text",
+      "x": 288,
+      "y": 586,
+      "width": 280,
+      "height": 74,
+      "text": "T03b đã xác minh stock USB boot và SSH Ethernet"
+    },
+    {
+      "id": "e406",
+      "type": "text",
+      "x": 374,
+      "y": 728,
+      "width": 280,
+      "height": 74,
+      "text": "T04b đối chiếu bằng chứng và chốt manifest"
+    },
+    {
+      "id": "e407",
+      "type": "text",
+      "x": 374,
+      "y": 870,
+      "width": 280,
+      "height": 74,
+      "text": "G1 khóa phiên bản và môi trường"
+    },
+    {
+      "id": "e408",
+      "type": "text",
+      "x": 698,
+      "y": 1012,
+      "width": 280,
+      "height": 74,
+      "text": "T05 rà UAPI, pinout, geometry, DT và backend"
+    },
+    {
+      "id": "e409",
+      "type": "text",
+      "x": 698,
+      "y": 870,
+      "width": 280,
+      "height": 74,
+      "text": "Q01 đã xác nhận phạm vi dùng API kernel"
+    },
+    {
+      "id": "e410",
+      "type": "text",
+      "x": 698,
+      "y": 1154,
+      "width": 280,
+      "height": 74,
+      "text": "G2 duyệt giao ước giữa các thành phần",
+      "color": "4"
+    },
+    {
+      "id": "e411",
+      "type": "text",
+      "x": 298,
+      "y": 1012,
+      "width": 280,
+      "height": 74,
+      "text": "T06 build kernel baseline và xuất build context"
+    },
+    {
+      "id": "e412",
+      "type": "text",
+      "x": 212,
+      "y": 1154,
+      "width": 280,
+      "height": 74,
+      "text": "T07 boot kernel tự build và kiểm rollback"
+    },
+    {
+      "id": "e413",
+      "type": "text",
+      "x": 212,
+      "y": 1296,
+      "width": 280,
+      "height": 52,
+      "text": "G3 nền tảng target",
+      "color": "4"
+    },
+    {
+      "id": "e430",
+      "type": "group",
+      "x": 1412,
+      "y": 262,
+      "width": 1254,
+      "height": 1964,
+      "label": "Thử thành phần và tích hợp"
+    },
+    {
+      "id": "e431",
+      "type": "text",
+      "x": 1587,
+      "y": 302,
+      "width": 280,
+      "height": 96,
+      "text": "G2 đã duyệt giao ước\nG3 đã kiểm nền tảng trên target"
+    },
+    {
+      "id": "e432",
+      "type": "text",
+      "x": 1587,
+      "y": 490,
+      "width": 280,
+      "height": 96,
+      "text": "T09/T10/T11 driver nút, driver LCD và overlay\nbuild bằng context T06"
+    },
+    {
+      "id": "e433",
+      "type": "text",
+      "x": 1587,
+      "y": 689,
+      "width": 280,
+      "height": 96,
+      "text": "T12/T13 thử từng module độc lập\nvới phần cứng đã kiểm"
+    },
+    {
+      "id": "e434",
+      "type": "text",
+      "x": 1800,
+      "y": 888,
+      "width": 300,
+      "height": 150,
+      "text": "G4 hai module đạt?",
+      "color": "3"
+    },
+    {
+      "id": "e435",
+      "type": "text",
+      "x": 1496,
+      "y": 1141,
+      "width": 280,
+      "height": 52,
+      "text": "Owner sửa rồi thử lại",
+      "color": "1"
+    },
+    {
+      "id": "e436",
+      "type": "text",
+      "x": 2316,
+      "y": 678,
+      "width": 280,
+      "height": 118,
+      "text": "T08/T14 nhánh desktop có thể làm song song\nhoàn thiện SDL2 theo giao ước G2"
+    },
+    {
+      "id": "e437",
+      "type": "text",
+      "x": 2316,
+      "y": 926,
+      "width": 280,
+      "height": 74,
+      "text": "T15 Pi backend và app ARM64\ndùng môi trường G1"
+    },
+    {
+      "id": "e438",
+      "type": "text",
+      "x": 1820,
+      "y": 1130,
+      "width": 280,
+      "height": 74,
+      "text": "T16 tích hợp trên Pi và chạy tay"
+    },
+    {
+      "id": "e439",
+      "type": "text",
+      "x": 2336,
+      "y": 1345,
+      "width": 280,
+      "height": 52,
+      "text": "T17 chuẩn bị built-in"
+    },
+    {
+      "id": "e440",
+      "type": "text",
+      "x": 1992,
+      "y": 1296,
+      "width": 300,
+      "height": 150,
+      "text": "G5 bản demo chính ổn định?",
+      "color": "3"
+    },
+    {
+      "id": "e441",
+      "type": "text",
+      "x": 1820,
+      "y": 1549,
+      "width": 280,
+      "height": 52,
+      "text": "Owner sửa, giữ bộ rollback",
+      "color": "1"
+    },
+    {
+      "id": "e442",
+      "type": "text",
+      "x": 2336,
+      "y": 1538,
+      "width": 280,
+      "height": 74,
+      "text": "T18/T19 built-in, systemd và kiểm thử hồi quy"
+    },
+    {
+      "id": "e443",
+      "type": "text",
+      "x": 2326,
+      "y": 1704,
+      "width": 300,
+      "height": 150,
+      "text": "G6 bản nâng cao đạt?",
+      "color": "3"
+    },
+    {
+      "id": "e444",
+      "type": "text",
+      "x": 2336,
+      "y": 2112,
+      "width": 280,
+      "height": 74,
+      "text": "T20 / G7 chốt bản, báo cáo và demo",
+      "color": "4"
+    },
+    {
+      "id": "e445",
+      "type": "text",
+      "x": 2265,
+      "y": 1946,
+      "width": 280,
+      "height": 74,
+      "text": "Dùng bản module ổn định và ghi giới hạn",
+      "color": "1"
+    },
+    {
+      "id": "src",
+      "type": "text",
+      "x": -640,
+      "y": 0,
+      "width": 560,
+      "height": 280,
+      "text": "## Tài liệu và sơ đồ liên quan\n\n- [Markdown nguồn](../diagrams/10_gates.md)\n- [Baseline và phạm vi](./00_BASELINE.canvas)\n- [Kế hoạch kiểm thử](./11_TEST_PLAN.canvas)\n- [Tiến độ dự án](../progress.md)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e414",
+      "fromNode": "e401",
+      "fromSide": "bottom",
+      "toNode": "e402",
+      "toSide": "top"
+    },
+    {
+      "id": "e415",
+      "fromNode": "e401",
+      "fromSide": "bottom",
+      "toNode": "e403",
+      "toSide": "top"
+    },
+    {
+      "id": "e416",
+      "fromNode": "e401",
+      "fromSide": "bottom",
+      "toNode": "e404",
+      "toSide": "top"
+    },
+    {
+      "id": "e417",
+      "fromNode": "e403",
+      "fromSide": "bottom",
+      "toNode": "e405",
+      "toSide": "top"
+    },
+    {
+      "id": "e418",
+      "fromNode": "e404",
+      "fromSide": "bottom",
+      "toNode": "e405",
+      "toSide": "top"
+    },
+    {
+      "id": "e419",
+      "fromNode": "e405",
+      "fromSide": "bottom",
+      "toNode": "e406",
+      "toSide": "top"
+    },
+    {
+      "id": "e420",
+      "fromNode": "e404",
+      "fromSide": "bottom",
+      "toNode": "e406",
+      "toSide": "top"
+    },
+    {
+      "id": "e421",
+      "fromNode": "e406",
+      "fromSide": "bottom",
+      "toNode": "e407",
+      "toSide": "top"
+    },
+    {
+      "id": "e422",
+      "fromNode": "e407",
+      "fromSide": "bottom",
+      "toNode": "e408",
+      "toSide": "top"
+    },
+    {
+      "id": "e423",
+      "fromNode": "e402",
+      "fromSide": "bottom",
+      "toNode": "e408",
+      "toSide": "top"
+    },
+    {
+      "id": "e424",
+      "fromNode": "e409",
+      "fromSide": "bottom",
+      "toNode": "e408",
+      "toSide": "top"
+    },
+    {
+      "id": "e425",
+      "fromNode": "e408",
+      "fromSide": "bottom",
+      "toNode": "e410",
+      "toSide": "top"
+    },
+    {
+      "id": "e426",
+      "fromNode": "e407",
+      "fromSide": "bottom",
+      "toNode": "e411",
+      "toSide": "top"
+    },
+    {
+      "id": "e427",
+      "fromNode": "e411",
+      "fromSide": "bottom",
+      "toNode": "e412",
+      "toSide": "top"
+    },
+    {
+      "id": "e428",
+      "fromNode": "e405",
+      "fromSide": "bottom",
+      "toNode": "e412",
+      "toSide": "top"
+    },
+    {
+      "id": "e429",
+      "fromNode": "e412",
+      "fromSide": "bottom",
+      "toNode": "e413",
+      "toSide": "top"
+    },
+    {
+      "id": "e446",
+      "fromNode": "e431",
+      "fromSide": "bottom",
+      "toNode": "e432",
+      "toSide": "top"
+    },
+    {
+      "id": "e447",
+      "fromNode": "e432",
+      "fromSide": "bottom",
+      "toNode": "e433",
+      "toSide": "top"
+    },
+    {
+      "id": "e448",
+      "fromNode": "e433",
+      "fromSide": "bottom",
+      "toNode": "e434",
+      "toSide": "top"
+    },
+    {
+      "id": "e449",
+      "fromNode": "e434",
+      "fromSide": "bottom",
+      "toNode": "e435",
+      "toSide": "top",
+      "label": "Chưa"
+    },
+    {
+      "id": "e450",
+      "fromNode": "e435",
+      "fromSide": "left",
+      "toNode": "e433",
+      "toSide": "left"
+    },
+    {
+      "id": "e451",
+      "fromNode": "e436",
+      "fromSide": "bottom",
+      "toNode": "e437",
+      "toSide": "top"
+    },
+    {
+      "id": "e452",
+      "fromNode": "e437",
+      "fromSide": "bottom",
+      "toNode": "e438",
+      "toSide": "top"
+    },
+    {
+      "id": "e453",
+      "fromNode": "e434",
+      "fromSide": "bottom",
+      "toNode": "e438",
+      "toSide": "top",
+      "label": "Đạt"
+    },
+    {
+      "id": "e454",
+      "fromNode": "e434",
+      "fromSide": "bottom",
+      "toNode": "e439",
+      "toSide": "top",
+      "label": "Đạt"
+    },
+    {
+      "id": "e455",
+      "fromNode": "e438",
+      "fromSide": "bottom",
+      "toNode": "e440",
+      "toSide": "top"
+    },
+    {
+      "id": "e456",
+      "fromNode": "e440",
+      "fromSide": "bottom",
+      "toNode": "e441",
+      "toSide": "top",
+      "label": "Chưa"
+    },
+    {
+      "id": "e457",
+      "fromNode": "e441",
+      "fromSide": "right",
+      "toNode": "e438",
+      "toSide": "right"
+    },
+    {
+      "id": "e458",
+      "fromNode": "e440",
+      "fromSide": "bottom",
+      "toNode": "e442",
+      "toSide": "top",
+      "label": "Đạt"
+    },
+    {
+      "id": "e459",
+      "fromNode": "e439",
+      "fromSide": "bottom",
+      "toNode": "e442",
+      "toSide": "top"
+    },
+    {
+      "id": "e460",
+      "fromNode": "e442",
+      "fromSide": "bottom",
+      "toNode": "e443",
+      "toSide": "top"
+    },
+    {
+      "id": "e461",
+      "fromNode": "e443",
+      "fromSide": "bottom",
+      "toNode": "e444",
+      "toSide": "top",
+      "label": "Đạt"
+    },
+    {
+      "id": "e462",
+      "fromNode": "e443",
+      "fromSide": "bottom",
+      "toNode": "e445",
+      "toSide": "top",
+      "label": "Chưa"
+    },
+    {
+      "id": "e463",
+      "fromNode": "e445",
+      "fromSide": "bottom",
+      "toNode": "e444",
+      "toSide": "top"
+    }
+  ]
+}

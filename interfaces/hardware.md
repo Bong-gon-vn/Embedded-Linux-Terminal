@@ -1,30 +1,39 @@
 # Phần cứng, Device Tree và driver
 
-Ví dụ, pinout đề xuất nối **UP vào BCM 17, chân header 11**. Device Tree cung cấp GPIO đó cho Button Driver. Nếu nhóm đổi chân UP sau khi khảo sát, app vẫn đọc UP ở **bit 0**. [Pinout PROPOSED](../docs/hardware_info.md#pinout-đề-xuất) · [UAPI nút](buttons.md)
+Ví dụ, dây **UP** đi từ **J1-4** đến **J8-11 (BCM17)**. Nhấn UP kéo GPIO xuống thấp, còn app đọc **bit 0 = 1**. Bảng dưới theo [PDF M1 AS-WIRED ngày 28/12/2026](../hardware/schematic/ST7789_Pi4B_Ban_giao_M1.pdf). **J8** là header 40 chân trên Pi 4B, **J1/J2** là hai hàng dây trên perfboard.
 
-## Kết nối đã chốt (LOCKED)
+## Sáu nút — J1
 
-Dùng hai Device Tree Overlay độc lập. Chuỗi `compatible` trong overlay phải khớp match table của driver. GPIO và chip select (CS) do controller driver của Linux quản lý. [Giao ước](../docs/phase0/08_INTERFACE_CONTRACTS.md) · [Thư mục overlay](../kernel/overlays/README.md)
+| J1 | Nút | J8 | BCM | Bit UAPI | DT property |
+|---:|---|---:|---:|---:|---|
+| 1 | DOWN | 13 | 27 | 1 | `down-gpios` |
+| 2 | LEFT | 15 | 22 | 2 | `left-gpios` |
+| 3 | RIGHT | 16 | 23 | 3 | `right-gpios` |
+| 4 | UP | 11 | 17 | 0 | `up-gpios` |
+| 5 | SELECT | 18 | 24 | 4 | `select-gpios` |
+| 6 | RETURN | 22 | 25 | 5 | `return-gpios` |
 
-| Thiết bị | `compatible` | Driver nhận gì | Tên tệp overlay dự kiến |
-|---|---|---|---|
-| Sáu nút | `elt,buttons` | GPIO descriptor và Linux IRQ cho cả hai cạnh | `project-buttons-overlay.dts` |
-| LCD ST7789 | `elt,st7789` | Thiết bị SPI qua Linux SPI framework | `project-lcd-overlay.dts` |
+Sáu nút thường hở dùng pull-up nội Pi, không có điện trở kéo lên ngoài. GND chung với LCD qua **J2-2 → J8-39**. Các property active-low trong overlay khớp bảng BCM. [Overlay nút](../kernel/overlays/project-buttons-overlay.dts) · [UAPI nút](buttons.md)
 
-Mỗi nút nối GND và có một GPIO input riêng, dùng pull-up (ưu tiên pull-up nội) và active-low. Sáu named GPIO properties phải khớp lookup của driver. Driver đọc trạng thái logic qua descriptor. Driver có thể dùng struct hoặc mảng descriptor trong C và xuất trạng thái qua bitmask `uint8_t` với vị trí bit cố định.
+## LCD ST7789 — J2
 
-## Cần xác minh tại G2 (TBD)
+| J2 | Chân socket LCD | Tín hiệu | J8 | BCM / chức năng |
+|---:|---:|---|---:|---|
+| 1 | 1 | VCC | 1 | 3,3 V |
+| 2 | 2 | GND | 39 | GND chung |
+| 3 | 3 | CS | 24 | BCM8 / SPI0 CE0 |
+| 4 | 4 | RESET | 31 | BCM6 / active-low trong DTS |
+| 5 | 5 | DC | 29 | BCM5 / active-high trong DTS |
+| 6 | 6 | SDI | 19 | BCM10 / SPI0 MOSI |
+| 7 | 7 | SCK | 23 | BCM11 / SPI0 SCLK |
+| 8 | 8 | LED / BL | 32 | BCM12 / active-high trong DTS |
+| 9 | 9 | SDO | 21 | BCM9 / SPI0 MISO |
 
-- **LCD và SPI.** Xác minh SPI controller, mode, CS thực tế, max SPI frequency, geometry, thuộc tính và polarity của DC, reset và backlight. SPI0/CE0 đang ở mức **PROPOSED**. LCD chỉ ghi có thể bỏ MISO.
-- **Binding.** Chốt tên property, phandle, pinctrl, polarity flags và SPI child `reg`/CS/frequency. Giao ước dự thảo yêu cầu driver chỉ công bố device node khi probe và khởi tạo thành công.
-- **Tài nguyên.** Kiểm tra resolved DT, probe, pinmux và ownership khi có môi trường được phép. Kiểm tra GPIO đã được cấp và xung đột với spidev hoặc stock driver trên cùng CS. [Quan sát GPIO/SPI stock](../docs/hardware_info.md#gpio-spi-và-i2c-trước-khi-đấu-ngoại-vi)
+Socket LCD 10–14 là các chân touch, để hở. J8-4 và J8-6 dành cho quạt. PDF xác nhận SDO có dây đến MISO. Driver LCD 1.1 hiện chỉ ghi SPI. [Overlay LCD](../kernel/overlays/project-lcd-overlay.dts) · [UAPI LCD và cấu hình chạy](display.md)
 
-## Bàn giao để chốt binding
+## Giao tiếp với driver
 
-| Bên bàn giao | Nội dung | Bên nhận |
-|---|---|---|
-| M1 Hardware | BCM và chân header, sơ đồ, nguồn và mức logic, nút, polarity/pull và GPIO ownership | M3 Device Tree, M4 LCD |
-| M4 LCD | Model, geometry, offsets, SPI mode/CS/max clock, polarity của DC/RST/BL và init sequence | M1 Hardware, M3 Device Tree |
-| M3 Device Tree | Overlay, `compatible`, tên property, thứ tự nút, pinctrl, SPI child `reg`, clock và cách xử lý xung đột | M1 Button Driver, M4 LCD Driver |
+- Nút dùng `project-buttons-overlay.dts` với `compatible = "elt,buttons"`. Linux GPIO cung cấp descriptor và IRQ cho cả hai cạnh.
+- LCD dùng `project-lcd-overlay.dts` với `compatible = "elt,st7789"`, `reg = <0>` cho CE0 và SPI mode 3. Overlay bật SPI0 và tắt `spidev0` để tránh trùng CE0. Driver đăng ký device node sau khi probe và khởi tạo panel thành công.
 
-M1, M3 và M4 duyệt binding tại G2. [Thông tin phần cứng](../docs/hardware_info.md) · [Build kernel và Device Tree](../docs/software_n_tools.md#build-kernel-và-device-tree) · [Hạng mục còn mở](../docs/phase0/00_BASELINE.md#hạng-mục-còn-mở)
+**Cần xác minh tại G2.** M1 xác nhận dòng và mạch cấp tải backlight. PDF ghi dây BL vào GPIO12 và chưa có số đo dòng. M3 kiểm resolved Device Tree, pinmux, GPIO/CS ownership và xung đột trên Pi. M4 kiểm clock ổn định, geometry, offset, màu và init sequence trên panel. Khả năng đọc từ panel qua SDO chưa được xác minh. [Hướng dẫn overlay](../kernel/overlays/README.md) · [Giao ước](../docs/phase0/08_INTERFACE_CONTRACTS.md) · [Hạng mục còn mở](../docs/phase0/00_BASELINE.md#hạng-mục-còn-mở)

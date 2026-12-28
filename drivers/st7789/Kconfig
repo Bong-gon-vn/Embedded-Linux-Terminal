@@ -1,0 +1,10 @@
+config ELT_ST7789
+	tristate "ST7789 SPI LCD driver for Embedded Linux Terminal"
+	depends on SPI && GPIOLIB && OF
+	help
+	  Driver LCD ST7789 qua SPI cho đồ án Embedded Linux Terminal.
+	  Tạo character device /dev/project_lcd theo UAPI-LCD v1: app ghi
+	  nguyên một khung RGB565 (byte cao trước) bằng một lần write().
+	  Gắn với node Device Tree có compatible "elt,st7789".
+
+	  Chọn M để build module project_lcd.ko, chọn Y để build vào kernel.

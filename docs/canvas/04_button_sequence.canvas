@@ -1,0 +1,321 @@
+{
+  "nodes": [
+    {
+      "id": "e151",
+      "type": "text",
+      "x": 0,
+      "y": -60,
+      "width": 1000,
+      "height": 80,
+      "text": "# Luồng đọc và báo trạng thái nút"
+    },
+    {
+      "id": "e152",
+      "type": "text",
+      "x": 0,
+      "y": 36,
+      "width": 1000,
+      "height": 130,
+      "text": "Sơ đồ minh họa một chương trình đọc dùng poll(). App Pi hiện gọi read() theo vòng lặp. Driver lưu snapshot và app tự xử lý giữ, lặp phím."
+    },
+    {
+      "id": "e154",
+      "type": "group",
+      "x": 0,
+      "y": 284,
+      "width": 684,
+      "height": 1280,
+      "label": "Nhấn UP và giữ"
+    },
+    {
+      "id": "e155",
+      "type": "text",
+      "x": 40,
+      "y": 488,
+      "width": 280,
+      "height": 96,
+      "text": "App mở thiết bị và read 1 byte ban đầu\n0x00 nếu chưa có nút nhấn"
+    },
+    {
+      "id": "e156",
+      "type": "text",
+      "x": 40,
+      "y": 674,
+      "width": 280,
+      "height": 52,
+      "text": "App gọi poll và chờ"
+    },
+    {
+      "id": "e157",
+      "type": "text",
+      "x": 364,
+      "y": 324,
+      "width": 280,
+      "height": 96,
+      "text": "Người dùng nhấn UP\nGPIO xuống thấp, tiếp điểm có thể rung"
+    },
+    {
+      "id": "e158",
+      "type": "text",
+      "x": 364,
+      "y": 488,
+      "width": 280,
+      "height": 96,
+      "text": "Driver nhận IRQ mỗi cạnh\nđặt lại delayed work rồi thoát IRQ handler"
+    },
+    {
+      "id": "e159",
+      "type": "text",
+      "x": 364,
+      "y": 652,
+      "width": 280,
+      "height": 96,
+      "text": "Qua cửa sổ debounce\nđọc GPIO và công bố trạng thái 0x01"
+    },
+    {
+      "id": "e160",
+      "type": "text",
+      "x": 202,
+      "y": 816,
+      "width": 280,
+      "height": 74,
+      "text": "Driver đánh thức wait queue\npoll báo có dữ liệu"
+    },
+    {
+      "id": "e161",
+      "type": "text",
+      "x": 202,
+      "y": 958,
+      "width": 280,
+      "height": 96,
+      "text": "read trả 0x01\nchỉ đánh dấu phiên bản đã sao chép thành công"
+    },
+    {
+      "id": "e162",
+      "type": "text",
+      "x": 202,
+      "y": 1122,
+      "width": 280,
+      "height": 96,
+      "text": "App xử lý UP và đặt mốc giữ phím\ndùng đồng hồ monotonic"
+    },
+    {
+      "id": "e163",
+      "type": "text",
+      "x": 202,
+      "y": 1286,
+      "width": 280,
+      "height": 74,
+      "text": "App chờ tiếp bằng poll có timeout"
+    },
+    {
+      "id": "e164",
+      "type": "text",
+      "x": 202,
+      "y": 1428,
+      "width": 280,
+      "height": 96,
+      "text": "Đến hạn thì lặp nếu UP vẫn được giữ\nbỏ qua các nhịp đã lỡ",
+      "color": "4"
+    },
+    {
+      "id": "e174",
+      "type": "group",
+      "x": 754,
+      "y": 284,
+      "width": 684,
+      "height": 602,
+      "label": "Nhả UP hoặc app đang bận"
+    },
+    {
+      "id": "e175",
+      "type": "text",
+      "x": 794,
+      "y": 335,
+      "width": 280,
+      "height": 52,
+      "text": "Nhả UP, GPIO lên cao"
+    },
+    {
+      "id": "e176",
+      "type": "text",
+      "x": 794,
+      "y": 488,
+      "width": 280,
+      "height": 52,
+      "text": "IRQ và delayed work lọc rung"
+    },
+    {
+      "id": "e177",
+      "type": "text",
+      "x": 794,
+      "y": 630,
+      "width": 280,
+      "height": 74,
+      "text": "Driver công bố 0x00 và đánh thức app"
+    },
+    {
+      "id": "e178",
+      "type": "text",
+      "x": 794,
+      "y": 783,
+      "width": 280,
+      "height": 52,
+      "text": "App đọc 0x00 và dừng lặp",
+      "color": "4"
+    },
+    {
+      "id": "e179",
+      "type": "text",
+      "x": 1118,
+      "y": 324,
+      "width": 280,
+      "height": 74,
+      "text": "App đang bận gửi khung hình qua SPI"
+    },
+    {
+      "id": "e180",
+      "type": "text",
+      "x": 1118,
+      "y": 466,
+      "width": 280,
+      "height": 96,
+      "text": "Các lần nhấn và nhả chỉ cập nhật trạng thái hiện tại\nthông báo có thể gộp"
+    },
+    {
+      "id": "e181",
+      "type": "text",
+      "x": 1118,
+      "y": 630,
+      "width": 280,
+      "height": 74,
+      "text": "Khi chạy tiếp, app đọc lại trạng thái mới nhất"
+    },
+    {
+      "id": "e182",
+      "type": "text",
+      "x": 1118,
+      "y": 772,
+      "width": 280,
+      "height": 74,
+      "text": "Giữ phím thì chờ nhả trước khi nhận thao tác mới",
+      "color": "4"
+    },
+    {
+      "id": "src",
+      "type": "text",
+      "x": -640,
+      "y": 0,
+      "width": 560,
+      "height": 280,
+      "text": "## Tài liệu và sơ đồ liên quan\n\n- [Markdown nguồn](../diagrams/04_button_sequence.md)\n- [Lọc rung và ngắt GPIO](./03_button_irq.canvas)\n- [UAPI nút](../../interfaces/buttons.md)\n- [Luồng driver nút theo mã nguồn](../map/nut-nhan.canvas)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e165",
+      "fromNode": "e155",
+      "fromSide": "bottom",
+      "toNode": "e156",
+      "toSide": "top"
+    },
+    {
+      "id": "e166",
+      "fromNode": "e157",
+      "fromSide": "bottom",
+      "toNode": "e158",
+      "toSide": "top"
+    },
+    {
+      "id": "e167",
+      "fromNode": "e158",
+      "fromSide": "bottom",
+      "toNode": "e159",
+      "toSide": "top"
+    },
+    {
+      "id": "e168",
+      "fromNode": "e156",
+      "fromSide": "bottom",
+      "toNode": "e160",
+      "toSide": "top"
+    },
+    {
+      "id": "e169",
+      "fromNode": "e159",
+      "fromSide": "bottom",
+      "toNode": "e160",
+      "toSide": "top"
+    },
+    {
+      "id": "e170",
+      "fromNode": "e160",
+      "fromSide": "bottom",
+      "toNode": "e161",
+      "toSide": "top"
+    },
+    {
+      "id": "e171",
+      "fromNode": "e161",
+      "fromSide": "bottom",
+      "toNode": "e162",
+      "toSide": "top"
+    },
+    {
+      "id": "e172",
+      "fromNode": "e162",
+      "fromSide": "bottom",
+      "toNode": "e163",
+      "toSide": "top"
+    },
+    {
+      "id": "e173",
+      "fromNode": "e163",
+      "fromSide": "bottom",
+      "toNode": "e164",
+      "toSide": "top"
+    },
+    {
+      "id": "e183",
+      "fromNode": "e175",
+      "fromSide": "bottom",
+      "toNode": "e176",
+      "toSide": "top"
+    },
+    {
+      "id": "e184",
+      "fromNode": "e176",
+      "fromSide": "bottom",
+      "toNode": "e177",
+      "toSide": "top"
+    },
+    {
+      "id": "e185",
+      "fromNode": "e177",
+      "fromSide": "bottom",
+      "toNode": "e178",
+      "toSide": "top"
+    },
+    {
+      "id": "e186",
+      "fromNode": "e179",
+      "fromSide": "bottom",
+      "toNode": "e180",
+      "toSide": "top"
+    },
+    {
+      "id": "e187",
+      "fromNode": "e180",
+      "fromSide": "bottom",
+      "toNode": "e181",
+      "toSide": "top"
+    },
+    {
+      "id": "e188",
+      "fromNode": "e181",
+      "fromSide": "bottom",
+      "toNode": "e182",
+      "toSide": "top"
+    }
+  ]
+}

@@ -40,3 +40,5 @@ Tên thành viên và lịch sử dụng Pi còn TBD. [Đầu ra từng người
 1. Xem [phần cứng](docs/hardware_info.md) và [phần mềm, công cụ](docs/software_n_tools.md).
 
 2. Mở [tiến độ](docs/progress.md), [quyết định](docs/phase0/00_BASELINE.md), [giao ước giao tiếp](docs/phase0/08_INTERFACE_CONTRACTS.md) hoặc [kế hoạch kiểm thử](docs/phase0/11_TEST_PLAN.md) theo công việc.
+
+Xem [danh sách sơ đồ Canvas](docs/obsidian_guide.md) trong Obsidian.

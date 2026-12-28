@@ -1,0 +1,406 @@
+{
+  "nodes": [
+    {
+      "id": "e464",
+      "type": "text",
+      "x": 0,
+      "y": -60,
+      "width": 1000,
+      "height": 80,
+      "text": "# Luồng truy vết tới thanh ghi"
+    },
+    {
+      "id": "e465",
+      "type": "text",
+      "x": 0,
+      "y": 36,
+      "width": 1000,
+      "height": 130,
+      "text": "Đây là bản đồ để đọc mã nguồn và datasheet BCM2711. Nhóm dùng driver controller hiện có để truy cập thanh ghi. ARM64 không đổi độ rộng thanh ghi ngoại vi.\n\n**Màu:** vàng là chỗ rẽ nhánh, hồng là xử lý lỗi hoặc quay lui, xanh lá là điểm cuối của luồng."
+    },
+    {
+      "id": "e467",
+      "type": "group",
+      "x": 0,
+      "y": 284,
+      "width": 856,
+      "height": 1596,
+      "label": "GPIO và nút bấm"
+    },
+    {
+      "id": "e468",
+      "type": "text",
+      "x": 364,
+      "y": 324,
+      "width": 280,
+      "height": 74,
+      "text": "Device Tree: phandle và flags"
+    },
+    {
+      "id": "e469",
+      "type": "text",
+      "x": 364,
+      "y": 466,
+      "width": 280,
+      "height": 74,
+      "text": "API gpiod_get / gpiod_get_value"
+    },
+    {
+      "id": "e470",
+      "type": "text",
+      "x": 364,
+      "y": 608,
+      "width": 280,
+      "height": 52,
+      "text": "Callback gpiolib / gpiochip"
+    },
+    {
+      "id": "e471",
+      "type": "text",
+      "x": 364,
+      "y": 728,
+      "width": 280,
+      "height": 74,
+      "text": "Driver pinctrl/GPIO của BCM2711"
+    },
+    {
+      "id": "e472",
+      "type": "text",
+      "x": 364,
+      "y": 870,
+      "width": 280,
+      "height": 74,
+      "text": "Đọc và ghi MMIO qua readl / writel"
+    },
+    {
+      "id": "e473",
+      "type": "text",
+      "x": 536,
+      "y": 1012,
+      "width": 280,
+      "height": 96,
+      "text": "GPFSEL: 3 bit mỗi GPIO\nví dụ BCM17 ở GPFSEL1, dịch 21 bit",
+      "color": "4"
+    },
+    {
+      "id": "e474",
+      "type": "text",
+      "x": 364,
+      "y": 1318,
+      "width": 280,
+      "height": 74,
+      "text": "GPLEV0 bit 17: mức tín hiệu vật lý"
+    },
+    {
+      "id": "e475",
+      "type": "text",
+      "x": 40,
+      "y": 1012,
+      "width": 280,
+      "height": 96,
+      "text": "GPREN / GPFEN / GPEDS\nphát hiện cạnh và đọc trạng thái"
+    },
+    {
+      "id": "e476",
+      "type": "text",
+      "x": 202,
+      "y": 1460,
+      "width": 280,
+      "height": 74,
+      "text": "Đổi mức active-low thành trạng thái logic"
+    },
+    {
+      "id": "e477",
+      "type": "text",
+      "x": 202,
+      "y": 1602,
+      "width": 280,
+      "height": 74,
+      "text": "Bit 0 của trạng thái u8 là UP"
+    },
+    {
+      "id": "e478",
+      "type": "text",
+      "x": 40,
+      "y": 1176,
+      "width": 280,
+      "height": 74,
+      "text": "irqchip → generic IRQ → IRQ handler"
+    },
+    {
+      "id": "e479",
+      "type": "text",
+      "x": 40,
+      "y": 1318,
+      "width": 280,
+      "height": 74,
+      "text": "delayed work lọc rung rồi đọc GPIO"
+    },
+    {
+      "id": "e480",
+      "type": "text",
+      "x": 202,
+      "y": 1744,
+      "width": 280,
+      "height": 96,
+      "text": "Cập nhật generation và đánh thức wait queue\napp nhận qua poll/read",
+      "color": "4"
+    },
+    {
+      "id": "e494",
+      "type": "group",
+      "x": 926,
+      "y": 284,
+      "width": 684,
+      "height": 1104,
+      "label": "SPI và màn hình"
+    },
+    {
+      "id": "e495",
+      "type": "text",
+      "x": 1128,
+      "y": 324,
+      "width": 280,
+      "height": 74,
+      "text": "Ví dụ màu đỏ RGB565: F800 → F8 00"
+    },
+    {
+      "id": "e496",
+      "type": "text",
+      "x": 1128,
+      "y": 466,
+      "width": 280,
+      "height": 52,
+      "text": "write gửi ảnh và lệnh ST7789"
+    },
+    {
+      "id": "e497",
+      "type": "text",
+      "x": 1290,
+      "y": 586,
+      "width": 280,
+      "height": 52,
+      "text": "spi_message / spi_transfer"
+    },
+    {
+      "id": "e498",
+      "type": "text",
+      "x": 1290,
+      "y": 706,
+      "width": 280,
+      "height": 74,
+      "text": "Driver SPI controller được gắn theo Device Tree"
+    },
+    {
+      "id": "e499",
+      "type": "text",
+      "x": 1290,
+      "y": 848,
+      "width": 280,
+      "height": 74,
+      "text": "MMIO: thanh ghi điều khiển, trạng thái, CLK và FIFO"
+    },
+    {
+      "id": "e500",
+      "type": "text",
+      "x": 1290,
+      "y": 990,
+      "width": 280,
+      "height": 96,
+      "text": "Chia clock và dịch bit\nđối chiếu cách dùng IRQ/DMA với mã nguồn"
+    },
+    {
+      "id": "e501",
+      "type": "text",
+      "x": 1290,
+      "y": 1154,
+      "width": 280,
+      "height": 52,
+      "text": "Bit MOSI, xung SCLK và CS"
+    },
+    {
+      "id": "e502",
+      "type": "text",
+      "x": 966,
+      "y": 1154,
+      "width": 280,
+      "height": 52,
+      "text": "Dùng gpiod điều khiển DC/RST"
+    },
+    {
+      "id": "e503",
+      "type": "text",
+      "x": 1128,
+      "y": 1274,
+      "width": 280,
+      "height": 74,
+      "text": "ST7789 ghi GRAM và quét pixel",
+      "color": "4"
+    },
+    {
+      "id": "src",
+      "type": "text",
+      "x": -640,
+      "y": 0,
+      "width": 560,
+      "height": 280,
+      "text": "## Tài liệu và sơ đồ liên quan\n\n- [Markdown nguồn](../diagrams/11_register_learning.md)\n- [Lọc rung và ngắt GPIO](./03_button_irq.canvas)\n- [Gửi khung hình ra LCD](./05_lcd.canvas)\n- [Truy vết kernel và driver](../../kernel/TRACE.md)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e481",
+      "fromNode": "e468",
+      "fromSide": "bottom",
+      "toNode": "e469",
+      "toSide": "top"
+    },
+    {
+      "id": "e482",
+      "fromNode": "e469",
+      "fromSide": "bottom",
+      "toNode": "e470",
+      "toSide": "top"
+    },
+    {
+      "id": "e483",
+      "fromNode": "e470",
+      "fromSide": "bottom",
+      "toNode": "e471",
+      "toSide": "top"
+    },
+    {
+      "id": "e484",
+      "fromNode": "e471",
+      "fromSide": "bottom",
+      "toNode": "e472",
+      "toSide": "top"
+    },
+    {
+      "id": "e485",
+      "fromNode": "e472",
+      "fromSide": "bottom",
+      "toNode": "e473",
+      "toSide": "top"
+    },
+    {
+      "id": "e486",
+      "fromNode": "e472",
+      "fromSide": "bottom",
+      "toNode": "e474",
+      "toSide": "top"
+    },
+    {
+      "id": "e487",
+      "fromNode": "e472",
+      "fromSide": "bottom",
+      "toNode": "e475",
+      "toSide": "top"
+    },
+    {
+      "id": "e488",
+      "fromNode": "e474",
+      "fromSide": "bottom",
+      "toNode": "e476",
+      "toSide": "top"
+    },
+    {
+      "id": "e489",
+      "fromNode": "e476",
+      "fromSide": "bottom",
+      "toNode": "e477",
+      "toSide": "top"
+    },
+    {
+      "id": "e490",
+      "fromNode": "e475",
+      "fromSide": "bottom",
+      "toNode": "e478",
+      "toSide": "top"
+    },
+    {
+      "id": "e491",
+      "fromNode": "e478",
+      "fromSide": "bottom",
+      "toNode": "e479",
+      "toSide": "top"
+    },
+    {
+      "id": "e492",
+      "fromNode": "e479",
+      "fromSide": "bottom",
+      "toNode": "e476",
+      "toSide": "top"
+    },
+    {
+      "id": "e493",
+      "fromNode": "e477",
+      "fromSide": "bottom",
+      "toNode": "e480",
+      "toSide": "top"
+    },
+    {
+      "id": "e504",
+      "fromNode": "e495",
+      "fromSide": "bottom",
+      "toNode": "e496",
+      "toSide": "top"
+    },
+    {
+      "id": "e505",
+      "fromNode": "e496",
+      "fromSide": "bottom",
+      "toNode": "e497",
+      "toSide": "top"
+    },
+    {
+      "id": "e506",
+      "fromNode": "e497",
+      "fromSide": "bottom",
+      "toNode": "e498",
+      "toSide": "top"
+    },
+    {
+      "id": "e507",
+      "fromNode": "e498",
+      "fromSide": "bottom",
+      "toNode": "e499",
+      "toSide": "top"
+    },
+    {
+      "id": "e508",
+      "fromNode": "e499",
+      "fromSide": "bottom",
+      "toNode": "e500",
+      "toSide": "top"
+    },
+    {
+      "id": "e509",
+      "fromNode": "e500",
+      "fromSide": "bottom",
+      "toNode": "e501",
+      "toSide": "top"
+    },
+    {
+      "id": "e510",
+      "fromNode": "e496",
+      "fromSide": "bottom",
+      "toNode": "e502",
+      "toSide": "top"
+    },
+    {
+      "id": "e511",
+      "fromNode": "e501",
+      "fromSide": "bottom",
+      "toNode": "e503",
+      "toSide": "top"
+    },
+    {
+      "id": "e512",
+      "fromNode": "e502",
+      "fromSide": "bottom",
+      "toNode": "e503",
+      "toSide": "top"
+    }
+  ]
+}
